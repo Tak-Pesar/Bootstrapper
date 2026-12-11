@@ -29,9 +29,13 @@ abstract class DocBuilder {
 		return htmlentities(preg_replace('/([\\\\`*_{}\[\]\(\)#\+\-\.!\|])/','\\\\$1',$string));
 	}
 	static public function layer(bool $secret = false) : int {
+		static $layers = array();
+		if(isset($layers[$secret])):
+			return $layers[$secret];
+		endif;
 		$layer = read(__DIR__.DIRECTORY_SEPARATOR.($secret ? 'secret.tl' : 'api.tl'));
 		if(preg_match('~\/\/\sLAYER\s(?<layer>\d+)~i',$layer,$match)):
-			return intval($match['layer']);
+			return $layers[$secret] = intval($match['layer']);
 		else:
 			throw new \Exception('The desired layer was not found !');
 		endif;
