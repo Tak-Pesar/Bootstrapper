@@ -54,6 +54,10 @@ readonly class Tl {
 		return $data;
 	}
 	static function parseDocComment(object $class) : array {
+		static $cache = array();
+		return $cache[$class::class] ??= self::readDocComment($class);
+	}
+	static private function readDocComment(object $class) : array {
 		$reflection = new \ReflectionClass($class);
 		$docComment = $reflection->getDocComment();
 		$array = array();
