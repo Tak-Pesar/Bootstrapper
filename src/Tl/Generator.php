@@ -25,6 +25,8 @@ define('Tak\Liveproto\Tl\PHP_TAG_START',base64_decode('PD9waHA'));
 define('Tak\Liveproto\Tl\PHP_TAG_END',base64_decode('Pz4'));
 
 abstract class Generator {
+	static public bool $registry = true;
+
 	static private function cleanFiles(string $folder) : void {
 		if(isDirectory($folder)) deleteDirectory($folder);
 		createDirectory($folder);
@@ -33,19 +35,19 @@ abstract class Generator {
 		self::cleanFiles(TLPATH.DIRECTORY_SEPARATOR.'Types');
 		self::cleanFiles(TLPATH.DIRECTORY_SEPARATOR.'Functions');
 		$filename = TLPATH.DIRECTORY_SEPARATOR.'All.php';
-		$all = new Builder($filename);
-		$all->write(PHP_TAG_START);
-		$all->writeNewLine();
-		$all->writeNewLine('declare(strict_types = 1);');
-		$all->writeNewLine();
-		$all->writeNewLine('namespace Tak\\Liveproto\\Tl;');
-		$all->writeNewLine();
-		$all->writeNewLine('final class All {');
-		$all->addIndent();
-		$all->writeNewLine('static public function getConstructor(int $constructorId) : object {');
-		$all->addIndent();
-		$all->writeNewLine('return match(intval($constructorId)){');
-		$all->addIndent();
+		$all = self::$registry ? new Builder($filename) : null;
+		$all?->write(PHP_TAG_START);
+		$all?->writeNewLine();
+		$all?->writeNewLine('declare(strict_types = 1);');
+		$all?->writeNewLine();
+		$all?->writeNewLine('namespace Tak\\Liveproto\\Tl;');
+		$all?->writeNewLine();
+		$all?->writeNewLine('final class All {');
+		$all?->addIndent();
+		$all?->writeNewLine('static public function getConstructor(int $constructorId) : object {');
+		$all?->addIndent();
+		$all?->writeNewLine('return match(intval($constructorId)){');
+		$all?->addIndent();
 		$json = ['constructors'=>array(),'methods'=>array()];
 		foreach($tls as $tl):
 			$schema = is_string($tl) ? json_decode(read($tl),true) : $tl;
@@ -121,7 +123,7 @@ abstract class Generator {
 				$stream->writeNewLine();
 				$stream->writeNewLine(PHP_TAG_END);
 				$stream->close();
-				$all->writeNewLine($id.' => new \\Tak\\Liveproto\\Tl\\Functions\\'.$space.'\\'.$function.chr(44));
+				$all?->writeNewLine($id.' => new \\Tak\\Liveproto\\Tl\\Functions\\'.$space.'\\'.$function.chr(44));
 			endforeach;
 		endforeach;
 		$result = array_reduce($json['constructors'],function($carry,$item) : array {
@@ -201,19 +203,19 @@ abstract class Generator {
 				$stream->writeNewLine();
 				$stream->writeNewLine(PHP_TAG_END);
 				$stream->close();
-				$all->writeNewLine($id.' => new \\Tak\\Liveproto\\Tl\\Types\\'.$space.'\\'.$predicate.chr(44));
+				$all?->writeNewLine($id.' => new \\Tak\\Liveproto\\Tl\\Types\\'.$space.'\\'.$predicate.chr(44));
 			endforeach;
 		endforeach;
-		$all->writeNewLine('default => throw new \Exception(\'Constructor \'.dechex($constructorId).\' not found ( layer : '.DocBuilder::layer().' ) !\')');
-		$all->deleteIndent();
-		$all->writeNewLine('};');
-		$all->deleteIndent();
-		$all->writeNewLine('}');
-		$all->deleteIndent();
-		$all->writeNewLine('}');
-		$all->writeNewLine();
-		$all->writeNewLine(PHP_TAG_END);
-		$all->close();
+		$all?->writeNewLine('default => throw new \Exception(\'Constructor \'.dechex($constructorId).\' not found ( layer : '.DocBuilder::layer().' ) !\')');
+		$all?->deleteIndent();
+		$all?->writeNewLine('};');
+		$all?->deleteIndent();
+		$all?->writeNewLine('}');
+		$all?->deleteIndent();
+		$all?->writeNewLine('}');
+		$all?->writeNewLine();
+		$all?->writeNewLine(PHP_TAG_END);
+		$all?->close();
 	}
 	static private function writeRequest(Builder $stream,array $params,string $name,array $type) : void {
 		if($type['is_flag'] and $type['type'] != 'true'):
