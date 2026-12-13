@@ -246,24 +246,6 @@ test('runtime : decoded objects store only the fields that were sent',function()
 	same(array(false,null,'x',50),array($decoded->out,$decoded->media,$decoded->message,count($decoded->toArray())));
 });
 
-test('runtime : revives objects stored by older sessions',function() : void {
-	Suite::schema();
-	$legacy = fn(string $class,string $fields) : string => 'O:'.strlen($class).':"'.$class.'":1:{s:11:"'.chr(0).'*'.chr(0).'sdtClass";'.$fields.'}';
-	$peer = $legacy('Tak\\Liveproto\\Tl\\Types\\Other\\PeerUser','a:1:{s:7:"user_id";i:5;}');
-	$message = $legacy('Tak\\Liveproto\\Tl\\Types\\Other\\Message','a:4:{s:2:"id";i:9;s:7:"peer_id";'.$peer.'s:7:"message";s:2:"hi";s:4:"date";i:7;}');
-	$method = $legacy('Tak\\Liveproto\\Tl\\Functions\\Messages\\GetMessages','a:1:{s:2:"id";a:0:{}}');
-	$foreign = 'O:11:"Other\\Thing":1:{s:1:"a";i:1;}';
-	$data = TLObject::revive(unserialize('a:4:{s:5:"state";'.$message.'s:4:"list";a:1:{i:0;'.$peer.'}s:6:"method";'.$method.'s:7:"foreign";'.$foreign.'}',array('allowed_classes'=>false)));
-	truthy($data['state'] instanceof TLObject and $data['state']->peer_id instanceof TLObject and $data['list'][0] instanceof TLObject);
-	same(array('message','peerUser',5,'hi','peerUser'),array($data['state']->getClass(),$data['state']->peer_id->getClass(),$data['state']->peer_id->user_id,$data['state']->message,$data['list'][0]->getClass()));
-	same(array('messages.getMessages',true),array($data['method']->getClass(),$data['method']->getDescriptor()->function));
-	truthy($data['foreign'] instanceof \__PHP_Incomplete_Class);
-	same(Schema::create('message',array('id'=>9,'peer_id'=>Schema::create('peerUser',array('user_id'=>5)),'message'=>'hi','date'=>7))->read(),$data['state']->read());
-	$object = TLObject::revive((object) array('peer'=>unserialize($peer,array('allowed_classes'=>false)),'plain'=>1));
-	same(array('peerUser',1),array($object->peer->getClass(),$object->plain));
-	same(array(1,'a',null),array(TLObject::revive(1),TLObject::revive('a'),TLObject::revive(null)));
-});
-
 test('runtime : round trips random samples of the edge schema',function() : void {
 	Suite::schema('edge');
 	$sampler = new Sampler(Suite::program('edge'));

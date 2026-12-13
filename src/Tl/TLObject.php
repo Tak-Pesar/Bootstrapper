@@ -36,31 +36,6 @@ final class TLObject extends Instance {
 	private function absent(mixed $name) : ? bool {
 		return ($this->dense and array_key_exists($name,$this->sdtClass) === false) ? (($this->tl->defaults ?? $this->tl->defaults())[$name] ?? null) : null;
 	}
-	static public function revive(mixed $value) : mixed {
-		if(is_array($value)):
-			foreach($value as $key => $item):
-				if(is_array($item) or is_object($item)):
-					$value[$key] = self::revive($item);
-				endif;
-			endforeach;
-		elseif($value instanceof \__PHP_Incomplete_Class):
-			$properties = (array) $value;
-			$split = explode(chr(92),strval($properties['__PHP_Incomplete_Class_Name']));
-			if(count($split) === 6 and str_starts_with(implode(chr(92),$split),__NAMESPACE__.chr(92))):
-				$name = lcfirst($split[5]);
-				$name = $split[4] === 'Other' ? $name : lcfirst($split[4]).chr(46).$name;
-				$tl = $split[3] === 'Functions' ? Schema::method($name) : Schema::constructor($name);
-				return new self(self::revive($properties[chr(0).chr(42).chr(0).'sdtClass'] ?? array()),$tl);
-			endif;
-		elseif($value instanceof \stdClass):
-			foreach(get_object_vars($value) as $key => $item):
-				if(is_array($item) or is_object($item)):
-					$value->$key = self::revive($item);
-				endif;
-			endforeach;
-		endif;
-		return $value;
-	}
 	public function with(array $dictionary) : static {
 		return new self($dictionary,$this->tl);
 	}
@@ -103,7 +78,7 @@ final class TLObject extends Instance {
 		return array('tl'=>$this->tl?->name,'function'=>$this->tl?->function,'dense'=>$this->dense,'sdtClass'=>$this->sdtClass);
 	}
 	public function __unserialize(array $data) : void {
-		$this->sdtClass = self::revive($data['sdtClass'] ?? array());
+		$this->sdtClass = $data['sdtClass'] ?? array();
 		$this->tl = is_null($data['tl'] ?? null) ? null : ($data['function'] ? Schema::method($data['tl']) : Schema::constructor($data['tl']));
 		$this->dense = boolval(is_null($this->tl) === false and ($data['dense'] ?? false));
 	}
