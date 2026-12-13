@@ -6,8 +6,6 @@ namespace Tak\Liveproto\Benchmarks;
 
 use Tak\Liveproto\Tl\Schema;
 
-use Tak\Liveproto\Tl\Decoder;
-
 use Tak\Liveproto\Utils\Binary;
 
 ini_set('memory_limit','-1');

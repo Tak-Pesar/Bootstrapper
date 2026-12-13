@@ -68,13 +68,15 @@ test('integration : constructors resolve through the schema',function() : void {
 
 test('integration : requests resolve their constructors by name',function() : void {
 	Suite::schema();
-	$names = array('messages.sendMessage'=>'messages.sendMessage','functions.auth.bindTempAuthKey'=>'auth.bindTempAuthKey','functions.getFutureSalts'=>'getFutureSalts','types.msgsAck'=>'msgsAck','types.other.msgsAck'=>'msgsAck','cores.msgsAck'=>'msgsAck','Functions.Messages.GetMessages'=>'messages.getMessages','ping'=>'ping','other.ping'=>'ping','inputPeerSelf'=>'inputPeerSelf','types.updates.state'=>'updates.state','functions.updates.getState'=>'updates.getState');
+	$names = array('messages.sendMessage'=>'messages.sendMessage','functions.auth.bindTempAuthKey'=>'auth.bindTempAuthKey','functions.getFutureSalts'=>'getFutureSalts','types.msgsAck'=>'msgsAck','Functions.Messages.GetMessages'=>'messages.getMessages','ping'=>'ping','inputPeerSelf'=>'inputPeerSelf','types.updates.state'=>'updates.state','functions.updates.getState'=>'updates.getState');
 	foreach($names as $name => $expected):
 		$request = new MTRequest($name);
 		same($expected,$request->tl->getClass(),'The request '.$name.' resolved to another constructor');
-		same(str_starts_with(strtolower($name),'functions.') or in_array($name,array('messages.sendMessage','ping','other.ping'),true),$request->tl->getDescriptor()->function);
+		same(str_starts_with(strtolower($name),'functions.') or in_array($name,array('messages.sendMessage','ping'),true),$request->tl->getDescriptor()->function);
 	endforeach;
 	throws(\LogicException::class,fn() : object => new MTRequest('nope.nothing'),'The tl you requested was not found');
+	throws(\LogicException::class,fn() : object => new MTRequest('cores.msgsAck'),'The tl you requested was not found');
+	throws(\LogicException::class,fn() : object => new MTRequest('other.ping'),'The tl you requested was not found');
 	throws(\LogicException::class,fn() : object => new MTRequest('types.messages.sendMessage'),'The tl you requested was not found');
 	$request = new MTRequest('types.msgsAck',contentRelated : false);
 	same($request,$request->withParameters(msg_ids : array(1,2,3)));

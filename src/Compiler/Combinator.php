@@ -14,14 +14,12 @@ final class Combinator {
 	}
 	static public function alias(string $predicate,bool $function) : string {
 		$split = explode(chr(46),$predicate,2);
-		$space = count($split) > 1 ? ucfirst($split[false]) : 'Other';
-		$name = ucfirst(end($split));
-		if($function === false and in_array($name,array('True','Vector','Error','Null'),true)):
+		$name = lcfirst(str_replace(chr(95),strval(null),ucwords(array_pop($split),chr(95))));
+		if($function === false and in_array($name,array('true','vector','error','null'),true)):
 			$name .= 'Object';
 		endif;
-		$name = lcfirst(str_replace(chr(95),strval(null),ucwords($name,chr(95))));
-		$space = lcfirst($space);
-		return $space === 'other' ? $name : $space.chr(46).$name;
+		$split []= $name;
+		return implode(chr(46),array_map(lcfirst(...),$split));
 	}
 }
 

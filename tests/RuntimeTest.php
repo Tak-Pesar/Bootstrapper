@@ -6,8 +6,6 @@ namespace Tak\Liveproto\Tests;
 
 use Tak\Liveproto\Tl\Schema;
 
-use Tak\Liveproto\Tl\Descriptor;
-
 use Tak\Liveproto\Tl\Encoder;
 
 use Tak\Liveproto\Tl\Decoder;

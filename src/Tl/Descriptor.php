@@ -18,9 +18,6 @@ final class Descriptor {
 	public string $type {
 		get => Schema::describe($this->origin)['type'];
 	}
-	public array $names {
-		get => array_fill_keys(array_keys($this->defaults ?? $this->defaults()),true);
-	}
 	public array $order {
 		get {
 			$required = array();

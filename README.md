@@ -36,7 +36,7 @@ Every object is a `Tak\Liveproto\Tl\TLObject` , encoded by `Encoder` and decoded
 ## Memory
 
 * A descriptor is read from the file the first time it is used and its fields are shared with every other descriptor that has the same field
-* `type` , `predicate` , `layer` , `params` , `names` and `order` are read from the file on demand and take no memory
+* `type` , `predicate` , `layer` , `params` and `order` are read from the file on demand and take no memory
 * `Schema::sweep()` drops the descriptors that were not used since the previous sweep , objects that still hold a descriptor keep working
 
 ```php
