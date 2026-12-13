@@ -14,16 +14,13 @@ use Tak\Liveproto\Tl\TLObject;
 
 use Tak\Liveproto\Tl\Opcode;
 
-test('schema : reads layers , flags and the fingerprint from the header',function() : void {
+test('schema : reads layers and the fingerprint from the header',function() : void {
 	$path = Suite::schema();
 	preg_match('~^// LAYER (\d+)~m',Suite::contents()['api.tl'],$api);
 	preg_match('~^// LAYER (\d+)~m',Suite::contents()['secret.tl'],$secret);
 	same(intval($api[1]),Schema::layer());
 	same(intval($secret[1]),Schema::layer(true));
-	same(false,Schema::classes());
 	same(bin2hex(Schema::header(file_get_contents($path))['fingerprint']),Schema::fingerprint());
-	Suite::schema('real',Schema::CLASSES);
-	same(true,Schema::classes());
 	Suite::schema('edge');
 	throws(\Exception::class,fn() : int => Schema::layer(),'The desired layer was not found');
 	throws(\Exception::class,fn() : int => Schema::layer(true),'The desired layer was not found');
@@ -89,6 +86,7 @@ test('schema : keeps the first declaration of an id and the last of a name',func
 test('schema : describes fields for the runtime',function() : void {
 	Suite::schema('edge');
 	$tl = Schema::constructor('options');
+	same(null,$tl->defaults);
 	same(array(0x203,'options','options','Options',false),array($tl->id,$tl->name,$tl->predicate,$tl->type,$tl->function));
 	same(pack('V',0x203),$tl->header);
 	same(array(
@@ -101,34 +99,95 @@ test('schema : describes fields for the runtime',function() : void {
 		array(Opcode::VECTOR,'e',0,1 << 5,array(Opcode::INT,null)),
 		array(Opcode::BOOL,'f',1,1 << 5,null),
 		array(Opcode::OBJECT,'g',0,1 << 6,null)
-	),$tl->fields);
+	),array_map(fn(array $field) : array => array_slice($field,0,5),$tl->fields));
 	same(array('flags'=>'#','flags2'=>'#','a'=>'flags.0?int','b'=>'flags2.0?long','c'=>'flags.31?string','d'=>'flags2.31?true','e'=>'flags.5?Vector<int>','f'=>'flags2.5?Bool','g'=>'flags.6?Numbers'),$tl->params);
-	same(array('a'=>null,'b'=>null,'c'=>null,'d'=>false,'e'=>null,'f'=>null,'g'=>null),$tl->defaults);
 	same(array('a','b','c','d','e','f','g'),array_keys($tl->names));
+	same(array('a'=>null,'b'=>null,'c'=>null,'d'=>false,'e'=>null,'f'=>null,'g'=>null),$tl->defaults());
+	same($tl->defaults(),$tl->defaults);
 	same(null,$tl->result);
 	$draw = Schema::method('shape.draw');
 	same(array('shape','fast'),$draw->order);
 	same(array(Opcode::BOOL,null),$draw->result);
 	same('Bool',$draw->type);
 	same(array('pQInnerData','p_q_inner_data','P_Q_inner_data'),array(Schema::id(0x204)->name,Schema::id(0x204)->predicate,Schema::id(0x204)->type));
-	same(array(Opcode::BAREVECTOR,'points',0xff,0,array(Opcode::BARE,0x2a)),Schema::constructor('shape.path')->fields[0]);
-	same(array('Tak\\Liveproto\\Tl\\Types\\Shape\\Path','Tak\\Liveproto\\Tl\\Functions\\Shape\\Draw','Tak\\Liveproto\\Tl\\Types\\Other\\PQInnerData','Tak\\Liveproto\\Tl\\Functions\\Other\\Echo'),array(Schema::constructor('shape.path')->class(),$draw->class(),Schema::id(0x204)->class(),Schema::method('echo')->class()));
+	same(array(Opcode::BAREVECTOR,'points',0xff,0,array(Opcode::BARE,0x2a)),array_slice(Schema::constructor('shape.path')->fields[0],0,5));
+	same(array('id'=>0x203,'name'=>'options','type'=>'Options','function'=>false,'params'=>$tl->params),$tl->__debugInfo());
 });
 
-test('schema : names every combinator like the generated classes',function() : void {
+test('schema : names every combinator after its predicate',function() : void {
 	Suite::schema();
 	foreach(Schema::all() as $tl):
 		same(Combinator::alias($tl->predicate,$tl->function),$tl->name);
-		$split = explode(chr(92),$tl->class());
-		same(6,count($split));
-		same($tl->name,$split[4] === 'Other' ? lcfirst($split[5]) : lcfirst($split[4]).chr(46).lcfirst($split[5]));
+		same(pack('V',$tl->id),$tl->header);
+		same(array_keys($tl->names),array_values(array_diff(array_keys($tl->params),array_column(array_filter($tl->fields,fn(array $field) : bool => $field[0] === Opcode::FLAGS),1))));
+		same(count($tl->names),count($tl->order));
 	endforeach;
-	same('Tak\\Liveproto\\Tl\\Functions\\Messages\\SendMessage',Schema::method('messages.sendMessage')->class());
-	same('Tak\\Liveproto\\Tl\\Types\\Other\\TrueObject',Schema::constructor('trueObject')->class());
-	same('Tak\\Liveproto\\Tl\\Types\\Other\\PQInnerDataDc',Schema::constructor('pQInnerDataDc')->class());
+	same(array('messages.sendMessage','trueObject','pQInnerDataDc'),array(Schema::method('messages.sendMessage')->name,Schema::constructor('trueObject')->name,Schema::constructor('pQInnerDataDc')->name));
 });
 
-test('schema : creates generic objects without generated classes',function() : void {
+test('schema : shares the fields of every descriptor',function() : void {
+	Suite::schema();
+	$usage = memory_get_usage();
+	$descriptors = iterator_to_array(Schema::all(),false);
+	$usage = memory_get_usage() - $usage;
+	truthy($usage < count($descriptors) * 1536,'The descriptors take '.intdiv($usage,count($descriptors)).' bytes each');
+	$seen = array();
+	$total = 0;
+	foreach($descriptors as $tl):
+		foreach($tl->fields as $field):
+			$seen[$field[5]] ??= $field;
+			same($seen[$field[5]],$field);
+			$total++;
+		endforeach;
+	endforeach;
+	truthy(count($seen) * 2 < $total,'Only '.($total - count($seen)).' of '.$total.' fields are shared');
+	same(count($descriptors),Schema::loaded());
+});
+
+test('schema : drops the descriptors that were not used between two sweeps',function() : void {
+	Suite::schema();
+	same(0,Schema::loaded());
+	$peer = Schema::id(0xdde8a54c);
+	$send = Schema::method('messages.sendMessage');
+	Schema::constructor('message');
+	same(3,Schema::loaded());
+	same(0,Schema::sweep());
+	same(3,Schema::loaded());
+	same($peer,Schema::id(0xdde8a54c));
+	same($peer,Schema::constructor('inputPeerUser'));
+	same(2,Schema::sweep());
+	same(1,Schema::loaded());
+	same($peer,Schema::id(0xdde8a54c));
+	same(0,Schema::sweep());
+	same(1,Schema::sweep());
+	same(0,Schema::loaded());
+	truthy($send !== Schema::method('messages.sendMessage'));
+	same(array($send->id,$send->fields,$send->params,$send->type),array(Schema::method('messages.sendMessage')->id,Schema::method('messages.sendMessage')->fields,Schema::method('messages.sendMessage')->params,Schema::method('messages.sendMessage')->type));
+	same(pack('VPP',0xdde8a54c,5,6),$peer->create(array('user_id'=>5,'access_hash'=>6))->read());
+	iterator_to_array(Schema::all(),false);
+	$usage = memory_get_usage();
+	Schema::sweep();
+	Schema::sweep();
+	truthy($usage - memory_get_usage() > 1000000,'Two sweeps released only '.($usage - memory_get_usage()).' bytes');
+});
+
+test('schema : descriptors outlive a reload of their schema',function() : void {
+	Suite::schema();
+	$send = Schema::method('messages.sendMessage');
+	$peer = Schema::create('inputPeerUser',array('user_id'=>5,'access_hash'=>6));
+	Suite::schema();
+	same(array('messages.sendMessage','Updates','messages.sendMessage',true),array($send->name,$send->type,$send->predicate,$send->function));
+	Suite::schema('edge');
+	same(array('messages.sendMessage',0xfef48f62,true,array('no_webpage','silent')),array($send->name,$send->id,$send->function,array_slice(array_keys($send->names),0,2)));
+	same(pack('VPP',0xdde8a54c,5,6),$peer->read());
+	same(null,Schema::method('messages.sendMessage'));
+	throws(\LogicException::class,fn() : string => $send->type,'The schema of this descriptor is no longer loaded');
+	throws(\LogicException::class,fn() : array => $send->params,'The schema of this descriptor is no longer loaded');
+	Suite::schema();
+	same(array('Updates','flags.5?true','InputPeer'),array($send->type,$send->params['silent'],$peer->getType()));
+});
+
+test('schema : creates generic objects',function() : void {
 	Suite::schema();
 	$peer = Schema::create('inputPeerUser',array('user_id'=>5,'access_hash'=>6));
 	truthy($peer instanceof TLObject);

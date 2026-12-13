@@ -6,22 +6,23 @@ namespace Tak\Liveproto\Tests;
 
 use Tak\Liveproto\Parser\Tl;
 
-use Tak\Liveproto\Tl\Schema;
+use Tak\Liveproto\Compiler\Parser;
 
-use Tak\Liveproto\Tl\TLObject;
+use Tak\Liveproto\Tl\Schema;
 
 use Tak\Liveproto\Tl\Decoder;
 
-test('compatibility : the facade parses files like the regex parser',function() : void {
+test('compatibility : the facade lists every plain declaration of a file',function() : void {
 	foreach(Suite::sources() as $source):
-		$expected = Reference::parseFile($source);
-		$actual = Tl::parseFile($source);
-		same(array_keys($expected),array_keys($actual));
+		$parsed = Tl::parseFile($source);
+		$expected = array('constructors'=>array(),'methods'=>array());
+		foreach(Parser::fromString(file_get_contents($source),basename($source))->declarations as $declaration):
+			if(is_null($declaration->id) === false and $declaration->isPlain()):
+				$expected[$declaration->function ? 'methods' : 'constructors'] []= array($declaration->text,strval($declaration->id),$declaration->name,count($declaration->parameters),$declaration->result->text);
+			endif;
+		endforeach;
 		foreach($expected as $kind => $items):
-			same(count($items),count($actual[$kind]),'The number of '.$kind.' in '.basename($source).' differs');
-			foreach($items as $index => $item):
-				same($item,$actual[$kind][$index]);
-			endforeach;
+			same($items,array_map(fn(array $item) : array => array($item['raw'],$item['id'],$item[$kind === 'methods' ? 'method' : 'predicate'],count($item['params']),$item['type']),$parsed[$kind] ?? array()),'The '.$kind.' of '.basename($source).' are listed differently');
 		endforeach;
 	endforeach;
 	$json = Suite::folder().DIRECTORY_SEPARATOR.'edge.json';
@@ -29,99 +30,87 @@ test('compatibility : the facade parses files like the regex parser',function() 
 	same($parsed,json_decode(file_get_contents($json),true));
 	truthy(str_contains(file_get_contents($json),chr(10).chr(9).chr(9).chr(123)) and str_contains(file_get_contents($json),str_repeat(chr(32),4)) === false);
 	same(array('constructors','methods'),array_keys($parsed));
+	same(array(17,5),array(count($parsed['constructors']),count($parsed['methods'])));
+	same('23176346d1d16279c16ad9c6e3c2e52e412d004fda40916a9e31c674a1a8a31f',hash('sha256',json_encode($parsed)),'The listing of the fixture changed');
 	same(false,in_array('pointNamed',array_column($parsed['constructors'],'predicate'),true));
 	same(array('raw'=>'point#0000002a x:int y:int = Point;','id'=>'42','predicate'=>'point','params'=>array(array('name'=>'x','type'=>'int'),array('name'=>'y','type'=>'int')),'type'=>'Point'),$parsed['constructors'][array_search('point',array_column($parsed['constructors'],'predicate'),true)]);
 });
 
-test('compatibility : the facade parses types like the regex parser',function() : void {
-	$types = array('#','int','flags.0?true','flags2.31?Vector<long>','Vector<Vector<Point>>','messages.Messages','flags.3?contacts.Link','!X','X','vector<future_salt>','flags10.2?int');
-	foreach(Suite::sources() as $source):
-		foreach(Reference::parseFile($source) as $items):
-			foreach($items as $item):
-				$types = array_merge($types,array($item['type']),array_column($item['params'],'type'));
-			endforeach;
+test('compatibility : the facade describes types',function() : void {
+	$types = array(
+		'#'=>array(false,0,-1,true,false,'#'),
+		'int'=>array(false,0,-1,false,false,'int'),
+		'flags.0?true'=>array(true,1,0,false,false,'true'),
+		'flags2.31?Vector<long>'=>array(true,2,31,false,true,'long'),
+		'Vector<Vector<Point>>'=>array(false,0,-1,false,true,'Vector<Point>'),
+		'messages.Messages'=>array(false,0,-1,false,false,'messages.Messages'),
+		'flags.3?contacts.Link'=>array(true,1,3,false,false,'contacts.Link'),
+		'!X'=>array(false,0,-1,false,false,'X'),
+		'X'=>array(false,0,-1,false,false,'X'),
+		'vector<future_salt>'=>array(false,0,-1,false,true,'future_salt'),
+		'flags10.2?int'=>array(true,10,2,false,false,'int')
+	);
+	$keys = array('is_flag','flag_number','flag_index','flag_indicator','is_vector','type');
+	foreach($types as $type => $expected):
+		same(array_combine($keys,$expected),Tl::parseType($type,false),'The type '.$type.' is described differently');
+		same(strtolower(end($expected)),Tl::parseType($type)['type']);
+	endforeach;
+	$checked = 0;
+	foreach(Suite::program()->combinators as $combinator):
+		foreach($combinator->declaration->parameters as $parameter):
+			$parsed = Tl::parseType($parameter->text,false);
+			same(array(is_null($parameter->flag) === false,intval($parameter->bit ?? -1),$parameter->type->isNat()),array($parsed['is_flag'],$parsed['flag_index'],$parsed['flag_indicator']),'The type '.$parameter->text.' is described differently');
+			$checked++;
 		endforeach;
 	endforeach;
-	$types = array_unique($types);
-	truthy(count($types) > 1000,'Too few types : '.count($types));
-	foreach($types as $type):
-		same(Reference::parseType($type),Tl::parseType($type),'The type '.$type.' is parsed differently');
-		same(Reference::parseType($type,false),Tl::parseType($type,false),'The type '.$type.' is parsed differently');
-	endforeach;
+	truthy($checked > 8000,'Too few types : '.$checked);
 	same(array(),Tl::parseType('Vector<'));
 });
 
-test('compatibility : the bridge still generates the classes',function() : void {
-	$files = Legacy::files();
+test('compatibility : every combinator of the real schemas survives a round trip',function() : void {
 	Suite::schema();
-	$expected = array();
-	foreach(Schema::all() as $tl):
-		$expected[implode(DIRECTORY_SEPARATOR,array_slice(explode(chr(92),$tl->class()),3)).'.php'] = true;
-	endforeach;
-	$generated = array_filter(array_keys($files),fn(string $file) : bool => $file !== 'All.php');
-	same(count($expected),count($generated));
-	foreach($generated as $file):
-		truthy(array_key_exists($file,$expected),'The file '.$file.' was not expected');
-		truthy($files[$file] > 100);
-	endforeach;
-	same(Suite::modern() === false,array_key_exists('All.php',$files));
-	$class = file_get_contents(Legacy::folder().DIRECTORY_SEPARATOR.'Types'.DIRECTORY_SEPARATOR.'Other'.DIRECTORY_SEPARATOR.'InputPeerUser.php');
-	truthy(str_contains($class,'final class InputPeerUser extends Instance') and str_contains($class,'public function request(int $user_id,int $access_hash) : Binary') and str_contains($class,'public function response(Binary $reader) : object'));
-	same(pack('VPP',0xdde8a54c,5,6),Legacy::create(Schema::constructor('inputPeerUser'),array('user_id'=>5,'access_hash'=>6))->read());
-});
-
-test('compatibility : the facade describes generic objects like generated ones',function() : void {
-	Suite::schema();
-	Legacy::folder();
-	foreach(Schema::all() as $tl):
-		$legacy = Tl::parseDocComment(Legacy::create($tl));
-		$generic = Tl::parseDocComment(new TLObject(array(),$tl));
-		same($legacy['return'],$generic['return']);
-		same($legacy['param'] ?? array(),$generic['param'],'The parameters of '.$tl->name.' are described differently');
-		same(Tl::parseReturn(Legacy::create($tl)),Tl::parseReturn(new TLObject(array(),$tl)));
-		same(Legacy::create($tl)->getClass(),new TLObject(array(),$tl)->getClass());
-	endforeach;
-});
-
-test('compatibility : binary output and decoded objects match the generated classes',function() : void {
 	$sampler = new Sampler(Suite::program());
+	$factory = fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields);
 	mt_srand(1317);
-	$samples = array();
+	$bytes = 0;
+	$checked = 0;
 	foreach($sampler->combinators() as $combinator):
 		for($i = 0;$i < 4;$i++):
 			$sample = $sampler->sample($combinator);
-			if($sampler->isLegacySafe($sample)):
-				$samples []= $sample;
+			$data = $sampler->build($sample,$factory)->read();
+			same(pack('V',$combinator->id),substr($data,0,4));
+			$bytes += strlen($data);
+			if($sample->function === false and in_array($sample->name,array('boolFalse','boolTrue','trueObject'),true) === false):
+				$offset = 0;
+				$decoded = Decoder::object($data,$offset);
+				same(strlen($data),$offset);
+				truthy(matches($sample,$decoded),'The decoded '.$sample->name.' differs from what was written');
+				same($data,$decoded->read(),'The combinator '.$sample->name.' does not survive a round trip');
+				$checked++;
 			endif;
 		endfor;
 	endforeach;
-	truthy(count($samples) > 10000,'Too few samples : '.count($samples));
-	Legacy::folder();
-	Suite::schema('real',Schema::CLASSES);
-	$expected = array();
-	foreach($samples as $index => $sample):
-		$object = $sampler->build($sample,fn(string $name,bool $function,array $fields) : object => Legacy::create($function ? Schema::method($name) : Schema::constructor($name),$fields));
-		truthy($object instanceof TLObject === false);
-		$data = $object->read();
-		$expected[$index] = array($data,($sample->function or in_array($sample->name,array('boolFalse','boolTrue','trueObject'),true)) ? null : normalize(Legacy::decode($data)));
+	truthy($bytes > 1000000 and $checked > 7000);
+});
+
+test('compatibility : the wire format of the fixture is pinned',function() : void {
+	Suite::schema('edge');
+	$sampler = new Sampler(Suite::program('edge'));
+	$factory = fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields);
+	mt_srand(7);
+	$context = hash_init('sha256');
+	foreach($sampler->combinators() as $combinator):
+		for($i = 0;$i < 4;$i++):
+			$sample = $sampler->sample($combinator);
+			$data = $sampler->build($sample,$factory)->read();
+			hash_update($context,pack('V',strlen($data)).$data);
+			if($sample->function === false and in_array($sample->name,array('boolFalse','boolTrue','trueObject'),true) === false):
+				$offset = 0;
+				hash_update($context,serialize(normalize(Decoder::object($data,$offset))));
+			endif;
+		endfor;
 	endforeach;
-	Suite::schema();
-	$bytes = 0;
-	foreach($samples as $index => $sample):
-		$object = $sampler->build($sample,fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields));
-		truthy($object instanceof TLObject);
-		$data = $object->read();
-		same($expected[$index][0],$data,'The bytes of '.$sample->name.' differ from the generated class');
-		$bytes += strlen($data);
-		if(is_null($expected[$index][1]) === false):
-			$offset = 0;
-			$decoded = Decoder::object($data,$offset);
-			same(strlen($data),$offset);
-			same($expected[$index][1],normalize($decoded),'The decoded '.$sample->name.' differs from the generated class');
-			same($data,$decoded->read(),'The combinator '.$sample->name.' does not survive a round trip');
-		endif;
-	endforeach;
-	truthy($bytes > 1000000);
+	same('241df7407f0417d13d54523145bb800ab7e2713d3c8c3a415521da161f7fe025',hash_final($context),'The bytes written for the fixture changed');
 });
 
 test('compatibility : bare vectors are written without constructor ids',function() : void {
@@ -132,20 +121,24 @@ test('compatibility : bare vectors are written without constructor ids',function
 	$offset = 0;
 	$decoded = Decoder::object($salts->read(),$offset);
 	same(array('futureSalt',20,22),array($decoded->salts[1]->getClass(),$decoded->salts[1]->valid_since,$decoded->salts[1]->salt));
-	$sampler = new Sampler(Suite::program());
+	$sampler = new Sampler(Suite::program('edge'));
+	Suite::schema('edge');
 	mt_srand(99);
+	$path = array_find($sampler->combinators(),fn(object $combinator) : bool => $combinator->name === 'shape.path');
 	$checked = 0;
-	foreach($sampler->combinators() as $combinator):
-		for($i = 0;$i < 4;$i++):
-			$sample = $sampler->sample($combinator);
-			if($sampler->isLegacySafe($sample) === false):
-				$data = $sampler->build($sample,fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields))->read();
-				$offset = 0;
-				same($data,Decoder::object($data,$offset)->read(),'The combinator '.$combinator->name.' does not survive a round trip');
-				$checked++;
-			endif;
-		endfor;
-	endforeach;
+	for($i = 0;$i < 20;$i++):
+		$sample = $sampler->sample($path);
+		$data = $sampler->build($sample,fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields))->read();
+		same(pack('VV',0x103,count($sample->fields['points'])),substr($data,0,8));
+		foreach($sample->fields['points'] as $index => $point):
+			same(pack('VV',$point->fields['x'],$point->fields['y']),substr($data,8 + ($index << 3),8));
+			$checked++;
+		endforeach;
+		$offset = 0;
+		$decoded = Decoder::object($data,$offset);
+		truthy(matches($sample,$decoded));
+		same($data,$decoded->read());
+	endfor;
 	truthy($checked > 0);
 });
 

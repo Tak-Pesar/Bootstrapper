@@ -26,37 +26,33 @@ test('compiler : emits a deterministic artifact',function() : void {
 	same(hash('sha256',$artifact),hash('sha256',Compiler::compile($contents)),'Two compilations of the same sources differ');
 	same(hash('sha256',Compiler::compile(Suite::contents('edge'))),hash('sha256',Compiler::compile(Suite::contents('edge'))));
 	truthy(strlen($artifact) < 400000,'The artifact is unexpectedly large : '.strlen($artifact).' bytes');
-	$classes = Compiler::compile($contents,Schema::CLASSES);
-	same(substr($artifact,Schema::HEADER),substr($classes,Schema::HEADER),'The flags must not change the body');
-	truthy($artifact !== $classes);
 });
 
 test('compiler : writes a versioned and checksummed header',function() : void {
 	$contents = Suite::contents('edge');
-	$artifact = Compiler::compile($contents,Schema::CLASSES);
+	$artifact = Compiler::compile($contents);
 	$header = Schema::header($artifact);
 	same(Schema::MAGIC,substr($artifact,0,4));
 	same(Schema::VERSION,$header['version']);
-	same(Schema::CLASSES,$header['flags']);
 	same(strlen($artifact),$header['size']);
 	same(crc32(substr($artifact,Schema::HEADER)),$header['checksum']);
-	same(Compiler::fingerprint($contents,Schema::CLASSES),$header['fingerprint']);
-	same(Schema::HEADER,$header['offset1']);
-	same(1,$header['sources']);
-	truthy($header['offset1'] < $header['offset2'] and $header['offset2'] < $header['offset3'] and $header['offset3'] <= $header['offset4'] and $header['offset4'] < $header['offset5'] and $header['offset5'] < $header['offset6'] and $header['offset6'] < $header['offset7'] and $header['offset7'] < $header['size']);
+	same(Compiler::fingerprint($contents),$header['fingerprint']);
+	same(80,Schema::HEADER);
+	same(array(1,23,5,17),array($header['sources'],$header['ids'],$header['methods'],$header['constructors']));
+	same(array($header['offset1'] + 8,$header['offset2'] + 23 * 8,$header['offset3'] + 5 * 8,$header['offset4'] + 17 * 8),array($header['offset2'],$header['offset3'],$header['offset4'],$header['size']));
+	truthy(Schema::HEADER < $header['offset1']);
 	same(null,Schema::header(substr($artifact,0,Schema::HEADER - 1)));
 	same(null,Schema::header('XXXX'.substr($artifact,4)));
 	same(null,Schema::header(substr($artifact,0,-1)));
-	same(null,Schema::header(substr_replace($artifact,pack('v',Schema::VERSION + 1),4,2)));
+	same(null,Schema::header(substr_replace($artifact,pack('V',Schema::VERSION + 1),4,4)));
 	truthy(is_array(Schema::header(substr($artifact,0,Schema::HEADER),strlen($artifact))));
 });
 
-test('compiler : fingerprints sources , names , flags and versions',function() : void {
+test('compiler : fingerprints sources , names and versions',function() : void {
 	$contents = array('a.tl'=>'a#1 = A;','b.tl'=>'b#2 = B;');
 	$fingerprint = Compiler::fingerprint($contents);
 	same(32,strlen($fingerprint));
 	same($fingerprint,Compiler::fingerprint($contents));
-	truthy($fingerprint !== Compiler::fingerprint($contents,Schema::CLASSES));
 	truthy($fingerprint !== Compiler::fingerprint(array('a.tl'=>'a#1 = A; ','b.tl'=>'b#2 = B;')));
 	truthy($fingerprint !== Compiler::fingerprint(array('c.tl'=>'a#1 = A;','b.tl'=>'b#2 = B;')));
 	truthy($fingerprint !== Compiler::fingerprint(array('b.tl'=>'b#2 = B;','a.tl'=>'a#1 = A;')));
@@ -80,9 +76,6 @@ test('compiler : rebuilds only when something changed',function() : void {
 	same(1000000000,filemtime($output),'A cached build must not touch the artifact');
 	same(true,Compiler::build($output,array($source),force : true));
 	same($first,file_get_contents($output));
-	same(true,Compiler::build($output,array($source),Schema::CLASSES));
-	same(false,Compiler::build($output,array($source),Schema::CLASSES));
-	same(true,Compiler::build($output,array($source)));
 	file_put_contents($source,file_get_contents($source).chr(10).'extra#999 value:int = Point;'.chr(10));
 	same(true,Compiler::build($output,array($source)));
 	same(false,Compiler::build($output,array($source)));

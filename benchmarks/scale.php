@@ -8,9 +8,7 @@ use Tak\Liveproto\Tl\Schema;
 
 use Tak\Liveproto\Tl\Decoder;
 
-use Tak\Liveproto\Tests\Suite;
-
-use Tak\Liveproto\Tests\Legacy;
+use Tak\Liveproto\Utils\Binary;
 
 ini_set('memory_limit','-1');
 
@@ -19,8 +17,8 @@ $mode = strtolower(strval($argv[1] ?? null));
 if($mode === 'compare'):
 	compare(json_decode(file_get_contents($argv[2]),true),json_decode(file_get_contents($argv[3]),true));
 	exit(0);
-elseif(in_array($mode,array('schema','classes'),true) === false):
-	fwrite(STDERR,'Usage : php benchmarks/scale.php classes > classes.json , php benchmarks/scale.php schema > schema.json , php benchmarks/scale.php compare classes.json schema.json'.PHP_EOL);
+elseif(empty($mode) === false):
+	fwrite(STDERR,'Usage : php benchmarks/scale.php > results.json , php benchmarks/scale.php compare before.json after.json'.PHP_EOL);
 	exit(2);
 endif;
 
@@ -32,8 +30,6 @@ if(empty($autoload)):
 endif;
 
 require current($autoload);
-
-require dirname(__DIR__).DIRECTORY_SEPARATOR.'tests'.DIRECTORY_SEPARATOR.'Support.php';
 
 function cpu() : float {
 	$usage = getrusage();
@@ -70,7 +66,7 @@ function updates(callable $make,int $count) : object {
 
 function compare(array $old,array $new) : void {
 	$units = array('wall'=>array('ms',1),'cpu'=>array('ms',1),'peak'=>array('KB',1024),'retained'=>array('KB',1024),'files'=>array(strval(null),1),'bytes'=>array('KB',1024));
-	printf('%-54s%-10s%16s%16s%12s'.PHP_EOL,'case','metric','classes','schema','change');
+	printf('%-54s%-10s%16s%16s%12s'.PHP_EOL,'case','metric','before','after','change');
 	foreach($old as $name => $metrics):
 		foreach($metrics as $metric => $value):
 			if(isset($new[$name][$metric]) and $metric !== 'bytes'):
@@ -82,33 +78,26 @@ function compare(array $old,array $new) : void {
 	endforeach;
 }
 
-$classes = boolval($mode === 'classes');
+$artifact = (getenv('TLCACHE') ?: sys_get_temp_dir()).DIRECTORY_SEPARATOR.'liveproto-scale.bin';
 
-$artifact = (getenv('TLCACHE') ?: sys_get_temp_dir()).DIRECTORY_SEPARATOR.'liveproto-scale-'.$mode.'.bin';
+\Tak\Liveproto\Compiler\Compiler::build($artifact);
 
-\Tak\Liveproto\Compiler\Compiler::build($artifact,flags : $classes ? Schema::CLASSES : 0);
+$make = fn(string $name,array $fields = array()) : object => Schema::create($name,$fields);
 
-if($classes):
-	Legacy::$reuse = (getenv('TLCACHE') ?: sys_get_temp_dir()).DIRECTORY_SEPARATOR.'liveproto-scale-classes';
-	Legacy::folder();
-endif;
-
-$make = $classes ? fn(string $name,array $fields = array()) : object => new ('Tak\\Liveproto\\Tl\\Types\\Other\\'.ucfirst($name))($fields) : fn(string $name,array $fields = array()) : object => Schema::create($name,$fields);
-
-$decode = ($classes or Suite::modern()) ? Legacy::decode(...) : function(string $data) : object {
-	$offset = 0;
-	return Decoder::object($data,$offset);
+$decode = function(string $data) : object {
+	$reader = new Binary();
+	$reader->write($data);
+	return $reader->readObject();
 };
 
 $results = array();
 
 $files = count(get_included_files());
 
-$results['first request'] = probe(function() use($classes,$artifact,$make,$decode) : object {
-	$classes || Schema::load($artifact);
+$results['first request'] = probe(function() use($artifact,$make,$decode) : object {
+	Schema::load($artifact);
 	$peer = $make('inputPeerUser',array('user_id'=>777000,'access_hash'=>-123456789));
-	$request = $classes ? new \Tak\Liveproto\Tl\Functions\Messages\SendMessage(array('peer'=>$peer,'message'=>'Hello','random_id'=>42)) : Schema::method('messages.sendMessage')->create(array('peer'=>$peer,'message'=>'Hello','random_id'=>42));
-	$request->read();
+	Schema::method('messages.sendMessage')->create(array('peer'=>$peer,'message'=>'Hello','random_id'=>42))->read();
 	return $decode($make('message',array('id'=>1,'peer_id'=>$make('peerUser',array('user_id'=>5)),'date'=>7,'message'=>'Hello'))->read());
 },1);
 
@@ -116,7 +105,7 @@ $results['first request']['files'] = count(get_included_files()) - $files;
 
 Schema::load($artifact);
 
-$list = array_map(fn(object $tl) : array => array($tl->id,$tl->class()),iterator_to_array(Schema::all(),false));
+$list = array_map(fn(object $tl) : int => $tl->id,iterator_to_array(Schema::all(),false));
 
 mt_srand(7);
 
@@ -138,10 +127,18 @@ $position = 0;
 
 foreach(array(10,50,100,250,500,1000,2000,count($list)) as $count):
 	for(;$position < $count;$position++):
-		$classes ? new ($list[$position][1])() : Schema::id($list[$position][0])->create();
+		Schema::id($list[$position])->create();
 	endfor;
 	$results[sprintf('%d distinct types in use',$count)] = array('wall'=>(hrtime(true) - $time) / 1e6,'cpu'=>cpu() - $started,'retained'=>memory_get_usage() - $before,'files'=>count(get_included_files()) - $files);
 endforeach;
+
+if(method_exists(Schema::class,'sweep')):
+	Schema::sweep();
+	array_map(Schema::id(...),array_slice($list,0,250));
+	$time = hrtime(true);
+	Schema::sweep();
+	$results['250 distinct types left after a sweep'] = array('wall'=>(hrtime(true) - $time) / 1e6,'retained'=>memory_get_usage() - $before);
+endif;
 
 Schema::load($artifact);
 
@@ -168,7 +165,7 @@ $peer = $make('inputPeerUser',array('user_id'=>777000,'access_hash'=>-123456789)
 
 $fields = array('peer'=>$peer,'message'=>str_repeat('Hello LiveProto ',4),'random_id'=>42,'silent'=>true,'entities'=>array($make('messageEntityBold',array('offset'=>0,'length'=>5))));
 
-$request = $classes ? new \Tak\Liveproto\Tl\Functions\Messages\SendMessage($fields) : Schema::method('messages.sendMessage')->create($fields);
+$request = Schema::method('messages.sendMessage')->create($fields);
 
 $message = updates($make,1)->updates[0]->message->read();
 

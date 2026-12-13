@@ -10,13 +10,13 @@ use Tak\Liveproto\Tl\Schema;
 
 use Tak\Liveproto\Tl\TLObject;
 
-use Tak\Liveproto\Tl\All;
-
 use Tak\Liveproto\Tl\MTRequest;
 
 use Tak\Liveproto\Utils\Binary;
 
 use Tak\Liveproto\Utils\Instance;
+
+use Tak\Liveproto\Utils\Memory;
 
 function reader(string $data) : Binary {
 	$reader = new Binary();
@@ -29,7 +29,6 @@ function message() : Instance {
 }
 
 test('integration : the binary reader returns generic objects',function() : void {
-	Suite::modern() || skip('the installed LiveProto still reads generated classes');
 	Suite::schema();
 	$message = message();
 	$peer = Schema::create('inputPeerUser',array('user_id'=>5,'access_hash'=>-6));
@@ -48,27 +47,9 @@ test('integration : the binary reader returns generic objects',function() : void
 	throws(\Exception::class,fn() : object => reader(pack('V',0x12345678))->readObject(),'Constructor 12345678 not found');
 });
 
-test('integration : the binary reader still returns generated classes on the bridge',function() : void {
-	Suite::modern() || skip('the installed LiveProto still reads generated classes');
-	Legacy::folder();
-	Suite::schema();
-	$data = message()->read();
-	Suite::schema('real',Schema::CLASSES);
-	$object = reader($data)->readObject();
-	same(array('Tak\\Liveproto\\Tl\\Types\\Other\\Message','Tak\\Liveproto\\Tl\\Types\\Other\\PeerUser','message'),array(get_class($object),get_class($object->peer_id),$object->getClass()));
-	same($data,$object->read());
-	same('Tak\\Liveproto\\Tl\\Types\\Other\\InputPeerUser',get_class(Schema::create('inputPeerUser')));
-	same('Tak\\Liveproto\\Tl\\Types\\Other\\InputPeerUser',get_class(All::getConstructor(0xdde8a54c)));
-	same('Tak\\Liveproto\\Tl\\Functions\\Messages\\SendMessage',get_class(new MTRequest('messages.sendMessage')->tl));
-	truthy(Instance::is($object,'message') and Instance::is($object->peer_id,'peerChat','peerUser') and $object->peer_id instanceof \Tak\Liveproto\Tl\Types\Other\PeerUser);
-	Suite::schema();
-});
-
 test('integration : constructors resolve through the schema',function() : void {
-	Suite::modern() || skip('the installed LiveProto still reads generated classes');
 	Suite::schema();
-	same(array('inputPeerUser','messages.sendMessage'),array(All::getConstructor(0xdde8a54c)->getClass(),All::getConstructor(0xfef48f62)->getClass()));
-	truthy(All::getConstructor(0xdde8a54c) instanceof TLObject);
+	same(array('inputPeerUser','messages.sendMessage'),array(Schema::id(0xdde8a54c)->create()->getClass(),Schema::id(0xfef48f62)->create()->getClass()));
 	$message = message();
 	truthy(Instance::is($message,'message') and Instance::is($message,'messageEmpty','message') and Instance::is($message->peer_id,'peerUser'));
 	truthy(Instance::is($message,'messageEmpty') === false and Instance::is($message) === false and Instance::is(null,'message') === false and Instance::is('message','message') === false and Instance::is(array(),'message') === false);
@@ -86,7 +67,6 @@ test('integration : constructors resolve through the schema',function() : void {
 });
 
 test('integration : requests resolve their constructors by name',function() : void {
-	Suite::modern() || skip('the installed LiveProto still reads generated classes');
 	Suite::schema();
 	$names = array('messages.sendMessage'=>'messages.sendMessage','functions.auth.bindTempAuthKey'=>'auth.bindTempAuthKey','functions.getFutureSalts'=>'getFutureSalts','types.msgsAck'=>'msgsAck','types.other.msgsAck'=>'msgsAck','cores.msgsAck'=>'msgsAck','Functions.Messages.GetMessages'=>'messages.getMessages','ping'=>'ping','other.ping'=>'ping','inputPeerSelf'=>'inputPeerSelf','types.updates.state'=>'updates.state','functions.updates.getState'=>'updates.getState');
 	foreach($names as $name => $expected):
@@ -102,10 +82,27 @@ test('integration : requests resolve their constructors by name',function() : vo
 	same(array('msgsAck',array(1,2,3)),array($request->getConstructor()->getClass(),$request->tl->msg_ids));
 	$salts = new MTRequest('functions.getFutureSalts')->withParameters(num : 32);
 	same(pack('VV',0xb921bd04,32),$salts->getBinary()->read());
-	same(array('getFutureSalts','FutureSalts'),array($salts->getConstructor()->getClass(),Tl::parseReturn($salts->getConstructor())));
-	same(array('is_flag'=>false,'flag_number'=>0,'flag_index'=>-1,'flag_indicator'=>false,'is_vector'=>true,'type'=>'int'),Tl::parseType(Tl::parseReturn(new MTRequest('contacts.getContactIDs')->tl)));
-	same(array('return'=>'Vector<int>','param'=>array('hash'=>'long')),Tl::parseDocComment(new MTRequest('contacts.getContactIDs')->tl));
-	same(array('from_peer'=>'inputpeer','id'=>'Vector<int>','random_id'=>'Vector<long>','to_peer'=>'inputpeer'),array_slice(Tl::parseParam(new MTRequest('messages.forwardMessages')->tl),0,4));
+	same(array('getFutureSalts','FutureSalts'),array($salts->getConstructor()->getClass(),$salts->getConstructor()->getType()));
+	same(array('is_flag'=>false,'flag_number'=>0,'flag_index'=>-1,'flag_indicator'=>false,'is_vector'=>true,'type'=>'int'),Tl::parseType(new MTRequest('contacts.getContactIDs')->tl->getType()));
+});
+
+test('integration : the memory cleanup releases cycles and unused descriptors',function() : void {
+	Suite::schema();
+	iterator_to_array(Schema::all(),false);
+	Memory::cleanup(true);
+	$peer = Schema::id(0xdde8a54c);
+	$cycle = new \stdClass;
+	$cycle->self = $cycle;
+	$cycle->data = str_repeat(chr(0),1 << 20);
+	$reference = \WeakReference::create($cycle);
+	unset($cycle);
+	truthy(is_null($reference->get()) === false);
+	truthy(Memory::cleanup(true) > 2000000);
+	same(null,$reference->get());
+	same(1,Schema::loaded());
+	same($peer,Schema::id(0xdde8a54c));
+	truthy(Memory::cleanup() < 1 << 20);
+	same(1,Schema::loaded());
 });
 
 ?>

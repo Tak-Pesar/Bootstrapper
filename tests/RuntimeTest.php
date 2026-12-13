@@ -183,7 +183,7 @@ test('runtime : rejects invalid data',function() : void {
 	throws(\RuntimeException::class,fn() : mixed => decode(hex('02020000 2a000000 00000000')),'The constructor id of the vector is wrong : 2a');
 });
 
-test('runtime : behaves like the generated objects',function() : void {
+test('runtime : behaves like any other instance',function() : void {
 	Suite::schema('edge');
 	$point = Schema::create('point',array('x'=>1,'y'=>2));
 	same(array('point','Point',array('_'=>'point','x'=>1,'y'=>2),'{"_":"point","x":1,"y":2}'),array($point->getClass(),$point->getType(),$point->toArray(),json_encode($point)));
@@ -210,7 +210,43 @@ test('runtime : behaves like the generated objects',function() : void {
 	same(strval(null),unserialize(serialize(new TLObject(array('x'=>1))))->getClass());
 });
 
-test('runtime : revives objects serialized by the generated classes',function() : void {
+test('runtime : decoded objects store only the fields that were sent',function() : void {
+	Suite::schema('edge');
+	$data = Schema::create('options',array('a'=>7,'f'=>true))->read();
+	$options = decode($data);
+	$expected = array('_'=>'options','a'=>7,'b'=>null,'c'=>null,'d'=>false,'e'=>null,'f'=>true,'g'=>null);
+	same($expected,$options->toArray());
+	same(json_encode($expected),json_encode($options));
+	same(array_slice($expected,1),$options->__debugInfo());
+	same(array('a'=>7,'f'=>true),unserialize(serialize($options))->__serialize()['sdtClass']);
+	same($expected,unserialize(serialize($options))->toArray());
+	$exported = eval('return '.var_export($options,true).';');
+	same($expected,$exported->toArray());
+	same(array(true,false,true,false,true,true,false),array(isset($options->a),isset($options->b),isset($options->d),isset($options['c']),isset($options['d']),isset($options->f),isset($options->nothing)));
+	same(array(7,null,false,null,false,true,null),array($options->a,$options->b,$options->d,$options['c'],$options['d'],$options->f,$options->nothing));
+	throws(\Error::class,fn() : string => $options->read(),'Unknown named parameter $nothing');
+	unset($options->nothing);
+	same($data,$options->read());
+	$options->d = null;
+	same(array(false,null),array(isset($options->d),$options->d));
+	$options->d = true;
+	$options->b = 9;
+	same(array_replace($expected,array('b'=>9,'d'=>true)),$options->toArray());
+	same(Schema::create('options',array('a'=>7,'b'=>9,'d'=>true,'f'=>true))->read(),$options->read());
+	$local = Schema::create('options',array('a'=>7));
+	same(array(array('_'=>'options','a'=>7),false,null),array($local->toArray(),isset($local->d),$local->d));
+	$copy = decode($data)->clone(Schema::create('options'));
+	same($expected,$copy->toArray());
+	Suite::schema();
+	$message = Schema::create('message',array('id'=>1,'peer_id'=>Schema::create('peerUser',array('user_id'=>1)),'date'=>1,'message'=>'x'))->read();
+	$usage = memory_get_usage();
+	$decoded = decode($message);
+	$usage = memory_get_usage() - $usage;
+	truthy($usage < 1536,'A decoded message takes '.$usage.' bytes');
+	same(array(false,null,'x',50),array($decoded->out,$decoded->media,$decoded->message,count($decoded->toArray())));
+});
+
+test('runtime : revives objects stored by older sessions',function() : void {
 	Suite::schema();
 	$legacy = fn(string $class,string $fields) : string => 'O:'.strlen($class).':"'.$class.'":1:{s:11:"'.chr(0).'*'.chr(0).'sdtClass";'.$fields.'}';
 	$peer = $legacy('Tak\\Liveproto\\Tl\\Types\\Other\\PeerUser','a:1:{s:7:"user_id";i:5;}');

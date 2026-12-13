@@ -16,15 +16,9 @@ use Tak\Liveproto\Compiler\Ast\Type;
 
 use Tak\Liveproto\Tl\Schema;
 
-use Tak\Liveproto\Tl\Descriptor;
-
 use Tak\Liveproto\Tl\Opcode;
 
-use Tak\Liveproto\Tl\Generator;
-
 use Tak\Liveproto\Utils\Instance;
-
-use Tak\Liveproto\Utils\Binary;
 
 final class Skipped extends \Exception {
 }
@@ -76,111 +70,13 @@ abstract class Suite {
 		static $programs = array();
 		return $programs[$kind] ??= Analyzer::check(...Compiler::parse(self::contents($kind)));
 	}
-	static public function schema(string $kind = 'real',int $flags = 0) : string {
-		$key = $kind.chr(46).$flags;
-		if(array_key_exists($key,self::$artifacts) === false):
-			self::$artifacts[$key] = self::folder().DIRECTORY_SEPARATOR.$key.'.bin';
-			Compiler::build(self::$artifacts[$key],self::sources($kind),$flags);
+	static public function schema(string $kind = 'real') : string {
+		if(array_key_exists($kind,self::$artifacts) === false):
+			self::$artifacts[$kind] = self::folder().DIRECTORY_SEPARATOR.$kind.'.bin';
+			Compiler::build(self::$artifacts[$kind],self::sources($kind));
 		endif;
-		Schema::load(self::$artifacts[$key]);
-		return self::$artifacts[$key];
-	}
-	static public function modern() : bool {
-		return method_exists(Binary::class,'readFields');
-	}
-}
-
-abstract class Legacy {
-	static public ? string $reuse = null;
-
-	static private ? string $folder = null;
-
-	static public function folder() : string {
-		if(is_null(self::$folder)):
-			$folder = self::$reuse ?? Suite::folder().DIRECTORY_SEPARATOR.'legacy';
-			if(is_dir($folder.DIRECTORY_SEPARATOR.'Types') === false):
-				if(defined('TLPATH') or class_exists(Generator::class,false)):
-					skip('the legacy generator is already bound to another folder');
-				endif;
-				is_dir($folder) || mkdir($folder,0777,true);
-				putenv('TLPATH='.$folder);
-				$_ENV['TLPATH'] = $folder;
-				Generator::$registry = boolval(Suite::modern() === false);
-				Generator::start();
-			endif;
-			spl_autoload_register(function(string $class) use($folder) : void {
-				$prefix = 'Tak\\Liveproto\\Tl\\';
-				if(str_starts_with($class,$prefix.'Types\\') or str_starts_with($class,$prefix.'Functions\\') or ($class === $prefix.'All' and Suite::modern() === false)):
-					$file = $folder.DIRECTORY_SEPARATOR.str_replace(chr(92),DIRECTORY_SEPARATOR,substr($class,strlen($prefix))).'.php';
-					if(is_file($file)):
-						require $file;
-					endif;
-				endif;
-			},true,true);
-			self::$folder = $folder;
-		endif;
-		return self::$folder;
-	}
-	static public function files(? string $folder = null) : array {
-		$folder ??= self::folder();
-		$files = array();
-		$iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($folder,\FilesystemIterator::SKIP_DOTS));
-		foreach($iterator as $file):
-			$files[substr($file->getPathname(),strlen($folder) + 1)] = $file->getSize();
-		endforeach;
-		ksort($files,SORT_STRING);
-		return $files;
-	}
-	static public function create(Descriptor $tl,array $dictionary = array()) : Instance {
-		self::folder();
-		return new ($tl->class())($dictionary);
-	}
-	static public function decode(string $data) : object {
-		$reader = new Binary();
-		$reader->write($data);
-		return $reader->readObject();
-	}
-}
-
-final class Reference {
-	static public function parseFile(string $path) : array {
-		$lines = explode(chr(10),file_get_contents($path));
-		$type = 'constructors';
-		$array = array();
-		foreach($lines as $line):
-			if(empty($line) === false):
-				if(preg_match('~^---(?<type>\w+)---$~',$line,$match)):
-					$type = ($match['type'] === 'functions') ? 'methods' : 'constructors';
-				elseif(preg_match('~^(?<method>[\w.]+)\#(?<id>[0-9a-f]+)(?<args>.*)?\s=\s(?<response>[\w\d<>#.?]+);$~',$line,$match)):
-					$key = ($type === 'methods') ? 'method' : 'predicate';
-					$parameters = array();
-					if(preg_match_all('~(?<bracketstart>\{)?(?<name>\w+):(?<type>[\w\d<>#.?!]+)(?<bracketend>\})?~',$match['args'],$args,PREG_SET_ORDER)):
-						foreach($args as $arg):
-							if(isset($arg['bracketstart'],$arg['bracketend']) === false):
-								$parameters []= ['name'=>$arg['name'],'type'=>$arg['type']];
-							endif;
-						endforeach;
-					endif;
-					$array[$type] []= ['raw'=>$line,'id'=>strval(hexdec($match['id'])),$key=>$match['method'],'params'=>$parameters,'type'=>$match['response']];
-				endif;
-			endif;
-		endforeach;
-		return $array;
-	}
-	static public function parseType(string $type,bool $lowercase = true) : array {
-		$data = array();
-		if(preg_match('~(?:flags(?<number>\d+)?\.(?<index>\d+)\?)?(?<type>[\w.#]+(?:<(?<vector>.*)>)?)~',$type,$match)):
-			$data['is_flag'] = boolval(strlen($match['index']) > 0);
-			$data['flag_number'] = intval(strlen($match['number']) > 0 ? $match['number'] : $data['is_flag']);
-			$data['flag_index'] = intval(strlen($match['index']) ? $match['index'] : -1);
-			$data['flag_indicator'] = boolval($match['type'] === chr(35));
-			$data['is_vector'] = isset($match['vector']);
-			$data['type'] = strval(isset($match['vector']) ? $match['vector'] : $match['type']);
-			if($lowercase):
-				$data['type'] = strtolower($data['type']);
-			endif;
-		endif;
-		return $data;
+		Schema::load(self::$artifacts[$kind]);
+		return self::$artifacts[$kind];
 	}
 }
 
@@ -223,24 +119,6 @@ final class Sampler {
 	}
 	public function combinators() : array {
 		return array_values($this->canonical);
-	}
-	public function isLegacySafe(mixed $value) : bool {
-		if($value instanceof Node):
-			foreach($this->canonical[intval($value->function).chr(32).strtolower($value->name)]->fields as $field):
-				$code = $field->code;
-				while(is_array($code)):
-					if($code[false] === Opcode::BARE or $code[false] === Opcode::BAREVECTOR):
-						return false;
-					endif;
-					$code = $code[true];
-				endwhile;
-			endforeach;
-			return $this->isLegacySafe($value->fields);
-		elseif(is_array($value)):
-			return array_all($value,$this->isLegacySafe(...));
-		else:
-			return true;
-		endif;
 	}
 	public function sample(Combinator $combinator,int $depth = 0) : Node {
 		$groups = array();
@@ -396,6 +274,26 @@ function describe(mixed $value) : string {
 	$text = (is_string($value) and preg_match('~[^\x20-\x7e]~',$value)) ? '0x'.bin2hex($value) : var_export($value,true);
 	$text = preg_replace('~\s+~',chr(32),$text);
 	return strlen($text) > 400 ? substr($text,0,400).' ...' : $text;
+}
+
+function matches(mixed $sample,mixed $decoded) : bool {
+	if($sample instanceof Node):
+		if($decoded instanceof Instance === false or $decoded->getDescriptor()->id !== Schema::constructor($sample->name)->id):
+			return false;
+		endif;
+		$fields = $decoded->toArray();
+		unset($fields['_']);
+		foreach($fields as $name => $value):
+			if(array_key_exists($name,$sample->fields) ? matches($sample->fields[$name],$value) === false : boolval($value)):
+				return false;
+			endif;
+		endforeach;
+		return empty(array_diff_key($sample->fields,$fields));
+	elseif(is_array($sample)):
+		return is_array($decoded) and count($sample) === count($decoded) and array_all($sample,fn(mixed $item,int $index) : bool => matches($item,$decoded[$index]));
+	else:
+		return $sample === $decoded or (is_int($sample) and is_float($decoded) and floatval($sample) === $decoded);
+	endif;
 }
 
 function normalize(mixed $value) : mixed {
