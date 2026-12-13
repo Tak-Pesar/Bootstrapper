@@ -61,6 +61,11 @@ abstract class Encoder {
 					is_object($value) || throw self::mismatch($tl,$name,'object',$value);
 					$data .= $value->read();
 					break;
+				case Opcode::VECTOR:
+					is_array($value) || throw self::mismatch($tl,$name,'array',$value);
+					$data .= self::VECTOR;
+					self::vector($tl,$name,$argument,$value,$data);
+					break;
 				default:
 					$data .= self::value($tl,$name,$opcode,$argument,$value);
 			endswitch;
@@ -99,10 +104,14 @@ abstract class Encoder {
 				return $value->read();
 			case Opcode::VECTOR:
 				is_array($value) || throw self::mismatch($tl,$name,'array',$value);
-				return self::VECTOR.self::vector($tl,$name,$argument,$value);
+				$data = self::VECTOR;
+				self::vector($tl,$name,$argument,$value,$data);
+				return $data;
 			case Opcode::BAREVECTOR:
 				is_array($value) || throw self::mismatch($tl,$name,'array',$value);
-				return self::vector($tl,$name,$argument,$value);
+				$data = strval(null);
+				self::vector($tl,$name,$argument,$value,$data);
+				return $data;
 			case Opcode::BARE:
 				is_object($value) || throw self::mismatch($tl,$name,'object',$value);
 				$data = $value->read();
@@ -112,27 +121,29 @@ abstract class Encoder {
 				throw new \LogicException($tl->name.'::request() : Argument $'.$name.' can not be serialized');
 		endswitch;
 	}
-	static private function vector(Descriptor $tl,string $name,array $code,array $values) : string {
+	static private function vector(Descriptor $tl,string $name,array $code,array $values,string & $data) : void {
 		list($opcode,$argument) = $code;
-		$data = pack('V',count($values));
+		$data .= pack('V',count($values));
 		switch($opcode):
 			case Opcode::INT:
-				return $data.pack('V*',...array_values($values));
+				$data .= pack('V*',...array_values($values));
+				break;
 			case Opcode::LONG:
-				return $data.pack('P*',...array_values($values));
+				$data .= pack('P*',...array_values($values));
+				break;
 			case Opcode::DOUBLE:
-				return $data.pack('e*',...array_values($values));
+				$data .= pack('e*',...array_values($values));
+				break;
 			case Opcode::OBJECT:
 				foreach($values as $value):
 					is_object($value) || throw self::mismatch($tl,$name,'object[]',$value);
 					$data .= $value->read();
 				endforeach;
-				return $data;
+				break;
 			default:
 				foreach($values as $value):
 					$data .= self::value($tl,$name,$opcode,$argument,$value);
 				endforeach;
-				return $data;
 		endswitch;
 	}
 	static private function positional(Descriptor $tl,array $arguments) : array {

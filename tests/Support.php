@@ -91,19 +91,23 @@ abstract class Suite {
 }
 
 abstract class Legacy {
+	static public ? string $reuse = null;
+
 	static private ? string $folder = null;
 
 	static public function folder() : string {
 		if(is_null(self::$folder)):
-			$folder = Suite::folder().DIRECTORY_SEPARATOR.'legacy';
-			if(defined('TLPATH') or class_exists(Generator::class,false)):
-				skip('the legacy generator is already bound to another folder');
+			$folder = self::$reuse ?? Suite::folder().DIRECTORY_SEPARATOR.'legacy';
+			if(is_dir($folder.DIRECTORY_SEPARATOR.'Types') === false):
+				if(defined('TLPATH') or class_exists(Generator::class,false)):
+					skip('the legacy generator is already bound to another folder');
+				endif;
+				is_dir($folder) || mkdir($folder,0777,true);
+				putenv('TLPATH='.$folder);
+				$_ENV['TLPATH'] = $folder;
+				Generator::$registry = boolval(Suite::modern() === false);
+				Generator::start();
 			endif;
-			mkdir($folder,0777,true);
-			putenv('TLPATH='.$folder);
-			$_ENV['TLPATH'] = $folder;
-			Generator::$registry = boolval(Suite::modern() === false);
-			Generator::start();
 			spl_autoload_register(function(string $class) use($folder) : void {
 				$prefix = 'Tak\\Liveproto\\Tl\\';
 				if(str_starts_with($class,$prefix.'Types\\') or str_starts_with($class,$prefix.'Functions\\') or ($class === $prefix.'All' and Suite::modern() === false)):

@@ -46,6 +46,9 @@ The old class generator is still here as a bridge
 php tests/run.php
 php tests/run.php compatibility
 php benchmarks/run.php
+php benchmarks/scale.php classes > classes.json
+php benchmarks/scale.php schema > schema.json
+php benchmarks/scale.php compare classes.json schema.json
 ```
 
 Set `TLAUTOLOAD=/path/to/vendor/autoload.php` when the package is not installed inside a `vendor` directory
