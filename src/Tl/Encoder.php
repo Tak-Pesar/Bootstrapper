@@ -73,7 +73,7 @@ abstract class Encoder {
 		foreach($flags as list($position,$value)):
 			$data = substr_replace($data,pack('V',$value),$position,4);
 		endforeach;
-		if($given !== count($arguments) and $unknown = array_diff_key($arguments,$tl->names)):
+		if($given !== count($arguments) and $unknown = array_diff_key($arguments,$tl->defaults ?? $tl->defaults())):
 			throw new \Error($tl->name.'::request() : Unknown named parameter $'.array_key_first($unknown));
 		endif;
 		return $data;

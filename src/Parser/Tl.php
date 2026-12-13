@@ -12,8 +12,6 @@ use Tak\Liveproto\Compiler\SyntaxError;
 
 use Tak\Liveproto\Compiler\Ast\Parameter;
 
-use Tak\Liveproto\Tl\TLObject;
-
 use function Tak\Asyncio\File\read;
 
 use function Tak\Asyncio\File\write;
@@ -59,42 +57,6 @@ readonly class Tl {
 			$data['type'] = strtolower($data['type']);
 		endif;
 		return $data;
-	}
-	static function parseDocComment(object $class) : array {
-		$array = array();
-		if($class instanceof TLObject):
-			$tl = $class->getDescriptor();
-			$array['return'] = $tl->type;
-			$array['param'] = array();
-			foreach($tl->order as $name):
-				$parsed = self::parseType($tl->params[$name]);
-				$array['param'][$name] = $parsed['is_vector'] ? 'Vector<'.$parsed['type'].'>' : $parsed['type'];
-			endforeach;
-			return $array;
-		endif;
-		$reflection = new \ReflectionClass($class);
-		$docComment = $reflection->getDocComment();
-		if(preg_match('~@return\s(?<return>.+)~',$docComment,$match)):
-			$array['return'] = $match['return'];
-		endif;
-		if(preg_match('~@param\s(?<param>.+)~',$docComment,$match)):
-			$split = explode(chr(32),$match['param']);
-			for($i = 0;$i < count($split);$i += 2):
-				$array['param'][$split[$i + 1]] = $split[$i];
-			endfor;
-		endif;
-		return $array;
-	}
-	static function parseReturn(object $class) : string {
-		if($class instanceof TLObject):
-			return $class->getType();
-		endif;
-		$parsed = self::parseDocComment($class);
-		return $parsed['return'] ?? throw new \RuntimeException('The return of object not found');
-	}
-	static function parseParam(object $class) : array {
-		$parsed = self::parseDocComment($class);
-		return $parsed['param'] ?? throw new \RuntimeException('The parameters of object not found');
 	}
 }
 

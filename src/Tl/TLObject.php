@@ -9,8 +9,32 @@ use Tak\Liveproto\Utils\Binary;
 use Tak\Liveproto\Utils\Instance;
 
 final class TLObject extends Instance {
-	public function __construct(array $dictionary = array(),protected ? Descriptor $tl = null){
+	public function __construct(array $dictionary = array(),protected ? Descriptor $tl = null,protected bool $dense = false){
 		$this->sdtClass = $dictionary;
+	}
+	public function &__get(string $name) : mixed {
+		if(isset($this->sdtClass[$name]) === false):
+			$this->sdtClass[$name] = $this->absent($name);
+		endif;
+		return $this->sdtClass[$name];
+	}
+	public function __isset(string $name) : bool {
+		return isset($this->sdtClass[$name]) or $this->absent($name) === false;
+	}
+	public function &offsetGet(mixed $offset) : mixed {
+		if(isset($this->sdtClass[$offset]) === false):
+			$this->sdtClass[$offset] = $this->absent($offset);
+		endif;
+		return $this->sdtClass[$offset];
+	}
+	public function offsetExists(mixed $offset) : bool {
+		return isset($this->sdtClass[$offset]) or $this->absent($offset) === false;
+	}
+	protected function fields() : array {
+		return $this->dense ? array_replace($this->tl->defaults ?? $this->tl->defaults(),$this->sdtClass) : $this->sdtClass;
+	}
+	private function absent(mixed $name) : ? bool {
+		return ($this->dense and array_key_exists($name,$this->sdtClass) === false) ? (($this->tl->defaults ?? $this->tl->defaults())[$name] ?? null) : null;
 	}
 	static public function revive(mixed $value) : mixed {
 		if(is_array($value)):
@@ -51,7 +75,7 @@ final class TLObject extends Instance {
 	public function stream(bool $resolveKeys = false) : Binary {
 		$tl = $this->getDescriptor();
 		$writer = new Binary(true);
-		return $writer->write(Encoder::encode($tl,$resolveKeys ? array_intersect_key($this->sdtClass,$tl->names) : $this->sdtClass));
+		return $writer->write(Encoder::encode($tl,$resolveKeys ? array_intersect_key($this->sdtClass,$tl->defaults ?? $tl->defaults()) : $this->sdtClass));
 	}
 	public function read() : string {
 		return Encoder::encode($this->tl ?? $this->getDescriptor(),$this->sdtClass);
@@ -66,7 +90,7 @@ final class TLObject extends Instance {
 		return $this->getDescriptor()->type;
 	}
 	public function clone(string | object $object,bool $deep = false) : object {
-		$cloned = $object instanceof self ? $object->with($this->sdtClass) : new $object($this->sdtClass);
+		$cloned = $object instanceof self ? $object->with($this->fields()) : new $object($this->fields());
 		if($cloned instanceof Instance):
 			$cloned = $cloned->setClient($this->getClient());
 			if($deep):
@@ -76,14 +100,15 @@ final class TLObject extends Instance {
 		return $cloned;
 	}
 	public function __serialize() : array {
-		return array('tl'=>$this->tl?->name,'function'=>$this->tl?->function,'sdtClass'=>$this->sdtClass);
+		return array('tl'=>$this->tl?->name,'function'=>$this->tl?->function,'dense'=>$this->dense,'sdtClass'=>$this->sdtClass);
 	}
 	public function __unserialize(array $data) : void {
 		$this->sdtClass = self::revive($data['sdtClass'] ?? array());
 		$this->tl = is_null($data['tl'] ?? null) ? null : ($data['function'] ? Schema::method($data['tl']) : Schema::constructor($data['tl']));
+		$this->dense = boolval(is_null($this->tl) === false and ($data['dense'] ?? false));
 	}
 	static public function __set_state(array $arrays) : object {
-		return new self($arrays['sdtClass'],$arrays['tl'] ?? null);
+		return new self($arrays['sdtClass'],$arrays['tl'] ?? null,boolval(isset($arrays['tl']) and ($arrays['dense'] ?? false)));
 	}
 }
 

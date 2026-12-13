@@ -19,7 +19,7 @@ abstract class Decoder {
 		};
 	}
 	static public function fields(Descriptor $tl,string $data,int & $offset) : TLObject {
-		$result = $tl->defaults;
+		$result = array();
 		$flags = array();
 		foreach($tl->fields as list($opcode,$name,$slot,$mask,$argument)):
 			if($mask !== 0 and ($flags[$slot] & $mask) === 0):
@@ -64,7 +64,7 @@ abstract class Decoder {
 			endswitch;
 		endforeach;
 		$offset <= strlen($data) || throw new \RuntimeException('Unexpected end of data while reading '.$tl->name);
-		return new TLObject($result,$tl);
+		return new TLObject($result,$tl,true);
 	}
 	static public function result(Descriptor $tl,string $data,int & $offset) : mixed {
 		list($opcode,$argument) = $tl->result ?? array(Opcode::OBJECT,null);

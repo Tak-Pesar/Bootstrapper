@@ -4,50 +4,62 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Tl;
 
-use Tak\Liveproto\Utils\Instance;
-
 final class Descriptor {
-	public readonly string $header;
-	public readonly array $names;
-	public readonly array $defaults;
-	public readonly array $order;
-	public readonly array $flags;
-
-	public function __construct(public readonly int $id,public readonly string $name,public readonly string $predicate,public readonly string $type,public readonly bool $function,public readonly int $layer,public readonly array $fields,public readonly array $params,public readonly ? array $result){
-		$names = array();
-		$defaults = array();
-		$required = array();
-		$optional = array();
-		$flags = array();
-		foreach($fields as list($opcode,$name,$slot,$mask,$argument)):
-			if($opcode === Opcode::FLAGS):
-				$flags[$argument] ??= array();
-			else:
-				$names[$name] = true;
-				$defaults[$name] = $opcode === Opcode::TRUE ? false : null;
-				if($mask === 0):
-					$required []= $name;
-				else:
-					$optional []= $name;
-					$flags[$slot] []= array($name,$mask,$opcode === Opcode::TRUE);
+	public private(set) ? array $defaults = null;
+	public int $id {
+		get => unpack('V',$this->header)[true];
+	}
+	public int $layer {
+		get => Schema::describe($this->origin)['layer'];
+	}
+	public string $predicate {
+		get => Schema::describe($this->origin)['predicate'];
+	}
+	public string $type {
+		get => Schema::describe($this->origin)['type'];
+	}
+	public array $names {
+		get => array_fill_keys(array_keys($this->defaults ?? $this->defaults()),true);
+	}
+	public array $order {
+		get {
+			$required = array();
+			$optional = array();
+			foreach($this->fields as list($opcode,$name,$slot,$mask)):
+				if($opcode !== Opcode::FLAGS):
+					if($mask === 0):
+						$required []= $name;
+					else:
+						$optional []= $name;
+					endif;
 				endif;
+			endforeach;
+			return array_merge($required,$optional);
+		}
+	}
+	public array $params {
+		get => Schema::params($this->origin,$this->fields);
+	}
+
+	public function __construct(public readonly string $name,public readonly bool $function,public readonly string $header,public readonly array $fields,public readonly ? array $result,private readonly int $origin){
+	}
+	public function create(array $dictionary = array()) : TLObject {
+		return new TLObject($dictionary,$this);
+	}
+	public function defaults() : array {
+		$defaults = array();
+		foreach($this->fields as list($opcode,$name)):
+			if($opcode !== Opcode::FLAGS):
+				$defaults[$name] = $opcode === Opcode::TRUE ? false : null;
 			endif;
 		endforeach;
-		$this->header = pack('V',$id);
-		$this->names = $names;
-		$this->defaults = $defaults;
-		$this->order = array_merge($required,$optional);
-		$this->flags = $flags;
+		return $this->defaults = $defaults;
 	}
-	public function create(array $dictionary = array()) : Instance {
-		return Schema::classes() ? new ($this->class())($dictionary) : new TLObject($dictionary,$this);
+	public function __debugInfo() : array {
+		return array('id'=>$this->id,'name'=>$this->name,'type'=>$this->type,'function'=>$this->function,'params'=>$this->params);
 	}
 	static public function __set_state(array $properties) : object {
 		return $properties['function'] ? Schema::method($properties['name']) : Schema::constructor($properties['name']);
-	}
-	public function class() : string {
-		$split = explode(chr(46),$this->name,2);
-		return 'Tak\\Liveproto\\Tl\\'.($this->function ? 'Functions' : 'Types').'\\'.(count($split) > 1 ? ucfirst($split[false]) : 'Other').'\\'.ucfirst(end($split));
 	}
 }
 

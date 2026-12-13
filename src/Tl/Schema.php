@@ -6,22 +6,20 @@ namespace Tak\Liveproto\Tl;
 
 use Tak\Liveproto\Compiler\Compiler;
 
-use Tak\Liveproto\Utils\Instance;
-
 abstract class Schema {
 	public const string MAGIC = 'LPTL';
-	public const int VERSION = 1;
-	public const int HEADER = 96;
-	public const int CLASSES = 1;
+	public const int VERSION = 2;
+	public const int HEADER = 80;
 
 	static private ? string $blob = null;
 	static private array $header = array();
-	static private bool $classes = false;
 	static private array $ids = array();
-	static private array $records = array();
 	static private array $methods = array();
 	static private array $constructors = array();
-	static private array $strings = array();
+	static private array $records = array();
+	static private array $aged = array();
+	static private array $fields = array();
+	static private array $codes = array();
 	static private array $layers = array();
 
 	static public function path() : string {
@@ -31,7 +29,7 @@ abstract class Schema {
 		if(strlen($blob) < self::HEADER or str_starts_with($blob,self::MAGIC) === false):
 			return null;
 		endif;
-		$header = unpack('vversion/vflags/Vchecksum/Vsize/a32fingerprint/Vsources/Vids/Vmethods/Vconstructors/Vstrings/V7offset',$blob,strlen(self::MAGIC));
+		$header = unpack('Vversion/Vchecksum/Vsize/a32fingerprint/Vsources/Vids/Vmethods/Vconstructors/V4offset',$blob,strlen(self::MAGIC));
 		return ($header['version'] === self::VERSION and $header['size'] === ($size ?? strlen($blob))) ? $header : null;
 	}
 	static public function load(? string $path = null) : void {
@@ -43,21 +41,17 @@ abstract class Schema {
 			$header = self::header($blob);
 		endif;
 		if(is_null($header) or crc32(substr($blob,self::HEADER)) !== $header['checksum']):
-			throw new \RuntimeException('Please rerun TL Generator again because the compiled schema is missing or damaged !');
+			throw new \RuntimeException('Please run composer dump-autoload again because the compiled schema is missing or damaged !');
 		endif;
 		self::$blob = $blob;
 		self::$header = $header;
-		self::$classes = boolval($header['flags'] & self::CLASSES);
 		self::$ids = array();
-		self::$records = array();
 		self::$methods = array();
 		self::$constructors = array();
-		self::$strings = array();
+		self::$records = array();
+		self::$aged = array();
+		self::$fields = array();
 		self::$layers = array();
-	}
-	static public function classes() : bool {
-		self::$blob ?? self::load();
-		return self::$classes;
 	}
 	static public function fingerprint() : string {
 		self::$blob ?? self::load();
@@ -77,10 +71,10 @@ abstract class Schema {
 			$high = self::$header['ids'] - 1;
 			while($low <= $high):
 				$middle = ($low + $high) >> 1;
-				$entry = unpack('Vid/Voffset',self::$blob,self::$header['offset2'] + ($middle << 3));
-				if($entry['id'] === $id):
-					return self::$ids[$id] = self::record($entry['offset']);
-				elseif($entry['id'] < $id):
+				$entry = unpack('V',self::$blob,self::$header['offset2'] + ($middle << 3))[true];
+				if($entry === $id):
+					return self::$ids[$id] = self::record(unpack('V',self::$blob,self::$header['offset2'] + ($middle << 3) + 4)[true]);
+				elseif($entry < $id):
 					$low = $middle + 1;
 				else:
 					$high = $middle - 1;
@@ -104,9 +98,9 @@ abstract class Schema {
 		endif;
 		return self::$constructors[$name];
 	}
-	static public function create(string $name,array $dictionary = array()) : Instance {
+	static public function create(string $name,array $dictionary = array()) : TLObject {
 		$tl = self::constructor($name) ?? throw new \Exception('The constructor '.$name.' not found !');
-		return $tl->create($dictionary);
+		return new TLObject($dictionary,$tl);
 	}
 	static public function all() : \Generator {
 		self::$blob ?? self::load();
@@ -121,11 +115,51 @@ abstract class Schema {
 			endforeach;
 		endforeach;
 	}
+	static public function sweep() : int {
+		$dropped = count(array_diff_key(self::$aged,self::$records));
+		self::$aged = self::$records;
+		self::$ids = array();
+		self::$methods = array();
+		self::$constructors = array();
+		self::$records = array();
+		self::$fields = array();
+		foreach(self::$aged as $tl):
+			foreach($tl->fields as $field):
+				self::$fields[$field[5]] = $field;
+			endforeach;
+		endforeach;
+		return $dropped;
+	}
+	static public function loaded() : int {
+		return count(self::$records + self::$aged);
+	}
+	static public function describe(int $origin) : array {
+		$head = self::head(self::offset($origin));
+		return array('layer'=>$head['layer'],'predicate'=>self::string($head['predicate']),'type'=>self::string($head['type']));
+	}
+	static public function params(int $origin,array $fields) : array {
+		self::offset($origin);
+		$params = array();
+		foreach($fields as $field):
+			$params[$field[true]] = self::string(unpack('V',self::$blob,$field[5] + 4)[true]);
+		endforeach;
+		return $params;
+	}
+	static private function offset(int $origin) : int {
+		(($origin >> 32) & 0xffffffff) === (self::$header['checksum'] ?? null) || throw new \LogicException('The schema of this descriptor is no longer loaded !');
+		return $origin & 0xffffffff;
+	}
+	static private function head(int $offset) : array {
+		return unpack('Vid/Cfunction/Ccount/vlayer/Vname/Vpredicate/Vtype/Cresult',self::$blob,$offset);
+	}
+	static private function string(int $position) : string {
+		return substr(self::$blob,$position + 2,unpack('v',self::$blob,$position)[true]);
+	}
 	static private function layers() : array {
 		self::$blob ?? self::load();
 		if(empty(self::$layers)):
 			for($i = 0;$i < self::$header['sources'];$i++):
-				$source = unpack('vname/vreserved/Vlayer',self::$blob,self::$header['offset1'] + ($i << 3));
+				$source = unpack('Vname/Vlayer',self::$blob,self::$header['offset1'] + ($i << 3));
 				self::$layers[self::string($source['name'])] = $source['layer'];
 			endfor;
 		endif;
@@ -149,32 +183,31 @@ abstract class Schema {
 			if($entry['hash'] !== $hash):
 				break;
 			endif;
-			$tl = self::record($entry['offset']);
-			if(strtolower($tl->name) === $key):
-				return $tl;
+			if(strtolower(self::string(self::head($entry['offset'])['name'])) === $key):
+				return self::record($entry['offset']);
 			endif;
 		endfor;
 		return null;
 	}
 	static private function record(int $offset) : Descriptor {
-		if(array_key_exists($offset,self::$records) === false):
-			$position = self::$header['offset7'] + $offset;
-			$head = unpack('Vid/Cfunction/Ccount/vlayer/vname/vpredicate/vtype/Cresult',self::$blob,$position);
-			$position += 15;
-			$result = $head['result'] > 0 ? self::code($position) : null;
-			$fields = array();
-			$params = array();
-			for($i = 0;$i < $head['count'];$i++):
-				$field = unpack('vname/vtext/Cslot/Cbit',self::$blob,$position);
-				$position += 6;
-				list($opcode,$argument) = self::code($position);
-				$name = self::string($field['name']);
-				$fields []= array($opcode,$name,$field['slot'],$field['slot'] === 0xff ? 0 : 1 << $field['bit'],$argument);
-				$params[$name] = self::string($field['text']);
-			endfor;
-			self::$records[$offset] = new Descriptor($head['id'],self::string($head['name']),self::string($head['predicate']),self::string($head['type']),boolval($head['function']),$head['layer'],$fields,$params,$result);
-		endif;
-		return self::$records[$offset];
+		return self::$records[$offset] ??= self::$aged[$offset] ?? self::decode($offset);
+	}
+	static private function decode(int $offset) : Descriptor {
+		$head = self::head($offset);
+		$position = $offset + 21;
+		$result = $head['result'] > 0 ? self::code($position) : null;
+		$fields = array();
+		for($i = 0;$i < $head['count'];$i++):
+			$field = unpack('V',self::$blob,$position + ($i << 2))[true];
+			$fields []= self::$fields[$field] ??= self::field($field);
+		endfor;
+		return new Descriptor(self::string($head['name']),boolval($head['function']),substr(self::$blob,$offset,4),$fields,$result,(self::$header['checksum'] << 32) | $offset);
+	}
+	static private function field(int $offset) : array {
+		$field = unpack('Vname/Vtext/Cslot/Cbit',self::$blob,$offset);
+		$position = $offset + 10;
+		list($opcode,$argument) = self::code($position);
+		return array($opcode,self::string($field['name']),$field['slot'],$field['slot'] === 0xff ? 0 : 1 << $field['bit'],$argument,$offset);
 	}
 	static private function code(int & $position) : array {
 		$opcode = ord(self::$blob[$position++]);
@@ -188,15 +221,8 @@ abstract class Schema {
 				$position += 4;
 				return array($opcode,unpack('V',self::$blob,$position - 4)[true]);
 			default:
-				return array($opcode,null);
+				return self::$codes[$opcode] ??= array($opcode,null);
 		endswitch;
-	}
-	static private function string(int $index) : string {
-		if(array_key_exists($index,self::$strings) === false):
-			$range = unpack('Vfrom/Vto',self::$blob,self::$header['offset5'] + ($index << 2));
-			self::$strings[$index] = substr(self::$blob,self::$header['offset6'] + $range['from'],$range['to'] - $range['from']);
-		endif;
-		return self::$strings[$index];
 	}
 }
 
