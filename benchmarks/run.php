@@ -130,7 +130,10 @@ line('emitting the artifact',number_format($emission,1).' ms');
 
 $output = Suite::folder().DIRECTORY_SEPARATOR.'benchmark.bin';
 
-list($build) = measure(fn() : bool => Compiler::build($output,force : true));
+list($build) = measure(function() use($output) : bool {
+	@unlink($output);
+	return Compiler::build($output);
+});
 
 list($cached) = measure(fn() : bool => Compiler::build($output),20);
 

@@ -73,17 +73,13 @@ abstract class Encoder {
 		foreach($flags as list($position,$value)):
 			$data = substr_replace($data,pack('V',$value),$position,4);
 		endforeach;
-		if($given !== count($arguments) and $unknown = array_diff_key($arguments,$tl->defaults ?? $tl->defaults())):
+		if($given !== count($arguments) and $unknown = array_diff_key($arguments,$tl->defaults)):
 			throw new \Error($tl->name.'::request() : Unknown named parameter $'.array_key_first($unknown));
 		endif;
 		return $data;
 	}
 	static private function value(Descriptor $tl,string $name,int $opcode,mixed $argument,mixed $value) : string {
 		switch($opcode):
-			case Opcode::INT:
-				return pack('V',$value);
-			case Opcode::LONG:
-				return pack('P',$value);
 			case Opcode::DOUBLE:
 				(is_float($value) or is_int($value)) || throw self::mismatch($tl,$name,'float',$value);
 				return pack('e',$value);
@@ -99,9 +95,6 @@ abstract class Encoder {
 			case Opcode::BOOL:
 				is_bool($value) || throw self::mismatch($tl,$name,'bool',$value);
 				return $value ? self::TRUE : self::FALSE;
-			case Opcode::OBJECT:
-				is_object($value) || throw self::mismatch($tl,$name,'object',$value);
-				return $value->read();
 			case Opcode::VECTOR:
 				is_array($value) || throw self::mismatch($tl,$name,'array',$value);
 				$data = self::VECTOR;

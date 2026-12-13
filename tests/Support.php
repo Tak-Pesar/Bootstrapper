@@ -150,14 +150,14 @@ final class Sampler {
 	private function present(Combinator $combinator,string $flag,int $bit,int $depth) : bool {
 		if($depth >= self::DEPTH):
 			foreach($combinator->declaration->parameters as $parameter):
-				if($parameter->flag === $flag and $parameter->bit === $bit and $this->heavy($parameter->type,$combinator)):
+				if($parameter->flag === $flag and $parameter->bit === $bit and $this->heavy($parameter->type)):
 					return false;
 				endif;
 			endforeach;
 		endif;
 		return boolval(mt_rand(0,1));
 	}
-	private function heavy(Type $type,Combinator $combinator) : bool {
+	private function heavy(Type $type) : bool {
 		if($type->name === 'Vector' or $type->name === 'vector'):
 			return false;
 		else:

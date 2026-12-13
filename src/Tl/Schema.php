@@ -53,10 +53,6 @@ abstract class Schema {
 		self::$fields = array();
 		self::$layers = array();
 	}
-	static public function fingerprint() : string {
-		self::$blob ?? self::load();
-		return bin2hex(self::$header['fingerprint']);
-	}
 	static public function layer(bool $secret = false) : int {
 		return self::layers()[$secret ? 'secret.tl' : 'api.tl'] ?? throw new \Exception('The desired layer was not found !');
 	}
@@ -85,22 +81,13 @@ abstract class Schema {
 		return self::$ids[$id];
 	}
 	static public function method(string $name) : ? Descriptor {
-		if(array_key_exists($name,self::$methods) === false):
-			self::$blob ?? self::load();
-			self::$methods[$name] = self::search($name,self::$header['methods'],self::$header['offset3']);
-		endif;
-		return self::$methods[$name];
+		return array_key_exists($name,self::$methods) ? self::$methods[$name] : self::$methods[$name] = self::search($name,'methods','offset3');
 	}
 	static public function constructor(string $name) : ? Descriptor {
-		if(array_key_exists($name,self::$constructors) === false):
-			self::$blob ?? self::load();
-			self::$constructors[$name] = self::search($name,self::$header['constructors'],self::$header['offset4']);
-		endif;
-		return self::$constructors[$name];
+		return array_key_exists($name,self::$constructors) ? self::$constructors[$name] : self::$constructors[$name] = self::search($name,'constructors','offset4');
 	}
 	static public function create(string $name,array $dictionary = array()) : TLObject {
-		$tl = self::constructor($name) ?? throw new \Exception('The constructor '.$name.' not found !');
-		return new TLObject($dictionary,$tl);
+		return (self::constructor($name) ?? throw new \Exception('The constructor '.$name.' not found !'))->create($dictionary);
 	}
 	static public function all() : \Generator {
 		self::$blob ?? self::load();
@@ -165,7 +152,10 @@ abstract class Schema {
 		endif;
 		return self::$layers;
 	}
-	static private function search(string $name,int $count,int $base) : ? Descriptor {
+	static private function search(string $name,string $section,string $offset) : ? Descriptor {
+		self::$blob ?? self::load();
+		$count = self::$header[$section];
+		$base = self::$header[$offset];
 		$key = strtolower($name);
 		$hash = crc32($key);
 		$low = 0;

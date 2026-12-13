@@ -31,29 +31,26 @@ final class TLObject extends Instance {
 		return isset($this->sdtClass[$offset]) or $this->absent($offset) === false;
 	}
 	protected function fields() : array {
-		return $this->dense ? array_replace($this->tl->defaults ?? $this->tl->defaults(),$this->sdtClass) : $this->sdtClass;
+		return $this->dense ? array_replace($this->tl->defaults,$this->sdtClass) : $this->sdtClass;
 	}
 	private function absent(mixed $name) : ? bool {
-		return ($this->dense and array_key_exists($name,$this->sdtClass) === false) ? (($this->tl->defaults ?? $this->tl->defaults())[$name] ?? null) : null;
+		return ($this->dense and array_key_exists($name,$this->sdtClass) === false) ? ($this->tl->defaults[$name] ?? null) : null;
 	}
 	public function with(array $dictionary) : static {
 		return new self($dictionary,$this->tl);
 	}
 	public function request(mixed ...$arguments) : Binary {
-		$writer = new Binary(true);
-		return $writer->write(Encoder::encode($this->getDescriptor(),$arguments));
+		return new Binary(true)->write(Encoder::encode($this->getDescriptor(),$arguments));
 	}
 	public function response(Binary $reader) : object {
 		$tl = $this->getDescriptor();
 		return $tl->function ? new self(array('result'=>$reader->readObject()),$tl) : $reader->readFields($tl);
 	}
-	public function stream(bool $resolveKeys = false) : Binary {
-		$tl = $this->getDescriptor();
-		$writer = new Binary(true);
-		return $writer->write(Encoder::encode($tl,$resolveKeys ? array_intersect_key($this->sdtClass,$tl->defaults ?? $tl->defaults()) : $this->sdtClass));
-	}
 	public function read() : string {
-		return Encoder::encode($this->tl ?? $this->getDescriptor(),$this->sdtClass);
+		return Encoder::encode($this->getDescriptor(),$this->sdtClass);
+	}
+	public function write(Binary $writer) : Binary {
+		return $writer->write($this->read());
 	}
 	public function getDescriptor() : Descriptor {
 		return $this->tl ?? throw new \LogicException('The object is not bound to any constructor !');
@@ -65,14 +62,11 @@ final class TLObject extends Instance {
 		return $this->getDescriptor()->type;
 	}
 	public function clone(string | object $object,bool $deep = false) : object {
-		$cloned = $object instanceof self ? $object->with($this->fields()) : new $object($this->fields());
-		if($cloned instanceof Instance):
-			$cloned = $cloned->setClient($this->getClient());
-			if($deep):
-				$cloned = $cloned->stream(true)->readObject();
-			endif;
+		if($deep and $object instanceof self):
+			return $object->request(...array_intersect_key($this->fields(),$object->getDescriptor()->defaults))->readObject();
+		else:
+			return parent::clone($object);
 		endif;
-		return $cloned;
 	}
 	public function __serialize() : array {
 		return array('tl'=>$this->tl?->name,'function'=>$this->tl?->function,'dense'=>$this->dense,'sdtClass'=>$this->sdtClass);

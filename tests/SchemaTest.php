@@ -15,12 +15,11 @@ use Tak\Liveproto\Tl\TLObject;
 use Tak\Liveproto\Tl\Opcode;
 
 test('schema : reads layers and the fingerprint from the header',function() : void {
-	$path = Suite::schema();
+	Suite::schema();
 	preg_match('~^// LAYER (\d+)~m',Suite::contents()['api.tl'],$api);
 	preg_match('~^// LAYER (\d+)~m',Suite::contents()['secret.tl'],$secret);
 	same(intval($api[1]),Schema::layer());
 	same(intval($secret[1]),Schema::layer(true));
-	same(bin2hex(Schema::header(file_get_contents($path))['fingerprint']),Schema::fingerprint());
 	Suite::schema('edge');
 	throws(\Exception::class,fn() : int => Schema::layer(),'The desired layer was not found');
 	throws(\Exception::class,fn() : int => Schema::layer(true),'The desired layer was not found');
@@ -86,7 +85,6 @@ test('schema : keeps the first declaration of an id and the last of a name',func
 test('schema : describes fields for the runtime',function() : void {
 	Suite::schema('edge');
 	$tl = Schema::constructor('options');
-	same(null,$tl->defaults);
 	same(array(0x203,'options','options','Options',false),array($tl->id,$tl->name,$tl->predicate,$tl->type,$tl->function));
 	same(pack('V',0x203),$tl->header);
 	same(array(
@@ -101,8 +99,7 @@ test('schema : describes fields for the runtime',function() : void {
 		array(Opcode::OBJECT,'g',0,1 << 6,null)
 	),array_map(fn(array $field) : array => array_slice($field,0,5),$tl->fields));
 	same(array('flags'=>'#','flags2'=>'#','a'=>'flags.0?int','b'=>'flags2.0?long','c'=>'flags.31?string','d'=>'flags2.31?true','e'=>'flags.5?Vector<int>','f'=>'flags2.5?Bool','g'=>'flags.6?Numbers'),$tl->params);
-	same(array('a'=>null,'b'=>null,'c'=>null,'d'=>false,'e'=>null,'f'=>null,'g'=>null),$tl->defaults());
-	same($tl->defaults(),$tl->defaults);
+	same(array('a'=>null,'b'=>null,'c'=>null,'d'=>false,'e'=>null,'f'=>null,'g'=>null),$tl->defaults);
 	same(null,$tl->result);
 	$draw = Schema::method('shape.draw');
 	same(array('shape','fast'),$draw->order);
@@ -118,8 +115,8 @@ test('schema : names every combinator after its predicate',function() : void {
 	foreach(Schema::all() as $tl):
 		same(Combinator::alias($tl->predicate,$tl->function),$tl->name);
 		same(pack('V',$tl->id),$tl->header);
-		same(array_keys($tl->defaults()),array_values(array_diff(array_keys($tl->params),array_column(array_filter($tl->fields,fn(array $field) : bool => $field[0] === Opcode::FLAGS),1))));
-		same(count($tl->defaults()),count($tl->order));
+		same(array_keys($tl->defaults),array_values(array_diff(array_keys($tl->params),array_column(array_filter($tl->fields,fn(array $field) : bool => $field[0] === Opcode::FLAGS),1))));
+		same(count($tl->defaults),count($tl->order));
 	endforeach;
 	same(array('messages.sendMessage','trueObject','pQInnerDataDc'),array(Schema::method('messages.sendMessage')->name,Schema::constructor('trueObject')->name,Schema::constructor('pQInnerDataDc')->name));
 });
@@ -177,7 +174,7 @@ test('schema : descriptors outlive a reload of their schema',function() : void {
 	Suite::schema();
 	same(array('messages.sendMessage','Updates','messages.sendMessage',true),array($send->name,$send->type,$send->predicate,$send->function));
 	Suite::schema('edge');
-	same(array('messages.sendMessage',0xfef48f62,true,array('no_webpage','silent')),array($send->name,$send->id,$send->function,array_slice(array_keys($send->defaults()),0,2)));
+	same(array('messages.sendMessage',0xfef48f62,true,array('no_webpage','silent')),array($send->name,$send->id,$send->function,array_slice(array_keys($send->defaults),0,2)));
 	same(pack('VPP',0xdde8a54c,5,6),$peer->read());
 	same(null,Schema::method('messages.sendMessage'));
 	throws(\LogicException::class,fn() : string => $send->type,'The schema of this descriptor is no longer loaded');

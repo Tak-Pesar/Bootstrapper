@@ -27,14 +27,14 @@ abstract class Compiler {
 	static public function compile(array $contents) : string {
 		return Emitter::emit(Analyzer::check(...self::parse($contents)),self::fingerprint($contents));
 	}
-	static public function build(? string $output = null,array $sources = array(),bool $force = false) : bool {
+	static public function build(? string $output = null,array $sources = array()) : bool {
 		$output ??= Schema::path();
 		$contents = array();
 		foreach(empty($sources) ? self::sources() : $sources as $source):
 			$content = @file_get_contents($source);
 			$contents[basename($source)] = is_string($content) ? $content : throw new \RuntimeException('Could not read the schema source '.$source);
 		endforeach;
-		if($force === false and is_file($output)):
+		if(is_file($output)):
 			$header = Schema::header(strval(@file_get_contents($output,false,null,0,Schema::HEADER)),intval(@filesize($output)));
 			if(is_null($header) === false and $header['fingerprint'] === self::fingerprint($contents)):
 				return false;

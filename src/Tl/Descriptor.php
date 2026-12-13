@@ -5,7 +5,19 @@ declare(strict_types = 1);
 namespace Tak\Liveproto\Tl;
 
 final class Descriptor {
-	public private(set) ? array $defaults = null;
+	public private(set) array $defaults {
+		get {
+			if(isset($this->defaults) === false):
+				$this->defaults = array();
+				foreach($this->fields as list($opcode,$name)):
+					if($opcode !== Opcode::FLAGS):
+						$this->defaults[$name] = $opcode === Opcode::TRUE ? false : null;
+					endif;
+				endforeach;
+			endif;
+			return $this->defaults;
+		}
+	}
 	public int $id {
 		get => unpack('V',$this->header)[true];
 	}
@@ -42,15 +54,6 @@ final class Descriptor {
 	}
 	public function create(array $dictionary = array()) : TLObject {
 		return new TLObject($dictionary,$this);
-	}
-	public function defaults() : array {
-		$defaults = array();
-		foreach($this->fields as list($opcode,$name)):
-			if($opcode !== Opcode::FLAGS):
-				$defaults[$name] = $opcode === Opcode::TRUE ? false : null;
-			endif;
-		endforeach;
-		return $this->defaults = $defaults;
 	}
 	public function __debugInfo() : array {
 		return array('id'=>$this->id,'name'=>$this->name,'type'=>$this->type,'function'=>$this->function,'params'=>$this->params);

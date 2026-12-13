@@ -74,7 +74,8 @@ test('compiler : rebuilds only when something changed',function() : void {
 	same(false,Compiler::build($output,array($source)));
 	clearstatcache();
 	same(1000000000,filemtime($output),'A cached build must not touch the artifact');
-	same(true,Compiler::build($output,array($source),force : true));
+	unlink($output);
+	same(true,Compiler::build($output,array($source)));
 	same($first,file_get_contents($output));
 	file_put_contents($source,file_get_contents($source).chr(10).'extra#999 value:int = Point;'.chr(10));
 	same(true,Compiler::build($output,array($source)));

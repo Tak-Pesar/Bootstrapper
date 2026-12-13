@@ -12,6 +12,8 @@ use Tak\Liveproto\Tl\Decoder;
 
 use Tak\Liveproto\Tl\TLObject;
 
+use Tak\Liveproto\Utils\Binary;
+
 function decode(string $data) : mixed {
 	$offset = 0;
 	$object = Decoder::object($data,$offset);
@@ -35,7 +37,7 @@ test('runtime : encodes primitives exactly',function() : void {
 	same(array('_'=>'numbers','a'=>7,'b'=>-2,'c'=>1.5,'d'=>'1','e'=>'2','f'=>'3','g'=>strval(null),'h'=>'abc','i'=>true),decode($data)->toArray());
 	same(hex('379779bc'),substr(Schema::create('numbers',array('a'=>7,'b'=>-2,'c'=>1,'d'=>'1','e'=>'2','f'=>3,'g'=>strval(null),'h'=>'abc','i'=>false))->read(),-4));
 	$big = '170141183460469231731687303715884105727';
-	same($big,decode($numbers->with(array('d'=>$big) + $numbers->toArray())->stream(true)->read())->d);
+	same($big,decode($numbers->with(array('d'=>$big) + array_slice($numbers->toArray(),1))->read())->d);
 });
 
 test('runtime : pads strings of every length',function() : void {
@@ -60,8 +62,8 @@ test('runtime : encodes vectors of every kind',function() : void {
 	$empty = Schema::create('lists',array_fill_keys(array('ints','longs','doubles','strings','bools','bigs','nested'),array()));
 	same(pack('V',0x202).str_repeat(hex('15c4b51c 00000000'),7),$empty->read());
 	same(array_fill_keys(array('ints','longs','doubles','strings','bools','bigs','nested'),array()),array_slice(decode($empty->read())->toArray(),1));
-	$keyed = Schema::create('lists',array('ints'=>array(5=>1,9=>2),'longs'=>array('x'=>7)) + $empty->toArray());
-	same(array(array(1,2),array(7)),array(decode($keyed->stream(true)->read())->ints,decode($keyed->stream(true)->read())->longs));
+	$keyed = Schema::create('lists',array('ints'=>array(5=>1,9=>2),'longs'=>array('x'=>7)) + array_slice($empty->toArray(),1));
+	same(array(array(1,2),array(7)),array(decode($keyed->read())->ints,decode($keyed->read())->longs));
 });
 
 test('runtime : packs flags into bitmasks',function() : void {
@@ -188,8 +190,8 @@ test('runtime : behaves like any other instance',function() : void {
 	$point->x = 5;
 	$point['y'] = 6;
 	same(array(5,6,true,false,null),array($point['x'],$point->y,isset($point->x),isset($point->z),$point->z));
-	same(hex('2a000000 05000000 06000000'),$point->stream(true)->read());
 	unset($point->z);
+	same(hex('2a000000 05000000 06000000'),$point->write(new Binary(true))->read());
 	$copy = $point->with(array('x'=>8,'y'=>9));
 	same(array(5,8,true),array($point->x,$copy->x,$copy->getDescriptor() === $point->getDescriptor()));
 	$named = $point->clone(Schema::create('pointNamed'));
