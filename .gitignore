@@ -1,0 +1,4 @@
+src/Tl/schema.bin
+src/Tl/schema.bin.*.tmp
+vendor/
+composer.lock
