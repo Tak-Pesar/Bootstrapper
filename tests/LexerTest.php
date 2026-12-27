@@ -53,7 +53,10 @@ test('lexer : separates constructor ids from the natural type',function() : void
 	same(array('IDENTIFIER flags','COLON :','HASH #','IDENTIFIER b','END'),shapes('flags:# b'));
 	same(array('IDENTIFIER vector','HASH #','OPENBRACKET [','IDENTIFIER t','CLOSEBRACKET ]','END'),shapes('vector # [ t ]'));
 	same(array('IDENTIFIER x','COLON :','HASH #','END'),shapes('x:#'));
-	same(array('IDENTIFIER a','HASH #','IDENTIFIER zz','END'),shapes('a#zz'));
+	same(array('OPENBRACE {','IDENTIFIER n','COLON :','HASH #','CLOSEBRACE }','HASH #','END'),shapes('{n:#}#'));
+	throws(SyntaxError::class,fn() : array => tokens('a#zz = A;'),'Malformed constructor id `#zz` , expected 1 to 8 hexadecimal digits in test.tl on line 1 , column 2');
+	throws(SyntaxError::class,fn() : array => tokens('a# = A;'),'Malformed constructor id `#`');
+	throws(SyntaxError::class,fn() : array => tokens('a#'),'Malformed constructor id `#`');
 });
 
 test('lexer : reads comments , sections , layers and symbols',function() : void {
@@ -61,6 +64,16 @@ test('lexer : reads comments , sections , layers and symbols',function() : void 
 	same(array('OPENBRACE {','IDENTIFIER X','COLON :','IDENTIFIER Type','CLOSEBRACE }','BANG !','IDENTIFIER X','PERCENT %','IDENTIFIER T','NUMBER 4','STAR *','OPENPAREN (','CLOSEPAREN )','COMMA ,','END'),shapes('{X:Type} !X %T 4*(),'));
 	same(array('END'),shapes(" \t\r\n"));
 	same(array('END'),shapes(strval(null)));
+	same(array('SECTION functions','LAYER 46','SECTION types','END'),shapes("--- functions ---\n===\t46 ===\n---types ---"));
+	same(array(0,17,3,1),array(tokens('--- functions ---')[0]->offset,tokens('--- functions ---')[0]->length,tokens("a\n\n--- types ---")[1]->line,tokens("a\n\n--- types ---")[1]->column));
+});
+
+test('lexer : skips a byte order mark',function() : void {
+	$tokens = tokens("\xef\xbb\xbfa#1 = A;\nb#2 = B;");
+	same(array('a',1,1,3),array($tokens[0]->value,$tokens[0]->line,$tokens[0]->column,$tokens[0]->offset));
+	same(array('b',2,1,12),array($tokens[5]->value,$tokens[5]->line,$tokens[5]->column,$tokens[5]->offset));
+	same(array('END'),shapes("\xef\xbb\xbf"));
+	throws(SyntaxError::class,fn() : array => tokens("a = A;\xef\xbb\xbf"),'Unexpected character `\\xef` in test.tl on line 1 , column 7');
 });
 
 test('lexer : reports malformed input with a location',function() : void {
@@ -75,6 +88,10 @@ test('lexer : reports malformed input with a location',function() : void {
 	throws(SyntaxError::class,fn() : array => tokens('a = A; /* never closed'),'Unterminated comment');
 	throws(SyntaxError::class,fn() : array => tokens('---types--'),'Malformed section marker');
 	throws(SyntaxError::class,fn() : array => tokens('--types---'),'Malformed section marker');
+	throws(SyntaxError::class,fn() : array => tokens('---  ---'),'Malformed section marker');
+	throws(SyntaxError::class,fn() : array => tokens("---types\n---"),'Malformed section marker');
+	throws(SyntaxError::class,fn() : array => tokens('---'),'Malformed section marker');
+	throws(SyntaxError::class,fn() : array => tokens('=== 4'),'Malformed layer marker');
 	throws(SyntaxError::class,fn() : array => tokens('===x==='),'Malformed layer marker');
 	throws(SyntaxError::class,fn() : array => tokens("a = A;\n\x01"),'Unexpected character `\\x01` in test.tl on line 2 , column 1');
 });

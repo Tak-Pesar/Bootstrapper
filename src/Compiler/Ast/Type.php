@@ -14,6 +14,10 @@ final readonly class Type {
 	public function isNat() : bool {
 		return $this->name === chr(35);
 	}
+	public function format() : string {
+		$text = ($this->bang ? chr(33) : strval(null)).($this->bare ? chr(37) : strval(null)).$this->name;
+		return empty($this->arguments) ? $text : $text.chr(60).implode(chr(44),array_map(fn(Type $argument) : string => $argument->format(),$this->arguments)).chr(62);
+	}
 	public function space() : ? string {
 		$position = strrpos($this->name,chr(46));
 		return $position === false ? null : substr($this->name,0,$position);
