@@ -79,15 +79,15 @@ jobs:
         id: sync
         run: php tools/run.php sync
 
+      - name: Write changelog
+        run: php tools/run.php changelog
+
       - name: Verify archive
         run: php tools/run.php verify
 
       - name: Validate and install latest layer
         id: apply
         run: php tools/run.php apply
-
-      - name: Write changelog
-        run: php tools/run.php changelog
 
       - name: Detect changes
         id: changes
@@ -185,10 +185,19 @@ jobs:
           fi
           gh release create "$VERSION" --verify-tag --title "$VERSION ( Layer $LAYER )" --notes-file "$RUNNER_TEMP/notes.md"
 
+      - name: Report rejected layers
+        if: steps.sync.outputs.rejected != ''
+        env:
+          REJECTED: ${{ steps.sync.outputs.rejected }}
+        run: |
+          echo "::error::The parser rejected layer $REJECTED , it was not archived"
+          exit 1
+
       - name: Summary
         if: always()
         env:
           ADDED: ${{ steps.sync.outputs.added }}
+          REJECTED: ${{ steps.sync.outputs.rejected }}
           INSTALLED: ${{ steps.apply.outputs.changed }}
           LABEL: ${{ steps.apply.outputs.label }}
           PENDING: ${{ steps.plan.outputs.pending }}
@@ -198,6 +207,7 @@ jobs:
             echo "| | |"
             echo "|---|---|"
             echo "| Archived | ${ADDED:-nothing} |"
+            echo "| Rejected | ${REJECTED:-nothing} |"
             echo "| Installed | ${LABEL:-unknown} ( changed : ${INSTALLED:-unknown} ) |"
             echo "| Version | ${VERSION:-unknown} ( new : ${PENDING:-unknown} ) |"
             echo "| Published | $PUBLISH |"

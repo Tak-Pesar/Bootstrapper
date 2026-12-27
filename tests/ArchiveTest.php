@@ -227,9 +227,18 @@ test('sync : new layers , revisions and gaps are archived exactly once',function
 	same(array(),$sync());
 	same(array('tdlib/td','MTPROTO_LAYER = 302',array('telegram_api.tl')),array($archive->layers()[302]->repository,$archive->layers()[302]->metadata['evidence']['match'],$archive->layers()[302]->names()));
 	same(array(300,301,302,303),array_keys($archive->layers()));
-	same(303,$archive->latest('telegramdesktop/tdesktop')->layer);
+	push($desktop,array($api=>'broken#zz = ;'.chr(10).'// LAYER 305'.chr(10)),'layer 305');
+	$broken = new Sync($archive,array('telegramdesktop/tdesktop'=>$desktop->folder,'tdlib/td'=>$library->folder));
+	same(array(),$broken->run());
+	truthy(str_contains($broken->rejected[305] ?? strval(null),'Layer 305 of telegramdesktop/tdesktop') and str_contains($broken->rejected[305],'was rejected'));
+	same(false,is_dir($archive->folder(305)));
+	push($desktop,array($api=>$schema(305,'six#00000006 = Six;')),'on layer 305');
+	same(array('schemas/layers/305'),$sync());
+	same(array(),$sync());
+	same(array(300,301,302,303,305),array_keys($archive->layers()));
+	same(305,$archive->latest('telegramdesktop/tdesktop')->layer);
 	same(array(),$archive->verify());
-	same(5,count($archive->index()['layers']));
+	same(6,count($archive->index()['layers']));
 });
 
 ?>

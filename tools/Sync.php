@@ -4,9 +4,14 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Tools;
 
-final class Sync {
-	private array $temporary = array();
+use Tak\Liveproto\Compiler\Compiler;
 
+use Tak\Liveproto\Compiler\SyntaxError;
+
+final class Sync {
+	public array $rejected = array();
+
+	private array $temporary = array();
 	private readonly string $imported;
 
 	public function __construct(private readonly Archive $archive,private array $clones = array(),? string $imported = null){
@@ -34,12 +39,10 @@ final class Sync {
 			$miner = new Miner($this->git($origin),$origin);
 			foreach($miner->scan($this->archive->latest($origin->repository)?->metadata['commit']) as $layer => $state):
 				$known = $this->archive->layers()[$layer] ?? null;
-				if(is_null($known)):
-					$added []= $this->archive->store(...array(...$miner->describe($state),$this->imported));
-				elseif($known->repository === $origin->repository and $state['mainline']):
+				if(is_null($known) or ($known->repository === $origin->repository and $state['mainline'])):
 					list($metadata,$contents) = $miner->describe($state);
-					if(array_column($metadata['files'],'sha256','name') !== array_column($known->metadata['files'],'sha256','name')):
-						$added []= $this->archive->store($metadata,$contents,$this->imported);
+					if(is_null($known) or array_column($metadata['files'],'sha256','name') !== array_column($known->metadata['files'],'sha256','name')):
+						$added = array_merge($added,$this->store($metadata,$contents));
 					endif;
 				endif;
 			endforeach;
@@ -52,7 +55,7 @@ final class Sync {
 				$current = $miner->current();
 				foreach($miner->scan($this->archive->latest($origin->repository)?->metadata['commit']) as $layer => $state):
 					if(in_array($layer,$gaps,true) and $layer < $current and array_key_exists($layer,$this->archive->layers()) === false):
-						$added []= $this->archive->store(...array(...$miner->describe($state),$this->imported));
+						$added = array_merge($added,$this->store(...$miner->describe($state)));
 					endif;
 				endforeach;
 			endif;
@@ -60,6 +63,16 @@ final class Sync {
 		$this->archive->write();
 		usort($added,fn(Snapshot $first,Snapshot $second) : int => array($first->layer,$first->revision) <=> array($second->layer,$second->revision));
 		return $added;
+	}
+	private function store(array $metadata,array $contents) : array {
+		try {
+			Compiler::parse($contents);
+		} catch(SyntaxError $error){
+			$this->rejected[$metadata['layer']] = 'Layer '.$metadata['layer'].' of '.$metadata['repository'].chr(64).substr($metadata['commit'],0,8).' was rejected : '.$error->getMessage();
+			return array();
+		}
+		unset($this->rejected[$metadata['layer']]);
+		return array($this->archive->store($metadata,$contents,$this->imported));
 	}
 	private function git(Origin $origin) : Git {
 		if(array_key_exists($origin->repository,$this->clones) === false):

@@ -63,12 +63,14 @@ try {
 			break;
 		case 'sync':
 			$clones = array_filter(array('telegramdesktop/tdesktop'=>$options['tdesktop'] ?? null,'tdlib/td'=>$options['tdlib'] ?? null),is_string(...));
-			$added = new Sync($archive,$clones,is_string($options['imported'] ?? null) ? $options['imported'] : null)->run();
+			$sync = new Sync($archive,$clones,is_string($options['imported'] ?? null) ? $options['imported'] : null);
+			$added = $sync->run();
 			foreach($added as $snapshot):
 				echo 'Archived ',$snapshot->label(),' from ',$snapshot->repository,chr(64),substr($snapshot->metadata['commit'],0,8),' into ',$snapshot->path,PHP_EOL;
 			endforeach;
 			echo empty($added) ? 'The archive is up to date , the latest layer is '.($archive->latest()?->layer ?? 'none').PHP_EOL : strval(null);
-			output(array('added'=>implode(chr(44),array_map(fn(Snapshot $snapshot) : string => $snapshot->layer.($snapshot->revision > 1 ? chr(46).$snapshot->revision : strval(null)),$added))));
+			fwrite(STDERR,implode(PHP_EOL,$sync->rejected).(empty($sync->rejected) ? strval(null) : PHP_EOL));
+			output(array('added'=>implode(chr(44),array_map(fn(Snapshot $snapshot) : string => $snapshot->layer.($snapshot->revision > 1 ? chr(46).$snapshot->revision : strval(null)),$added)),'rejected'=>implode(chr(44),array_keys($sync->rejected))));
 			break;
 		case 'verify':
 			$problems = $archive->verify();
