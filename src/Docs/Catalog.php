@@ -16,6 +16,7 @@ final class Catalog {
 	public const string COMMON = 'global';
 	public const string OTHER = 'other';
 	public const string WORD = '~[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)?|#~';
+	public const string REFERENCE = '~[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*~';
 	private const int SPLIT = 40;
 	private const int FAMILY = 3;
 	private const array VERBS = array('get','set','send','edit','delete','update','toggle','check','save','read','create','join','leave','export','import','upload','report','search','reorder','resolve','accept','decline','start','stop','request','add','remove','clear','reset','change','init','confirm','cancel','finish','apply','convert','view','mark','hide','pin','unpin','by','for','to','from','with','of','in','on','all','my');
@@ -111,6 +112,25 @@ final class Catalog {
 			endif;
 		endforeach;
 		return array_key_exists($name,Opcode::PRIMITIVES) ? array('core',$name) : null;
+	}
+	public function mentions(string $text,? string $self = null) : array {
+		$found = array();
+		preg_match_all(self::REFERENCE,$text,$matches,PREG_OFFSET_CAPTURE);
+		foreach($matches[false] as list($word,$offset)):
+			if(str_contains($word,chr(46)) === false and preg_match('~[a-z0-9][A-Z]~',$word) === 0):
+				continue;
+			endif;
+			$parts = explode(chr(46),$word);
+			for($size = min(2,count($parts));$size > 0;$size--):
+				$candidate = implode(chr(46),array_slice($parts,0,$size));
+				$kind = array_find(array(Kind::METHOD,Kind::CONSTRUCTOR,Kind::TYPE),fn(Kind $kind) : bool => $this->has($kind,$candidate));
+				if(is_null($kind) === false and $kind->value.chr(58).$candidate !== $self and ($size > 1 or preg_match('~[a-z0-9][A-Z]~',$candidate))):
+					$found []= array($offset,$kind,$candidate);
+					break;
+				endif;
+			endfor;
+		endforeach;
+		return $found;
 	}
 	public function related(Definition $definition,int $limit = 8) : array {
 		$words = self::stems($definition->name);

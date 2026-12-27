@@ -32,7 +32,6 @@ function remember(entry){
 
 function finder(){
 	const glyphs = ['braces','shapes','box','package','history'];
-	const starters = [[0,'messages.sendMessage'],[2,'InputPeer'],[0,'updates.getDifference'],[1,'message'],[2,'Update'],[0,'auth.sendCode']];
 	let panel = null;
 	let input = null;
 	let body = null;
@@ -59,7 +58,14 @@ function finder(){
 		return escape(entry.text);
 	};
 	const meta = (entry) => entry.kind === 0 ? entry.type : (entry.kind === 1 ? '#' + entry.ids[0] : (entry.kind === 2 ? String(entry.params.trim().split(' ').length) : ''));
-	const row = (entry,terms) => '<a class="search-item search-kind-' + site.kinds[entry.kind] + '" role="option" aria-selected="false" href="' + escape(link(entry)) + '" data-name="' + escape(entry.name) + '" data-kind="' + entry.kind + '"><span class="search-icon">' + icon(glyphs[entry.kind]) + '</span><span class="search-copy"><span class="search-title">' + title(entry,terms) + '</span><span class="search-text">' + detail(entry,terms) + '</span></span><span class="search-meta">' + escape(meta(entry)) + '</span><span class="search-enter">' + icon('corner-down-left') + '</span></a>';
+	const row = (entry,terms) => [
+		'<a class="search-item search-kind-' + site.kinds[entry.kind] + '" role="option" aria-selected="false" href="' + escape(link(entry)) + '" data-name="' + escape(entry.name) + '" data-kind="' + entry.kind + '">',
+		'<span class="search-icon">' + icon(glyphs[entry.kind]) + '</span>',
+		'<span class="search-copy"><span class="search-title">' + title(entry,terms) + '</span><span class="search-text">' + detail(entry,terms) + '</span></span>',
+		'<span class="search-meta">' + escape(meta(entry)) + '</span>',
+		'<span class="search-enter">' + icon('corner-down-left') + '</span>',
+		'</a>'
+	].join('');
 	const heading = (label,count,action) => '<div class="search-heading"><span>' + escape(label) + (count === null ? '' : ' <span class="search-count">' + Number(count).toLocaleString('en-US') + '</span>') + '</span>' + (action || '') + '</div>';
 	const select = (position,scroll) => {
 		options.forEach((option,index) => {
@@ -89,7 +95,7 @@ function finder(){
 		}
 		const lookup = (pairs) => pairs.map((pair) => catalog.index.find((entry) => entry.kind === pair[0] && entry.name === pair[1])).filter((entry) => entry !== undefined && (kind === null || entry.kind === kind));
 		const seen = lookup(recent);
-		const offered = lookup(starters).filter((entry) => seen.indexOf(entry) === -1);
+		const offered = lookup(site.starters).filter((entry) => seen.indexOf(entry) === -1);
 		let html = '';
 		if(seen.length > 0){
 			html += heading(text('search.recent'),null,'<button type="button" data-search-clear>' + escape(text('search.clear')) + '</button>') + seen.map((entry) => row(entry,[])).join('');
@@ -150,7 +156,25 @@ function finder(){
 		panel.hidden = true;
 		panel.setAttribute('role','dialog');
 		panel.setAttribute('aria-modal','true');
-		panel.innerHTML = '<div class="search-backdrop" data-search-close></div><div class="search-panel"><div class="search-field">' + icon('search') + '<input id="search-input" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" dir="ltr" data-t-placeholder="search.placeholder" data-t-label="search.label"><span class="search-ghost" aria-hidden="true"></span><button class="search-esc" type="button" data-search-close data-t-label="nav.close"><kbd dir="ltr">Esc</kbd></button></div><div class="search-filters" role="toolbar"></div><div class="search-body" id="search-results" role="listbox"></div><div class="search-foot" aria-hidden="true"><span><kbd>' + icon('arrow-up') + '</kbd><kbd>' + icon('arrow-down') + '</kbd><span data-t="search.navigate"></span></span><span><kbd>' + icon('corner-down-left') + '</kbd><span data-t="search.open"></span></span><span><kbd dir="ltr">Tab</kbd><span data-t="search.complete"></span></span><span><kbd dir="ltr">esc</kbd><span data-t="search.dismiss"></span></span></div></div>';
+		panel.innerHTML = [
+			'<div class="search-backdrop" data-search-close></div>',
+			'<div class="search-panel">',
+			'<div class="search-field">',
+			icon('search'),
+			'<input id="search-input" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" dir="ltr" data-t-placeholder="search.placeholder" data-t-label="search.label">',
+			'<span class="search-ghost" aria-hidden="true"></span>',
+			'<button class="search-esc" type="button" data-search-close data-t-label="nav.close"><kbd dir="ltr">Esc</kbd></button>',
+			'</div>',
+			'<div class="search-filters" role="toolbar"></div>',
+			'<div class="search-body" id="search-results" role="listbox"></div>',
+			'<div class="search-foot" aria-hidden="true">',
+			'<span><kbd>' + icon('arrow-up') + '</kbd><kbd>' + icon('arrow-down') + '</kbd><span data-t="search.navigate"></span></span>',
+			'<span><kbd>' + icon('corner-down-left') + '</kbd><span data-t="search.open"></span></span>',
+			'<span><kbd dir="ltr">Tab</kbd><span data-t="search.complete"></span></span>',
+			'<span><kbd dir="ltr">esc</kbd><span data-t="search.dismiss"></span></span>',
+			'</div>',
+			'</div>'
+		].join('');
 		document.body.appendChild(panel);
 		translate(panel);
 		panel.setAttribute('aria-label',text('search.label'));

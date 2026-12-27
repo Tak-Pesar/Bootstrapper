@@ -50,7 +50,7 @@ abstract class DocBuilder {
 	static public function describe(bool $all = false,int $limit = 0,? callable $report = null,? callable $fetch = null,array $sources = array(),? string $resources = null) : array {
 		$path = ($resources ?? self::resources()).DIRECTORY_SEPARATOR.'data'.DIRECTORY_SEPARATOR.'descriptions.json';
 		$descriptions = Descriptions::load($path);
-		$counts = new Remote($fetch)->refresh(self::catalog($sources),$descriptions,$all,$limit,$report);
+		$counts = new Remote(Site::settings($resources ?? self::resources())['telegram'],$fetch)->refresh(self::catalog($sources),$descriptions,$all,$limit,$report);
 		$content = $descriptions->encode();
 		$counts['written'] = (is_file($path) and file_get_contents($path) === $content) === false;
 		if($counts['written']):

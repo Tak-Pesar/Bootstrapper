@@ -10,7 +10,7 @@ ini_set('memory_limit','-1');
 
 set_error_handler(fn(int $level,string $message,string $file,int $line) : bool => (error_reporting() & $level) ? throw new \ErrorException($message,0,$level,$file,$line) : false);
 
-require __DIR__.DIRECTORY_SEPARATOR.'site'.DIRECTORY_SEPARATOR.'autoload.php';
+require dirname(__DIR__).DIRECTORY_SEPARATOR.'vendor'.DIRECTORY_SEPARATOR.'autoload.php';
 
 use Tak\Liveproto\Tl\DocBuilder;
 
@@ -32,7 +32,7 @@ try {
 	exit(1);
 }
 
-printf('%d fetched , %d updated , %d empty , %d failed , %d skipped , %d pruned , %s'.PHP_EOL,$counts['fetched'],$counts['updated'],$counts['empty'],$counts['failed'],$counts['skipped'],$counts['pruned'],$counts['written'] ? 'saved' : 'unchanged');
+printf('%d pending , %d fetched , %d updated , %d empty , %d failed , %d pruned , %s'.PHP_EOL,$counts['pending'],$counts['fetched'],$counts['updated'],$counts['empty'],$counts['failed'],$counts['pruned'],$counts['written'] ? 'saved' : 'unchanged');
 
 exit(0);
 

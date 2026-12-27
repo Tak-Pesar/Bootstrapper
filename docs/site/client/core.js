@@ -1,7 +1,8 @@
 const root = document.documentElement;
 const base = document.body.getAttribute('data-base') || '/';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-let language = root.lang === 'fa' ? 'fa' : 'en';
+const fallback = Object.keys(site.languages)[0];
+let language = site.languages.hasOwnProperty(root.lang) ? root.lang : fallback;
 
 function store(area,key,value){
 	try {
@@ -24,7 +25,7 @@ function icon(name,className){
 }
 
 function text(key,number){
-	const value = site.locales[language][key] || site.locales.en[key] || key;
+	const value = site.locales[language][key] || site.locales[fallback][key] || key;
 	return number === undefined || number === null ? value : value.replace('{n}',Number(number).toLocaleString('en-US'));
 }
 

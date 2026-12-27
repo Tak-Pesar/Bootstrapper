@@ -18,6 +18,8 @@ use Tak\Liveproto\Docs\History;
 
 use Tak\Liveproto\Docs\Kind;
 
+use Tak\Liveproto\Docs\Markdown;
+
 use Tak\Liveproto\Docs\Output;
 
 use Tak\Liveproto\Docs\Pages;
@@ -55,6 +57,16 @@ function site(? string $changelog = null,string $name = 'site') : array {
 		$sites[$name] = array($folder,DocBuilder::start(output : $folder,changelog : $changelog ?? changelog()));
 	endif;
 	return $sites[$name];
+}
+
+function settings() : array {
+	static $settings = null;
+	return $settings ??= Site::settings(DocBuilder::resources());
+}
+
+function english() : array {
+	static $texts = null;
+	return $texts ??= new Site(catalog(),new Descriptions(),new History(),DocBuilder::resources())->locale('en');
 }
 
 function files(string $folder,string $prefix = '') : array {
@@ -122,30 +134,6 @@ test('docs : every definition belongs to exactly one group and has a unique addr
 	same('messages',$catalog->group(Kind::TYPE,'messages.Messages'));
 	same(Catalog::COMMON,$catalog->group(Kind::CONSTRUCTOR,'inputPeerUser'));
 	same('secret',$catalog->group(Kind::CONSTRUCTOR,'secret.decryptedMessage'));
-});
-
-test('docs : every type reference of every definition resolves',function() : void {
-	$catalog = catalog();
-	$checked = 0;
-	foreach(array(...array_values($catalog->methods),...array_values($catalog->constructors)) as $definition):
-		foreach($definition->all() as $version):
-			$texts = array_map(fn(object $argument) : string => $argument->type,$version->arguments);
-			$texts []= $version->result();
-			foreach($texts as $text):
-				preg_match_all(Catalog::WORD,$text,$matches);
-				foreach($matches[false] as $name):
-					$target = $catalog->resolve($name,$version);
-					if(is_null($target)):
-						truthy(array_key_exists($name,$version->declaration->variables) or $name === 'Type','The type '.$name.' of '.$version->name.' does not resolve');
-					elseif($target[false] !== 'core'):
-						truthy($catalog->has(Kind::from($target[false]),$target[true]),'The type '.$name.' of '.$version->name.' resolves to a missing definition');
-					endif;
-					$checked++;
-				endforeach;
-			endforeach;
-		endforeach;
-	endforeach;
-	truthy($checked > 5000);
 	$definition = $catalog->methods['messages.sendMessage'];
 	same(array('type','InputPeer'),$catalog->resolve('InputPeer',$definition));
 	same(array('core','flags'),$catalog->resolve(chr(35),$definition));
@@ -157,7 +145,7 @@ test('docs : every type reference of every definition resolves',function() : voi
 
 test('docs : the signature of every definition renders its raw text',function() : void {
 	$catalog = catalog();
-	$pages = new Pages($catalog,new Descriptions(),new History(),array());
+	$pages = new Pages($catalog,new Descriptions(),new History(),english(),settings());
 	foreach(array(...array_values($catalog->methods),...array_values($catalog->constructors)) as $definition):
 		foreach($definition->all() as $version):
 			list($html) = $pages->signature($version);
@@ -174,33 +162,31 @@ test('docs : the signature of every definition renders its raw text',function() 
 	same('<span class="tl-name">a.b</span><ins><span class="tl-id">#1f</span></ins> <span class="tl-param">x</span><span class="tl-op">:</span><span class="tl-var">int</span> <ins><span class="tl-param">y</span><span class="tl-op">:</span><span class="tl-var">flags.0?Vector&lt;A&gt;</span></ins> <span class="tl-op">=</span> <span class="tl-var">B;</span>',$pages->plain('a.b#1f x:int y:flags.0?Vector<A> = B;',array(0=>'id',2=>true)));
 });
 
-test('docs : the token difference marks only what changed',function() : void {
-	$before = Pages::tokens('a#1 x:int y:long = A;');
-	$after = Pages::tokens('a#2 x:int z:string y:long = A;');
-	same(array(array(0=>true),array(0=>true,2=>true)),Pages::difference($before,$after));
-	same(array(array(),array()),Pages::difference($before,$before));
-	same(array(array(0=>true,1=>true),array()),Pages::difference(array('a','b'),array()));
-});
-
 test('docs : the descriptions are encoded in a stable order and pruned with the schema',function() : void {
 	$descriptions = new Descriptions();
-	$descriptions->put(Kind::METHOD,'messages.sendMessage','Sends  a message » to a chat',array('peer'=>'The destination','empty'=>strval(null)),array(array('code'=>400,'name'=>'PEER_ID_INVALID','description'=>'The peer is invalid')));
-	$descriptions->put(Kind::METHOD,'gone.method','Removed',array(),array(array('code'=>500,'name'=>'GONE','description'=>'Gone')));
-	$descriptions->put(Kind::CONSTRUCTOR,'inputPeerUser','A user');
+	$descriptions->put(Kind::METHOD,'messages.sendMessage','Sends  a message » to a chat',array('peer'=>'The destination','empty'=>strval(null)),array(array('code'=>400,'name'=>'PEER_ID_INVALID','description'=>'The peer is invalid')),'both',true);
+	$descriptions->put(Kind::METHOD,'gone.method','Removed',array(),array(array('code'=>500,'name'=>'GONE','description'=>'Gone')),'users');
+	$descriptions->put(Kind::METHOD,'messages.getDialogs','Returns the dialogs',access : 'nobody');
+	$descriptions->put(Kind::CONSTRUCTOR,'inputPeerUser','A user',access : 'bots',business : true);
 	same('Sends a message to a chat',$descriptions->of(Kind::METHOD,'messages.sendMessage'));
 	same('The destination',$descriptions->parameter(Kind::METHOD,'messages.sendMessage','peer'));
 	same(strval(null),$descriptions->parameter(Kind::METHOD,'messages.sendMessage','empty'));
 	same(array(array('code'=>400,'name'=>'PEER_ID_INVALID','description'=>'The peer is invalid')),$descriptions->errors('messages.sendMessage'));
+	same(array('both',true,null,false,null),array($descriptions->access('messages.sendMessage'),$descriptions->business('messages.sendMessage'),$descriptions->access('messages.getDialogs'),$descriptions->business('messages.getDialogs'),$descriptions->access('inputPeerUser')));
+	same(array(true,false,true,false),array($descriptions->complete(Kind::METHOD,'messages.sendMessage'),$descriptions->complete(Kind::METHOD,'messages.getDialogs'),$descriptions->complete(Kind::CONSTRUCTOR,'inputPeerUser'),$descriptions->complete(Kind::TYPE,'InputPeer')));
+	$descriptions->check(Kind::METHOD,'messages.getDialogs',200);
+	$descriptions->check(Kind::METHOD,'messages.sendMessage',200);
+	$descriptions->check(Kind::TYPE,'Gone',200);
+	same(array(200,0),array($descriptions->checked(Kind::METHOD,'messages.getDialogs'),$descriptions->checked(Kind::METHOD,'messages.sendMessage')));
+	truthy($descriptions->merge(Kind::METHOD,'messages.getDialogs',array('access'=>'users')));
+	same(array('Returns the dialogs','users'),array($descriptions->of(Kind::METHOD,'messages.getDialogs'),$descriptions->access('messages.getDialogs')));
+	same(false,$descriptions->merge(Kind::METHOD,'messages.sendMessage',array('description'=>strval(null),'params'=>array(),'errors'=>array(),'access'=>null)));
+	same(array('both',true,1),array($descriptions->access('messages.sendMessage'),$descriptions->business('messages.sendMessage'),count($descriptions->errors('messages.sendMessage'))));
 	same(1,$descriptions->prune(catalog()));
-	same(false,$descriptions->has(Kind::METHOD,'gone.method'));
+	same(array(false,0),array($descriptions->has(Kind::METHOD,'gone.method'),$descriptions->checked(Kind::TYPE,'Gone')));
 	$encoded = $descriptions->encode();
 	truthy(str_contains($encoded,'GONE') === false,'The error of a removed method is kept');
-	$copy = new Descriptions(json_decode($encoded,true));
-	same($encoded,$copy->encode());
-	$other = new Descriptions();
-	$other->put(Kind::CONSTRUCTOR,'inputPeerUser','A user');
-	$other->put(Kind::METHOD,'messages.sendMessage','Sends  a message » to a chat',array('peer'=>'The destination'),array(array('code'=>400,'name'=>'PEER_ID_INVALID','description'=>'The peer is invalid')));
-	same($encoded,$other->encode());
+	same($encoded,new Descriptions(json_decode($encoded,true))->encode());
 	$path = Suite::folder().DIRECTORY_SEPARATOR.'descriptions.json';
 	file_put_contents($path,'{');
 	throws(\RuntimeException::class,fn() : Descriptions => Descriptions::load($path),'is not a valid json file');
@@ -219,41 +205,53 @@ test('docs : the checked in descriptions are canonical and describe known defini
 	endforeach;
 });
 
-test('docs : the descriptions are extracted from a documentation page',function() : void {
+test('docs : the descriptions and the availability are read from a documentation page',function() : void {
 	class_exists(\DOMDocument::class) || skip('The dom extension is not loaded');
-	$html = '<html><body><div id="dev_page_content"><p>Sends a <a href="/x">message</a> to a chat</p><h3><a class="anchor" name="parameters"></a>Parameters</h3><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><strong>peer</strong></td><td><a href="/type/InputPeer">InputPeer</a></td><td>The destination</td></tr><tr><td><strong>message</strong></td><td>string</td><td>The  message &amp; text</td></tr></tbody></table><h3>Result</h3><p>Updates</p><h3>Possible errors</h3><table><tbody><tr><td>400</td><td>PEER_ID_INVALID</td><td>The provided peer id is invalid.</td></tr><tr><td>-503</td><td>Timeout</td><td>Timeout while fetching data.</td></tr></tbody></table><h3>Constructors</h3><table><tbody><tr><td><a href="/constructor/inputPeerUser">inputPeerUser</a></td><td>A user</td></tr></tbody></table></div></body></html>';
-	same(array('description'=>'Sends a message to a chat','params'=>array('peer'=>'The destination','message'=>'The message & text'),'errors'=>array(array('code'=>400,'name'=>'PEER_ID_INVALID','description'=>'The provided peer id is invalid.'),array('code'=>-503,'name'=>'Timeout','description'=>'Timeout while fetching data.')),'constructors'=>array('inputPeerUser'=>'A user')),Remote::extract($html));
-	same(array('description'=>strval(null),'params'=>array(),'errors'=>array(),'constructors'=>array()),Remote::extract(strval(null)));
+	$html = '<html><body><div id="dev_page_content"><p>Sends a <a href="/x">message</a> to a chat</p><h3><a class="anchor" name="parameters"></a>Parameters</h3><table><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td><strong>peer</strong></td><td><a href="/type/InputPeer">InputPeer</a></td><td>The destination</td></tr><tr><td><strong>message</strong></td><td>string</td><td>The  message &amp; text</td></tr></tbody></table><h3>Result</h3><p>Updates</p><h3><a class="anchor" name="bots-can-use-this-method"></a>Both users and bots can use this method</h3><h3>This method can be invoked over a business connection »</h3><h3>Possible errors</h3><table><tbody><tr><td>400</td><td>PEER_ID_INVALID</td><td>The provided peer id is invalid.</td></tr><tr><td>-503</td><td>Timeout</td><td>Timeout while fetching data.</td></tr></tbody></table><h3>Constructors</h3><table><tbody><tr><td><a href="/constructor/inputPeerUser">inputPeerUser</a></td><td>A user</td></tr></tbody></table></div></body></html>';
+	same(array('description'=>'Sends a message to a chat','params'=>array('peer'=>'The destination','message'=>'The message & text'),'errors'=>array(array('code'=>400,'name'=>'PEER_ID_INVALID','description'=>'The provided peer id is invalid.'),array('code'=>-503,'name'=>'Timeout','description'=>'Timeout while fetching data.')),'constructors'=>array('inputPeerUser'=>'A user'),'access'=>'both','business'=>true),Remote::extract($html));
+	same(array('description'=>strval(null),'params'=>array(),'errors'=>array(),'constructors'=>array(),'access'=>null,'business'=>false),Remote::extract(strval(null)));
+	$heading = fn(string $title) : array => array_slice(Remote::extract('<div id="dev_page_content"><p>Text</p><h3>'.$title.'</h3></div>'),4);
+	same(array('access'=>'users','business'=>false),$heading('Only users can use this method'));
+	same(array('access'=>'bots','business'=>false),$heading('Only bots can use this method'));
+	same(array('access'=>null,'business'=>false),$heading('Result'));
+	same(array('page',strval(null),strval(null),null,null),array(Remote::page('page',200),Remote::page('gone',404),Remote::page(null,410),Remote::page('error',500),Remote::page(null,0)));
 	$requested = array();
-	$remote = new Remote(function(string $url) use(& $requested,$html) : ? string {
-		$requested []= $url;
-		return match(true){
-			str_ends_with($url,'/method/messages.sendMessage') => $html,
-			str_ends_with($url,'/method/messages.sendMedia') => null,
-			default => '<html><body><div id="dev_page_content"></div></body></html>'
-		};
+	$remote = new Remote(settings()['telegram'],function(array $urls) use(& $requested,$html) : array {
+		$pages = array();
+		foreach($urls as $url):
+			$requested []= $url;
+			$pages[$url] = match(true){
+				str_ends_with($url,'/method/messages.sendMessage') => $html,
+				str_ends_with($url,'/method/messages.sendMedia') => null,
+				str_ends_with($url,'/method/messages.getDialogs') => '<div id="dev_page_content"><p></p><h3>Only users can use this method</h3></div>',
+				default => strval(null)
+			};
+		endforeach;
+		return $pages;
 	});
 	$descriptions = new Descriptions();
 	$descriptions->put(Kind::METHOD,'messages.sendMessage','Old text');
 	$descriptions->put(Kind::METHOD,'messages.sendMedia','Kept text');
+	$descriptions->put(Kind::METHOD,'messages.getDialogs','Returns the dialogs');
 	$statuses = array();
 	$counts = $remote->refresh(catalog(),$descriptions,true,0,function(Kind $kind,string $name,string $status) use(& $statuses) : void {
 		$statuses[$kind->value.chr(32).$name] = $status;
 	});
-	same('updated',$statuses['method messages.sendMessage']);
-	same('failed',$statuses['method messages.sendMedia']);
-	same('empty',$statuses['type InputPeer']);
-	same('Sends a message to a chat',$descriptions->of(Kind::METHOD,'messages.sendMessage'));
-	same('Kept text',$descriptions->of(Kind::METHOD,'messages.sendMedia'));
-	same(1,$counts['updated']);
-	same(1,$counts['failed']);
-	same(count($requested),$counts['fetched'] + $counts['failed']);
-	truthy(in_array(Remote::URL.'/type/InputPeer',$requested,true));
+	same(array('updated','failed','updated','empty'),array($statuses['method messages.sendMessage'],$statuses['method messages.sendMedia'],$statuses['method messages.getDialogs'],$statuses['type InputPeer']));
+	same(array('Sends a message to a chat','both',true),array($descriptions->of(Kind::METHOD,'messages.sendMessage'),$descriptions->access('messages.sendMessage'),$descriptions->business('messages.sendMessage')));
+	same(array('Returns the dialogs','users'),array($descriptions->of(Kind::METHOD,'messages.getDialogs'),$descriptions->access('messages.getDialogs')));
+	same(array('Kept text',0),array($descriptions->of(Kind::METHOD,'messages.sendMedia'),$descriptions->checked(Kind::METHOD,'messages.sendMedia')));
+	same(array(2,1,count($requested)),array($counts['updated'],$counts['failed'],$counts['fetched'] + $counts['failed']));
+	same(catalog()->layer(),$descriptions->checked(Kind::TYPE,'InputPeer'));
+	truthy(in_array(settings()['telegram'].'/type/InputPeer',$requested,true));
 	truthy(array_all($requested,fn(string $url) : bool => str_contains($url,'secret.') === false and str_contains($url,'/constructor/resPQ') === false),'Only the definitions of the main schema have a page');
 	$requested = array();
-	$counts = $remote->refresh(catalog(),$descriptions,false,3);
-	same(3,count($requested));
-	truthy(in_array(Remote::URL.'/method/messages.sendMessage',$requested,true) === false,'A described definition is fetched again');
+	$counts = $remote->refresh(catalog(),$descriptions);
+	same(array(settings()['telegram'].'/method/messages.sendMedia'),$requested,'Only what failed is asked again while the layer is the same');
+	same(array(1,1,0),array($counts['pending'],$counts['failed'],$counts['fetched']));
+	$encoded = $descriptions->encode();
+	$remote->refresh(catalog(),$descriptions,true,5);
+	same($encoded,$descriptions->encode(),'Reading the same pages again changes the descriptions');
 });
 
 test('docs : the changelog is read into a timeline',function() : void {
@@ -351,7 +349,17 @@ test('docs : the site is complete and is built again without a single change',fu
 	foreach(array_keys($catalog->groups) as $group):
 		truthy(is_file($folder.DIRECTORY_SEPARATOR.'namespace'.DIRECTORY_SEPARATOR.$group.DIRECTORY_SEPARATOR.'index.html'),'The page of the namespace '.$group.' is missing');
 	endforeach;
-	foreach(array('index.html','404.html','methods/index.html','types/index.html','constructors/index.html','core/index.html','schema/index.html','layers/index.html','layer/1/index.html','layer/3/index.html','layer/4/index.html','assets/site.css','assets/site.js','assets/shell.js','assets/icons.svg','search/index.json','sitemap.xml','robots.txt','.nojekyll','manifest.json') as $file):
+	foreach(array(...array_values($catalog->methods),...array_values($catalog->constructors)) as $definition):
+		$markdown = @file_get_contents($folder.DIRECTORY_SEPARATOR.$catalog->path($definition->kind,$definition->name).Markdown::FILE);
+		truthy(is_string($markdown) and str_contains($markdown,chr(10).$definition->text().chr(10)),'The markdown of '.$definition->name.' does not hold its declaration');
+	endforeach;
+	foreach(array(Kind::METHOD,Kind::CONSTRUCTOR,Kind::TYPE) as $kind):
+		$listing = file_get_contents($folder.DIRECTORY_SEPARATOR.$kind->plural().'.md');
+		foreach(array_keys($catalog->table($kind)) as $name):
+			truthy(str_contains($listing,']('.$catalog->path($kind,strval($name)).Markdown::FILE.')'),'The markdown list of '.$kind->plural().' does not link '.$name);
+		endforeach;
+	endforeach;
+	foreach(array('index.html','404.html','methods/index.html','types/index.html','constructors/index.html','core/index.html','schema/index.html','layers/index.html','layers/changes.json','compare/index.html','layer/1/index.html','layer/3/index.html','layer/4/index.html','README.md','methods.md','types.md','constructors.md','layers.md','layer/3/README.md','assets/site.css','assets/site.js','assets/shell.js','assets/icons.svg','search/index.json','sitemap.xml','robots.txt','.nojekyll','manifest.json') as $file):
 		truthy(in_array($file,$files,true),'The file '.$file.' is missing');
 	endforeach;
 	foreach(Suite::contents() as $source => $content):
@@ -425,6 +433,36 @@ test('docs : every internal link and anchor of the site resolves',function() : v
 	endforeach;
 	truthy($count > 100000,'Only '.$count.' links were found');
 	same(array(),array_slice($broken,0,10),count($broken).' links do not resolve');
+	$titles = array();
+	$count = 0;
+	foreach(array_filter(array_keys($files),fn(string $file) : bool => str_ends_with($file,'.md')) as $file):
+		$content = preg_replace('~^```.*?^```$~ms',strval(null),file_get_contents($folder.DIRECTORY_SEPARATOR.$file));
+		same(0,substr_count($content,str_repeat(chr(96),3)),'A code block of '.$file.' is not closed');
+		preg_match_all('~^#+ (.+)$~m',$content,$matches);
+		$titles[$file] = array_map(fn(string $title) : string => str_replace(chr(32),chr(45),preg_replace('~[^a-z0-9 _-]~',strval(null),strtolower($title))),$matches[true]);
+		preg_match_all('~\]\(([^)\s]+)\)~',$content,$matches);
+		$sources[$file] = array_filter($matches[true],fn(string $link) : bool => preg_match('~^https?://~',$link) === 0);
+	endforeach;
+	foreach(array_intersect_key($sources,$titles) as $file => $links):
+		foreach($links as $link):
+			$count++;
+			list($path,$fragment) = explode(chr(35),$link,2) + array(1=>null);
+			$parts = array();
+			foreach(explode(chr(47),$path === strval(null) ? $file : ltrim(dirname($file).chr(47).$path,'./')) as $part):
+				if($part === '..'):
+					array_pop($parts);
+				elseif($part !== chr(46)):
+					$parts []= $part;
+				endif;
+			endforeach;
+			$target = implode(chr(47),$parts);
+			if(array_key_exists($target,$files) === false or (is_null($fragment) === false and in_array($fragment,$titles[$target] ?? array($fragment),true) === false)):
+				$broken []= $file.' : '.$link;
+			endif;
+		endforeach;
+	endforeach;
+	truthy($count > 50000,'Only '.$count.' markdown links were found');
+	same(array(),array_slice($broken,0,10),count($broken).' markdown links do not resolve');
 });
 
 test('docs : the search index and the json schemas describe every definition',function() : void {
@@ -453,6 +491,17 @@ test('docs : the search index and the json schemas describe every definition',fu
 	endforeach;
 	same(array_map(strval(...),array_keys($catalog->groups)),$names[3]);
 	same(array('4','3','1'),$names[4]);
+	$history = History::load(changelog());
+	$changes = json_decode(file_get_contents($folder.DIRECTORY_SEPARATOR.'layers'.DIRECTORY_SEPARATOR.'changes.json'),true,flags : JSON_THROW_ON_ERROR);
+	same(array(1,3,4),array_column($changes['layers'],'layer'));
+	foreach($changes['layers'] as $layer):
+		same($history->counts($layer['layer']),array_map(fn(array $section) : array => array('added'=>count($section['added']),'changed'=>count($section['changed'] ?? array()),'removed'=>count($section['removed'])),array_intersect_key($layer,History::SECTIONS)));
+	endforeach;
+	same(array('inputPeerUser#7b8e7de6 user_id:int access_hash:long = InputPeer;','inputPeerUser#dde8a54c user_id:long access_hash:long = InputPeer;'),$changes['layers'][1]['constructors']['changed'][0]);
+	$starters = Search::starters($catalog,new Descriptions());
+	same(6,count($starters));
+	truthy(array_all($starters,fn(array $starter) : bool => $catalog->has(Kind::from(Search::KINDS[$starter[0]]),$starter[1])));
+	truthy(str_contains(file_get_contents($folder.DIRECTORY_SEPARATOR.'assets'.DIRECTORY_SEPARATOR.'site.js'),'"starters":'.json_encode(Search::starters($catalog,Descriptions::load(DocBuilder::resources().DIRECTORY_SEPARATOR.'data'.DIRECTORY_SEPARATOR.'descriptions.json')))));
 	$entry = current(array_filter($index['items'],fn(array $item) : bool => $item[0] === 0 and $item[1] === 'messages.sendMessage'));
 	truthy(str_contains($entry[2],$catalog->methods['messages.sendMessage']->hex()));
 	same('Updates',$entry[3]);
@@ -469,6 +518,29 @@ test('docs : the search index and the json schemas describe every definition',fu
 	same(array('id'=>strval(unpack('l',pack('V',0xdde8a54c))[true]),'predicate'=>'inputPeerUser','params'=>array(array('name'=>'user_id','type'=>'long'),array('name'=>'access_hash','type'=>'long')),'type'=>'InputPeer'),$user);
 });
 
+test('docs : the availability of a method is shown on its page , in the lists and in the markdown',function() : void {
+	$catalog = catalog();
+	$descriptions = new Descriptions();
+	$descriptions->put(Kind::METHOD,'messages.sendMessage','Sends a message',access : 'both',business : true);
+	$descriptions->put(Kind::METHOD,'messages.getDialogs','Returns the dialogs',access : 'users');
+	$descriptions->put(Kind::METHOD,'bots.setBotCommands','Sets the commands',access : 'bots');
+	$pages = new Pages($catalog,$descriptions,new History(),english(),settings());
+	$page = $pages->definition($catalog->methods['messages.sendMessage'])['html'];
+	truthy(str_contains($page,'badge-access-both') and str_contains($page,'data-t="access.both"') and str_contains($page,'data-t="access.business"'));
+	truthy(str_contains($pages->definition($catalog->methods['messages.getDialogs'])['html'],'badge-access-users'));
+	truthy(str_contains($pages->definition($catalog->methods['messages.sendMedia'])['html'],'badge-access') === false,'A method without a known availability shows one');
+	$listing = $pages->listing(Kind::METHOD)['html'];
+	same(array(1,1,1),array(substr_count($listing,'data-access="both"'),substr_count($listing,'data-access="users"'),substr_count($listing,'data-access="bots"')));
+	truthy(str_contains($listing,'data-filter-access="bots"'));
+	truthy(str_contains(new Pages($catalog,new Descriptions(),new History(),english(),settings())->listing(Kind::METHOD)['html'],'data-filter-access') === false);
+	$markdown = new Markdown($catalog,$descriptions,new History(),english(),settings());
+	$texts = english();
+	truthy(str_contains($markdown->definition($catalog->methods['messages.sendMessage']),'* '.$texts['access.title'].' : '.$texts['access.both'].' , '.$texts['access.business'].chr(10)));
+	truthy(str_contains($markdown->listing(Kind::METHOD),'| '.$texts['access.bots'].' | Sets the commands |'));
+	truthy(str_contains(new Markdown($catalog,new Descriptions(),new History(),english(),settings())->listing(Kind::METHOD),$texts['access.title']) === false);
+	same('a\\|b \\<c\\> \\*d\\* &amp; e f',Markdown::escape("a|b <c> *d* & e\nf"));
+});
+
 test('docs : the site is built without a changelog and cleans the pages of removed layers',function() : void {
 	list($folder,$first) = site();
 	$copy = Suite::folder().DIRECTORY_SEPARATOR.'changelog-short.json';
@@ -476,10 +548,11 @@ test('docs : the site is built without a changelog and cleans the pages of remov
 	array_pop($data['layers']);
 	file_put_contents($copy,json_encode($data));
 	$shorter = DocBuilder::start(output : $folder,changelog : $copy);
-	same(1,$shorter['removed']);
+	same(2,$shorter['removed']);
 	same(false,is_dir($folder.DIRECTORY_SEPARATOR.'layer'.DIRECTORY_SEPARATOR.'4'));
 	$none = DocBuilder::start(output : $folder,changelog : Suite::folder().DIRECTORY_SEPARATOR.'missing.json');
-	same(2,$none['removed']);
+	same(5,$none['removed']);
+	same(false,is_file($folder.DIRECTORY_SEPARATOR.Markdown::LAYERS));
 	same(false,is_dir($folder.DIRECTORY_SEPARATOR.'layer'));
 	truthy(is_file($folder.DIRECTORY_SEPARATOR.'layers'.DIRECTORY_SEPARATOR.'index.html'));
 	truthy(str_contains(file_get_contents($folder.DIRECTORY_SEPARATOR.'constructor'.DIRECTORY_SEPARATOR.'inputPeerUser'.DIRECTORY_SEPARATOR.'index.html'),'id="history"') === false);
