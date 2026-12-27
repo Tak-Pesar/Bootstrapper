@@ -56,3 +56,30 @@ php benchmarks/scale.php compare before.json after.json
 ```
 
 Set `TLAUTOLOAD=/path/to/vendor/autoload.php` when the package is not installed inside a `vendor` directory
+
+## TL documentation
+
+[tl.liveproto.dev](https://tl.liveproto.dev) is generated from the `.tl` schemas by `Tak\Liveproto\Tl\DocBuilder` , nothing in `docs/` is written by hand except `docs/site`
+
+`Catalog` → `Pages` → `Site` → `Output` → `docs/`
+
+* **Catalog** : every declaration of `api.tl` , `mtproto.tl` and `secret.tl` with its namespace , its type family , its cross references and its related definitions
+* **Pages** : one page per method , constructor , type , namespace and layer , the listings and the core types
+* **Search** : `search/index.json` for the search of the website and a `.json` copy of every schema beside the original `.tl` file
+* **History** : `schemas/changelog.json` of the layer archive , the changelog pages are left out while that file does not exist
+* **Output** : writes a file only when its content changed , writes atomically and removes only the files that a previous build listed in `docs/manifest.json`
+
+```bash
+php docs/render.php
+php docs/render.php --check
+php docs/render.php --output=/tmp/site --base=/
+php docs/fetch.php
+php docs/fetch.php --all
+```
+
+`render.php` needs no dependency and no network , the same sources always give the same files and the same digest , and it exits with a non zero code when anything fails or when `--check` finds a difference
+
+The descriptions are not part of the schema , they are cached in `docs/site/data/descriptions.json` and only `fetch.php` reads them from `core.telegram.org` , for the definitions that have none or for all of them with `--all`
+
+The theme , the scripts and the English / Persian texts of the website are in `docs/site/theme` , `docs/site/client` and `docs/site/locales`
+

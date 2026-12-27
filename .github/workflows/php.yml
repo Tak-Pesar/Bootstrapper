@@ -1,10 +1,30 @@
 name: Build TL Documentation
 
 on:
-  workflow_dispatch: {}
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/Tl/*.tl'
+      - 'src/Docs/**'
+      - 'src/Tl/DocBuilder.php'
+      - 'src/Compiler/**'
+      - 'schemas/changelog.json'
+      - 'docs/site/**'
+      - 'docs/render.php'
+  workflow_dispatch:
+    inputs:
+      descriptions:
+        description: 'Fetch the descriptions of the definitions that have none from core.telegram.org'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: documentation
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -22,19 +42,18 @@ jobs:
         uses: shivammathur/setup-php@2.32.0
         with:
           php-version: ${{ env.PHP_VERSION }}
-          extensions: mbstring, gmp
+          extensions: mbstring, gmp, dom
           coverage: none
 
-      - name: Install dependencies
-        run: composer install --prefer-dist --no-progress --working-dir=docs
+      - name: Fetch descriptions
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.descriptions }}
+        run: php docs/fetch.php --quiet
 
       - name: Run render
         run: php docs/render.php
 
-      - name: Remove vendor
-        run: |
-          rm -rf docs/vendor
-          rm -f docs/composer.lock
+      - name: Check render
+        run: php docs/render.php --check
 
       - name: GitHub Commit & Push
         uses: actions-js/push@v1.5
