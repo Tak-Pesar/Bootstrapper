@@ -12,6 +12,11 @@
         "taknone/liveproto": "dev-main",
         "taknone/bootstrapper": "*@dev"
     },
+    "autoload": {
+        "psr-4": {
+            "Tak\\Liveproto\\Tools\\": "../tools/"
+        }
+    },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "config": {
