@@ -20,7 +20,14 @@ use Tak\Liveproto\Compiler\Ast\Declaration;
 
 use Tak\Liveproto\Tl\Schema;
 
-require dirname(__DIR__).DIRECTORY_SEPARATOR.'vendor'.DIRECTORY_SEPARATOR.'autoload.php';
+$autoload = array_filter(array(getenv('TLAUTOLOAD') ?: null,dirname(__DIR__).'/vendor/autoload.php',dirname(__DIR__,3).'/autoload.php'),fn(? string $path) : bool => is_null($path) === false and is_file($path));
+
+if(empty($autoload)):
+	fwrite(STDERR,'The composer autoloader was not found , run composer install'.PHP_EOL);
+	exit(2);
+endif;
+
+require current($autoload);
 
 $arguments = array_slice($argv,1);
 
