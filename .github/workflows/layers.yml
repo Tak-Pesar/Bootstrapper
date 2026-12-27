@@ -1,0 +1,204 @@
+name: Update TL Layer
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Commit , tag and release what passes every check ( turn off for a dry run )'
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - 'schemas/**'
+      - 'tools/**'
+      - '.github/workflows/layers.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: layers-${{ github.event_name == 'pull_request' && github.ref || 'update' }}
+  cancel-in-progress: false
+
+jobs:
+  archive:
+
+    if: github.event_name == 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    env:
+      PHP_VERSION: '8.4'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@2.32.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: mbstring, gmp
+          coverage: none
+
+      - name: Verify archive
+        run: php tools/run.php verify --base=origin/${{ github.base_ref }}
+
+  update:
+
+    if: github.event_name == 'workflow_dispatch' || ( github.event_name == 'schedule' && github.event.repository.fork == false )
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    env:
+      PHP_VERSION: '8.4'
+      GH_TOKEN: ${{ github.token }}
+      PUBLISH: ${{ ( github.event_name == 'schedule' || inputs.publish ) && github.ref_name == github.event.repository.default_branch }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@2.32.0
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: mbstring, gmp
+          coverage: none
+
+      - name: Check official sources
+        id: sync
+        run: php tools/run.php sync
+
+      - name: Verify archive
+        run: php tools/run.php verify
+
+      - name: Validate and install latest layer
+        id: apply
+        run: php tools/run.php apply
+
+      - name: Write changelog
+        run: php tools/run.php changelog
+
+      - name: Detect changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain -- schemas src/Tl/api.tl)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check schemas
+        if: steps.changes.outputs.changed == 'true'
+        run: php bin/tl.php check
+
+      - name: Run compiler tests
+        if: steps.changes.outputs.changed == 'true'
+        run: php tests/run.php
+
+      - name: Run runtime tests
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          composer install --prefer-dist --no-progress --working-dir=tests
+          php tests/run.php
+
+      - name: Build documentation
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          if [ -f docs/composer.json ]; then
+            composer install --prefer-dist --no-progress --working-dir=docs
+          fi
+          php docs/render.php
+          rm -rf docs/vendor docs/composer.lock tests/vendor tests/composer.lock
+
+      - name: Verify result
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          php tools/run.php verify
+          php tools/run.php apply
+
+      - name: Commit
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          INSTALLED: ${{ steps.apply.outputs.changed }}
+          LABEL: ${{ steps.apply.outputs.label }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all -- schemas src/Tl/api.tl docs
+          if [ "$INSTALLED" = 'true' ]; then
+            git commit --message "Update $LABEL"
+          else
+            git commit --message 'Update Layer Archive'
+          fi
+
+      - name: Plan release
+        id: plan
+        run: php tools/run.php plan
+
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        env:
+          PENDING: ${{ steps.plan.outputs.pending }}
+          VERSION: ${{ steps.plan.outputs.version }}
+          LAYER: ${{ steps.plan.outputs.layer }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ "$PENDING" = 'true' ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git tag --annotate "$VERSION" --message "Layer $LAYER"
+            git push --atomic origin "HEAD:refs/heads/$BRANCH" "refs/tags/$VERSION"
+          elif [ -n "$(git rev-list "origin/$BRANCH..HEAD")" ]; then
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+
+      - name: Release
+        if: env.PUBLISH == 'true'
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          PREVIOUS: ${{ steps.plan.outputs.previous }}
+          LAYER: ${{ steps.plan.outputs.layer }}
+        run: |
+          if gh release view "$VERSION" > /dev/null 2>&1; then
+            echo "The release $VERSION already exists"
+            exit 0
+          fi
+          case "$(git for-each-ref "refs/tags/$VERSION" --format='%(objecttype) %(contents:subject)')" in
+            'tag Layer '*) ;;
+            *) echo "The tag $VERSION was not created by this workflow" ; exit 0 ;;
+          esac
+          if [ -n "$PREVIOUS" ]; then
+            php tools/run.php notes "$PREVIOUS" "$VERSION" > "$RUNNER_TEMP/notes.md"
+          else
+            echo "Layer $LAYER" > "$RUNNER_TEMP/notes.md"
+          fi
+          gh release create "$VERSION" --verify-tag --title "$VERSION ( Layer $LAYER )" --notes-file "$RUNNER_TEMP/notes.md"
+
+      - name: Summary
+        if: always()
+        env:
+          ADDED: ${{ steps.sync.outputs.added }}
+          INSTALLED: ${{ steps.apply.outputs.changed }}
+          LABEL: ${{ steps.apply.outputs.label }}
+          PENDING: ${{ steps.plan.outputs.pending }}
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          {
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Archived | ${ADDED:-nothing} |"
+            echo "| Installed | ${LABEL:-unknown} ( changed : ${INSTALLED:-unknown} ) |"
+            echo "| Version | ${VERSION:-unknown} ( new : ${PENDING:-unknown} ) |"
+            echo "| Published | $PUBLISH |"
+          } >> "$GITHUB_STEP_SUMMARY"
