@@ -20,7 +20,7 @@ elseif(empty($mode) === false):
 	exit(2);
 endif;
 
-$autoload = array_filter(array(getenv('TLAUTOLOAD') ?: null,dirname(__DIR__).'/vendor/autoload.php',dirname(__DIR__,3).'/autoload.php'),fn(? string $path) : bool => is_null($path) === false and is_file($path));
+$autoload = array_filter(array(getenv('TLAUTOLOAD') ?: null,dirname(__DIR__).'/tests/vendor/autoload.php',dirname(__DIR__).'/vendor/autoload.php',dirname(__DIR__,3).'/autoload.php'),fn(? string $path) : bool => is_null($path) === false and is_file($path));
 
 if(empty($autoload)):
 	fwrite(STDERR,'The composer autoloader was not found , install the dependencies or set TLAUTOLOAD'.PHP_EOL);

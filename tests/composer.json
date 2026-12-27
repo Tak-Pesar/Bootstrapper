@@ -1,0 +1,22 @@
+{
+    "repositories": [
+        {
+            "type": "path",
+            "url": "..",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "require": {
+        "taknone/liveproto": "dev-main",
+        "taknone/bootstrapper": "*@dev"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "allow-plugins": {
+            "taknone/bootstrapper": false
+        }
+    }
+}

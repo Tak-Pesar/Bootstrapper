@@ -12,7 +12,7 @@ ini_set('memory_limit','-1');
 
 set_error_handler(fn(int $level,string $message,string $file,int $line) : bool => (error_reporting() & $level) ? throw new \ErrorException($message,0,$level,$file,$line) : false);
 
-$autoload = array_filter(array(getenv('TLAUTOLOAD') ?: null,dirname(__DIR__).'/vendor/autoload.php',dirname(__DIR__,3).'/autoload.php'),fn(? string $path) : bool => is_null($path) === false and is_file($path));
+$autoload = array_filter(array(getenv('TLAUTOLOAD') ?: null,__DIR__.'/vendor/autoload.php',dirname(__DIR__).'/vendor/autoload.php',dirname(__DIR__,3).'/autoload.php'),fn(? string $path) : bool => is_null($path) === false and is_file($path));
 
 if(empty($autoload)):
 	spl_autoload_register(function(string $class) : void {
