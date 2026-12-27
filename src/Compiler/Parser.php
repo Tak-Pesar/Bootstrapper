@@ -240,7 +240,7 @@ final class Parser {
 		return $this->buffer[$ahead];
 	}
 	private function take() : Token {
-		$this->buffer[0] ?? $this->fill(0);
+		$this->peek();
 		return $this->last = array_shift($this->buffer);
 	}
 	private function expect(TokenType $type,string $expected) : Token {
