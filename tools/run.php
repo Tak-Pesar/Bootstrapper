@@ -52,11 +52,14 @@ try {
 			echo 'Installed layer : ',$release->layer() ?? 'unknown',PHP_EOL;
 			break;
 		case 'sync':
-			$clones = array_filter(array('telegramdesktop/tdesktop'=>$options['tdesktop'] ?? null,'tdlib/td'=>$options['tdlib'] ?? null),is_string(...));
+			$clones = array_filter(array('telegramdesktop/tdesktop'=>$options['tdesktop'] ?? null,'tdlib/td'=>$options['tdlib'] ?? null,'DrKLO/Telegram'=>$options['android'] ?? null),is_string(...));
 			$sync = new Sync($archive,$clones,is_string($options['imported'] ?? null) ? $options['imported'] : null);
 			$added = $sync->run();
 			foreach($added as $snapshot):
 				echo 'Archived ',$snapshot->label(),' from ',$snapshot->repository,chr(64),substr($snapshot->metadata['commit'],0,8),' into ',$snapshot->path,PHP_EOL;
+			endforeach;
+			foreach($sync->references as $snapshot):
+				echo 'Stored the JSON schema of layer ',$snapshot->layer,' from ',$snapshot->repository,chr(64),substr($snapshot->metadata['commit'],0,8),' into ',$snapshot->path,PHP_EOL;
 			endforeach;
 			echo empty($added) ? 'The archive is up to date , the latest layer is '.($archive->latest()?->layer ?? 'none').PHP_EOL : strval(null);
 			fwrite(STDERR,implode(PHP_EOL,$sync->rejected).(empty($sync->rejected) ? strval(null) : PHP_EOL));
@@ -69,14 +72,14 @@ try {
 			endif;
 			if(file_exists(dirname($archive->root).DIRECTORY_SEPARATOR.'.git')):
 				$git = new Git(dirname($archive->root));
-				$folder = basename($archive->root).'/layers';
-				foreach($git->lines('status','--porcelain','--untracked-files=all','--no-renames','--',$folder) as $line):
+				$folders = array(basename($archive->root).'/layers',basename($archive->root).'/references');
+				foreach($git->lines('status','--porcelain','--untracked-files=all','--no-renames','--',...$folders) as $line):
 					if(in_array(substr($line,0,2),array('??','A '),true) === false):
 						$problems []= 'The archived file '.substr($line,3).' was changed , snapshots are immutable';
 					endif;
 				endforeach;
 				if(is_string($options['base'] ?? null)):
-					foreach($git->lines('diff','--name-status','--no-renames',$options['base'],'HEAD','--',$folder) as $line):
+					foreach($git->lines('diff','--name-status','--no-renames',$options['base'],'HEAD','--',...$folders) as $line):
 						if(str_starts_with($line,'A') === false):
 							$problems []= 'The archived file '.substr($line,2).' was changed since '.$options['base'].' , snapshots are immutable';
 						endif;
@@ -87,7 +90,7 @@ try {
 				fwrite(STDERR,implode(PHP_EOL,$problems).PHP_EOL);
 				exit(1);
 			endif;
-			echo count($archive->snapshots()),' snapshots of ',count($archive->layers()),' layers verified',PHP_EOL;
+			echo count($archive->snapshots()),' snapshots of ',count($archive->layers()),' layers verified',empty($archive->references()) ? strval(null) : ' , '.count($archive->references()).' JSON references',PHP_EOL;
 			break;
 		case 'apply':
 			$result = $release->apply();

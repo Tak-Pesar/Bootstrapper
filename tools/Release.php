@@ -61,6 +61,7 @@ final class Release {
 	}
 	public function apply() : array {
 		$snapshot = $this->archive->latest() ?? throw new \RuntimeException('The archive has no layer');
+		$snapshot->format() === 'tl' || throw new \RuntimeException($snapshot->label().' is only archived as '.$snapshot->format().' and can not be installed');
 		$current = is_file($this->target()) ? strval(file_get_contents($this->target())) : strval(null);
 		$content = $this->content($snapshot,$current);
 		$before = strlen($current) > 0 ? Parser::fromString($current,'api.tl')->layer : null;

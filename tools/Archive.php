@@ -11,6 +11,7 @@ final class Archive {
 
 	public readonly string $root;
 	private ? array $cache = null;
+	private ? array $extra = null;
 
 	public function __construct(? string $root = null){
 		$this->root = rtrim($root ?? dirname(__DIR__).DIRECTORY_SEPARATOR.'schemas',DIRECTORY_SEPARATOR);
@@ -46,20 +47,50 @@ final class Archive {
 		return basename($this->root).'/layers/'.$layer.($revision > 1 ? '/revisions/'.$revision : strval(null));
 	}
 	public function folder(int $layer,int $revision = 1) : string {
-		return dirname($this->root).DIRECTORY_SEPARATOR.str_replace(chr(47),DIRECTORY_SEPARATOR,$this->path($layer,$revision));
+		return $this->locate($this->path($layer,$revision));
+	}
+	public function reference(int $layer) : string {
+		return basename($this->root).'/references/'.$layer;
+	}
+	public function locate(string $path) : string {
+		return dirname($this->root).DIRECTORY_SEPARATOR.str_replace(chr(47),DIRECTORY_SEPARATOR,$path);
 	}
 	public function snapshots() : array {
 		if(is_null($this->cache)):
 			$this->cache = array();
 			$folder = $this->root.DIRECTORY_SEPARATOR.'layers';
 			foreach(self::numbers($folder) as $layer):
-				$this->cache []= $this->read($layer,1);
+				$this->cache []= $this->read($this->path($layer));
 				foreach(self::numbers($folder.DIRECTORY_SEPARATOR.$layer.DIRECTORY_SEPARATOR.'revisions') as $revision):
-					$this->cache []= $this->read($layer,$revision);
+					$this->cache []= $this->read($this->path($layer,$revision));
 				endforeach;
 			endforeach;
 		endif;
 		return $this->cache;
+	}
+	public function references() : array {
+		if(is_null($this->extra)):
+			$this->extra = array();
+			foreach(self::numbers($this->root.DIRECTORY_SEPARATOR.'references') as $layer):
+				$this->extra[$layer] = $this->read($this->reference($layer));
+			endforeach;
+		endif;
+		return $this->extra;
+	}
+	public function unreferenced() : array {
+		$layers = array_values($this->layers());
+		$wanted = array();
+		foreach($layers as $index => $snapshot):
+			if($snapshot->format() === 'json'):
+				foreach(array_filter(array($layers[$index - 1] ?? null,$layers[$index + 1] ?? null)) as $neighbour):
+					if($neighbour->format() !== 'json' and array_key_exists($neighbour->layer,$this->references()) === false):
+						$wanted []= $neighbour->layer;
+					endif;
+				endforeach;
+			endif;
+		endforeach;
+		sort($wanted);
+		return array_values(array_unique($wanted));
 	}
 	public function layers() : array {
 		$layers = array();
@@ -79,13 +110,14 @@ final class Archive {
 		$layers = $this->layers();
 		return empty($layers) ? array() : array_values(array_diff(range(1,array_key_last($layers)),array_keys($layers)));
 	}
-	public function store(array $metadata,array $contents,? string $imported = null) : Snapshot {
+	public function store(array $metadata,array $contents,? string $imported = null,bool $reference = false) : Snapshot {
 		$layer = intval($metadata['layer']);
-		$previous = $this->layers()[$layer] ?? null;
+		$previous = $reference ? null : ($this->layers()[$layer] ?? null);
 		$revision = is_null($previous) ? 1 : $previous->revision + 1;
-		$folder = $this->folder($layer,$revision);
+		$path = $reference ? $this->reference($layer) : $this->path($layer,$revision);
+		$folder = $this->locate($path);
 		if(file_exists($folder)):
-			throw new \RuntimeException('The snapshot '.$this->path($layer,$revision).' already exists and is never overwritten');
+			throw new \RuntimeException('The snapshot '.$path.' already exists and is never overwritten');
 		endif;
 		if(array_column($metadata['files'],'name') !== array_keys($contents)):
 			throw new \RuntimeException('The files of layer '.$layer.' do not match their metadata');
@@ -107,6 +139,7 @@ final class Archive {
 			'commit'=>$metadata['commit'],
 			'date'=>$metadata['date'],
 			'imported'=>$imported ?? gmdate('Y-m-d\TH:i:sP'),
+			...array_filter(array('format'=>$metadata['format'] ?? null)),
 			'evidence'=>$metadata['evidence'],
 			'files'=>$metadata['files']
 		);
@@ -116,7 +149,8 @@ final class Archive {
 		endforeach;
 		self::put($folder.DIRECTORY_SEPARATOR.'metadata.json',self::encode($metadata));
 		$this->cache = null;
-		return $this->read($layer,$revision);
+		$this->extra = null;
+		return $this->read($path);
 	}
 	public function index() : array {
 		$layers = $this->layers();
@@ -125,15 +159,20 @@ final class Archive {
 			'latest'=>empty($layers) ? null : array_key_last($layers),
 			'count'=>count($layers),
 			'missing'=>$this->missing(),
-			'layers'=>array_map(fn(Snapshot $snapshot) : array => array(
-				'layer'=>$snapshot->layer,
-				'revision'=>$snapshot->revision,
-				'path'=>$snapshot->path,
-				'repository'=>$snapshot->repository,
-				'commit'=>$snapshot->metadata['commit'],
-				'date'=>$snapshot->metadata['date'],
-				'files'=>array_column($snapshot->metadata['files'],'sha256','name')
-			),$this->snapshots())
+			'layers'=>array_map(self::entry(...),$this->snapshots()),
+			'references'=>array_map(self::entry(...),array_values($this->references()))
+		);
+	}
+	static private function entry(Snapshot $snapshot) : array {
+		return array(
+			'layer'=>$snapshot->layer,
+			'revision'=>$snapshot->revision,
+			'path'=>$snapshot->path,
+			'format'=>$snapshot->format(),
+			'repository'=>$snapshot->repository,
+			'commit'=>$snapshot->metadata['commit'],
+			'date'=>$snapshot->metadata['date'],
+			'files'=>array_column($snapshot->metadata['files'],'sha256','name')
 		);
 	}
 	public function write() : bool {
@@ -141,14 +180,17 @@ final class Archive {
 	}
 	public function verify() : array {
 		$problems = array();
-		$folder = $this->root.DIRECTORY_SEPARATOR.'layers';
-		foreach(is_dir($folder) ? self::entries($folder) : array() as $entry):
-			if(ctype_digit($entry) === false or strval(intval($entry)) !== $entry or is_dir($folder.DIRECTORY_SEPARATOR.$entry) === false):
-				$problems []= 'Unexpected entry '.basename($this->root).'/layers/'.$entry;
-			endif;
+		foreach(array('layers','references') as $name):
+			$folder = $this->root.DIRECTORY_SEPARATOR.$name;
+			foreach(is_dir($folder) ? self::entries($folder) : array() as $entry):
+				if(ctype_digit($entry) === false or strval(intval($entry)) !== $entry or is_dir($folder.DIRECTORY_SEPARATOR.$entry) === false):
+					$problems []= 'Unexpected entry '.basename($this->root).chr(47).$name.chr(47).$entry;
+				endif;
+			endforeach;
 		endforeach;
 		try {
 			$snapshots = $this->snapshots();
+			$references = $this->references();
 		} catch(\Throwable $error){
 			return array(...$problems,$error->getMessage());
 		}
@@ -159,29 +201,13 @@ final class Archive {
 			if($snapshot->revision !== $expected):
 				$problems []= $snapshot->path.' is revision '.$snapshot->revision.' , revision '.$expected.' is missing';
 			endif;
-			if(intval($snapshot->metadata['layer'] ?? 0) !== $snapshot->layer or $snapshot->path !== $this->path($snapshot->layer,$snapshot->revision)):
-				$problems []= $snapshot->path.' does not match the layer of its metadata';
+			array_push($problems,...$this->check($snapshot,$this->path($snapshot->layer,$snapshot->revision),$snapshot->revision === 1 ? array('revisions') : array()));
+		endforeach;
+		foreach($references as $snapshot):
+			array_push($problems,...$this->check($snapshot,$this->reference($snapshot->layer),array()));
+			if($snapshot->format() !== 'json' or array_key_exists($snapshot->layer,$revisions) === false):
+				$problems []= $snapshot->path.' is not the JSON schema of an archived layer';
 			endif;
-			$allowed = array_merge($snapshot->names(),array('metadata.json'),$snapshot->revision === 1 ? array('revisions') : array());
-			foreach(array_diff(self::entries($snapshot->folder),$allowed) as $entry):
-				$problems []= 'Unexpected entry '.$snapshot->path.chr(47).$entry;
-			endforeach;
-			foreach($snapshot->metadata['files'] as $file):
-				$content = @file_get_contents($snapshot->folder.DIRECTORY_SEPARATOR.$file['name']);
-				if(is_string($content) === false):
-					$problems []= $snapshot->path.chr(47).$file['name'].' is missing';
-				elseif(strlen($content) !== $file['size'] or hash('sha256',$content) !== $file['sha256'] or sha1('blob '.strlen($content).chr(0).$content) !== $file['blob']):
-					$problems []= $snapshot->path.chr(47).$file['name'].' does not match its checksums';
-				endif;
-			endforeach;
-			try {
-				if(preg_match_all(Origin::COMMENT,$snapshot->main(),$matches) > 0 and max(array_map(intval(...),$matches[1])) !== $snapshot->layer):
-					$problems []= $snapshot->path.' declares layer '.max(array_map(intval(...),$matches[1]));
-				endif;
-				$snapshot->documents();
-			} catch(SyntaxError | \RuntimeException $error){
-				$problems []= $snapshot->path.' : '.$error->getMessage();
-			}
 		endforeach;
 		$index = @file_get_contents($this->root.DIRECTORY_SEPARATOR.'index.json');
 		if($index !== self::encode($this->index())):
@@ -189,14 +215,42 @@ final class Archive {
 		endif;
 		return $problems;
 	}
-	private function read(int $layer,int $revision) : Snapshot {
-		$file = $this->folder($layer,$revision).DIRECTORY_SEPARATOR.'metadata.json';
-		$content = @file_get_contents($file);
+	private function check(Snapshot $snapshot,string $path,array $folders) : array {
+		$problems = array();
+		if(intval($snapshot->metadata['layer'] ?? 0) !== $snapshot->layer or $snapshot->path !== $path):
+			$problems []= $snapshot->path.' does not match the layer of its metadata';
+		endif;
+		foreach(array_diff(self::entries($snapshot->folder),$snapshot->names(),array('metadata.json'),$folders) as $entry):
+			$problems []= 'Unexpected entry '.$snapshot->path.chr(47).$entry;
+		endforeach;
+		foreach($snapshot->metadata['files'] as $file):
+			$content = @file_get_contents($snapshot->folder.DIRECTORY_SEPARATOR.$file['name']);
+			if(is_string($content) === false):
+				$problems []= $snapshot->path.chr(47).$file['name'].' is missing';
+			elseif(strlen($content) !== $file['size'] or hash('sha256',$content) !== $file['sha256'] or sha1('blob '.strlen($content).chr(0).$content) !== $file['blob']):
+				$problems []= $snapshot->path.chr(47).$file['name'].' does not match its checksums';
+			endif;
+		endforeach;
+		try {
+			if($snapshot->format() === 'json' and $snapshot->names() !== array($snapshot->layer.'.json')):
+				$problems []= $snapshot->path.' does not hold '.$snapshot->layer.'.json';
+			endif;
+			if(preg_match_all(Origin::COMMENT,$snapshot->main(),$matches) > 0 and max(array_map(intval(...),$matches[1])) !== $snapshot->layer):
+				$problems []= $snapshot->path.' declares layer '.max(array_map(intval(...),$matches[1]));
+			endif;
+			$snapshot->documents();
+		} catch(SyntaxError | \RuntimeException $error){
+			$problems []= $snapshot->path.' : '.$error->getMessage();
+		}
+		return $problems;
+	}
+	private function read(string $path) : Snapshot {
+		$content = @file_get_contents($this->locate($path).DIRECTORY_SEPARATOR.'metadata.json');
 		$metadata = is_string($content) ? json_decode($content,true) : null;
 		if(is_array($metadata) === false or is_array($metadata['files'] ?? null) === false or empty($metadata['files'])):
-			throw new \RuntimeException('The metadata of '.$this->path($layer,$revision).' is missing or malformed');
+			throw new \RuntimeException('The metadata of '.$path.' is missing or malformed');
 		endif;
-		return new Snapshot($this->folder($layer,$revision),$this->path($layer,$revision),$metadata);
+		return new Snapshot($this->locate($path),$path,$metadata);
 	}
 }
 

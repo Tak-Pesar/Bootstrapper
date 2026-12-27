@@ -1,0 +1,28 @@
+{
+	"layer": 152,
+	"revision": 1,
+	"repository": "DrKLO/Telegram",
+	"branch": "master",
+	"commit": "21bdbae716ea9dc8f6fddad2a1833d75dbe5c523",
+	"date": "2026-04-05T13:26:09+02:00",
+	"imported": "2026-12-27T17:47:52+00:00",
+	"format": "json",
+	"evidence": {
+		"path": "TMessagesProj_AppTests/tlscheme/152.json",
+		"commit": "21bdbae716ea9dc8f6fddad2a1833d75dbe5c523",
+		"url": "https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/152.json",
+		"match": "152.json"
+	},
+	"files": [
+		{
+			"name": "152.json",
+			"path": "TMessagesProj_AppTests/tlscheme/152.json",
+			"commit": "21bdbae716ea9dc8f6fddad2a1833d75dbe5c523",
+			"date": "2026-04-05T13:26:09+02:00",
+			"url": "https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/152.json",
+			"blob": "ae754140d7a9c7afa7a9d8d3c81f63d956c4fb66",
+			"sha256": "5f4825d070cd24b12d6c364c0cf85db2b666d7319f3084f174854a4a1b6f65a7",
+			"size": 318626
+		}
+	]
+}
