@@ -58,6 +58,5 @@ Other constructors of this type : [`chatInviteAlready`](../../constructor/chatIn
 * [Layer 98](../../layer/98/README.md) : Changed
 * [Layer 54](../../layer/54/README.md) : Changed
 * [Layer 41](../../layer/41/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
 * [Layer 28](../../layer/28/README.md) : Added

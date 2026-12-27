@@ -10,7 +10,7 @@ help.getConfig#c4f9186b = Config;
 
 * ID : `#c4f9186b`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/help.getConfig/](https://tl.liveproto.dev/method/help.getConfig/)
 * Telegram docs : [core.telegram.org/method/help.getConfig](https://core.telegram.org/method/help.getConfig)
 
@@ -38,4 +38,4 @@ Constructors that can be returned : [`config`](../../constructor/config/README.m
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

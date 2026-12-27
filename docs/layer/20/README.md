@@ -8,7 +8,7 @@ Compared with layer 19
 * Source : [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/27de201bda4457860fd922f4213c7b340bad05c4/Telegram/SourceFiles/mtproto/scheme.tl)
 * Files : `scheme.tl`
 * Previous : [Layer 19](../../layer/19/README.md)
-* Next : [Layer 22](../../layer/22/README.md)
+* Next : [Layer 21](../../layer/21/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/20/](https://tl.liveproto.dev/layer/20/)
 
 ## Methods `+3`

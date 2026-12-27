@@ -10,7 +10,7 @@ wallPaper#a437c3ed id:long flags:# creator:flags.0?true default:flags.1?true pat
 
 * ID : `#a437c3ed`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/wallPaper/](https://tl.liveproto.dev/constructor/wallPaper/)
 * Telegram docs : [core.telegram.org/constructor/wallPaper](https://core.telegram.org/constructor/wallPaper)
 
@@ -43,4 +43,4 @@ Other constructors of this type : [`wallPaperNoFile`](../../constructor/wallPape
 
 * [Layer 95](../../layer/95/README.md) : Changed
 * [Layer 93](../../layer/93/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

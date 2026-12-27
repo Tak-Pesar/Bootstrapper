@@ -10,7 +10,7 @@ payments.getPaymentReceipt#2478d1cc peer:InputPeer msg_id:int = payments.Payment
 
 * ID : `#2478d1cc`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/payments.getPaymentReceipt/](https://tl.liveproto.dev/method/payments.getPaymentReceipt/)
 * Telegram docs : [core.telegram.org/method/payments.getPaymentReceipt](https://core.telegram.org/method/payments.getPaymentReceipt)
 
@@ -40,4 +40,4 @@ Constructors that can be returned : [`payments.paymentReceipt`](../../constructo
 ## Layer history
 
 * [Layer 127](../../layer/127/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

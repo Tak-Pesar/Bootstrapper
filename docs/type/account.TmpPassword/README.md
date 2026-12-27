@@ -28,4 +28,4 @@ account.tmpPassword#db64fd34 tmp_password:bytes valid_until:int = account.TmpPas
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

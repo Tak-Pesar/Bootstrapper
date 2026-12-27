@@ -30,7 +30,3 @@ Constructors that can be returned : [`server_DH_params_fail`](../../constructor/
 ## Related
 
 [`set_client_DH_params`](../../method/set_client_DH_params/README.md) , [`req_pq`](../../method/req_pq/README.md) , [`req_pq_multi`](../../method/req_pq_multi/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

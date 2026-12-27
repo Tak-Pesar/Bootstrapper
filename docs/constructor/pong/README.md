@@ -20,7 +20,3 @@ pong#347773c5 msg_id:long ping_id:long = Pong;
 ## Type
 
 [`Pong`](../../type/Pong/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

@@ -10,7 +10,7 @@ peerUser#59511722 user_id:long = Peer;
 
 * ID : `#59511722`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/peerUser/](https://tl.liveproto.dev/constructor/peerUser/)
 * Telegram docs : [core.telegram.org/constructor/peerUser](https://core.telegram.org/constructor/peerUser)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`peerChat`](../../constructor/peerChat/README
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -25,7 +25,3 @@ Constructors that can be returned : [`destroy_session_ok`](../../constructor/des
 ## Related
 
 [`destroy_auth_key`](../../method/destroy_auth_key/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

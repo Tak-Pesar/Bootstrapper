@@ -10,7 +10,7 @@ inputChatUploadedPhoto#bdcdaec0 flags:# file:flags.0?InputFile video:flags.1?Inp
 
 * ID : `#bdcdaec0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputChatUploadedPhoto/](https://tl.liveproto.dev/constructor/inputChatUploadedPhoto/)
 * Telegram docs : [core.telegram.org/constructor/inputChatUploadedPhoto](https://core.telegram.org/constructor/inputChatUploadedPhoto)
 
@@ -39,4 +39,4 @@ Other constructors of this type : [`inputChatPhotoEmpty`](../../constructor/inpu
 * [Layer 152](../../layer/152/README.md) : Changed
 * [Layer 116](../../layer/116/README.md) : Changed
 * [Layer 56](../../layer/56/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

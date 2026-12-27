@@ -36,6 +36,5 @@ Constructors that can be returned : [`langPackDifference`](../../constructor/lan
 
 ## Layer history
 
-* [Layer 95](../../layer/95/README.md) : Changed
 * [Layer 87](../../layer/87/README.md) : Changed
 * [Layer 67](../../layer/67/README.md) : Added

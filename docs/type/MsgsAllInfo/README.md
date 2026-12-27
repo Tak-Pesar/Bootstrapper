@@ -16,7 +16,3 @@
 ```tl
 msgs_all_info#8cc0d131 msg_ids:Vector<long> info:bytes = MsgsAllInfo;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

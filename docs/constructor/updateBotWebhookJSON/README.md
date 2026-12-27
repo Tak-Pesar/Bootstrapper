@@ -10,7 +10,6 @@ updateBotWebhookJSON#8317c0c3 data:DataJSON = Update;
 
 * ID : `#8317c0c3`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateBotWebhookJSON/](https://tl.liveproto.dev/constructor/updateBotWebhookJSON/)
 * Telegram docs : [core.telegram.org/constructor/updateBotWebhookJSON](https://core.telegram.org/constructor/updateBotWebhookJSON)
 
@@ -29,7 +28,3 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 ## Related
 
 [`updateBotWebhookJSONQuery`](../../constructor/updateBotWebhookJSONQuery/README.md) , [`updateBotCommands`](../../constructor/updateBotCommands/README.md) , [`updateBotStopped`](../../constructor/updateBotStopped/README.md) , [`updateManagedBot`](../../constructor/updateManagedBot/README.md) , [`updateAttachMenuBots`](../../constructor/updateAttachMenuBots/README.md) , [`updateBotBusinessConnect`](../../constructor/updateBotBusinessConnect/README.md) , [`updateBotCallbackQuery`](../../constructor/updateBotCallbackQuery/README.md) , [`updateBotChatBoost`](../../constructor/updateBotChatBoost/README.md)
-
-## Layer history
-
-* [Layer 65](../../layer/65/README.md) : Added

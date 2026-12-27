@@ -10,7 +10,7 @@ messages.addChatUser#cbc6d107 chat_id:long user_id:InputUser fwd_limit:int = mes
 
 * ID : `#cbc6d107`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.addChatUser/](https://tl.liveproto.dev/method/messages.addChatUser/)
 * Telegram docs : [core.telegram.org/method/messages.addChatUser](https://core.telegram.org/method/messages.addChatUser)
 
@@ -57,5 +57,5 @@ Constructors that can be returned : [`messages.invitedUsers`](../../constructor/
 
 * [Layer 177](../../layer/177/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

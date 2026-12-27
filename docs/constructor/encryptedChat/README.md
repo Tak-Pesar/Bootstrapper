@@ -10,7 +10,7 @@ encryptedChat#61f0d4c7 id:int access_hash:long date:int admin_id:long participan
 
 * ID : `#61f0d4c7`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/encryptedChat/](https://tl.liveproto.dev/constructor/encryptedChat/)
 * Telegram docs : [core.telegram.org/constructor/encryptedChat](https://core.telegram.org/constructor/encryptedChat)
 
@@ -39,4 +39,5 @@ Other constructors of this type : [`encryptedChatEmpty`](../../constructor/encry
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 11](../../layer/11/README.md) : Changed
+* [Layer 8](../../layer/8/README.md) : Added

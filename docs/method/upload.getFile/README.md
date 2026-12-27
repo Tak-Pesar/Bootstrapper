@@ -10,7 +10,7 @@ upload.getFile#be5335be flags:# precise:flags.0?true cdn_supported:flags.1?true 
 
 * ID : `#be5335be`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/upload.getFile/](https://tl.liveproto.dev/method/upload.getFile/)
 * Telegram docs : [core.telegram.org/method/upload.getFile](https://core.telegram.org/method/upload.getFile)
 
@@ -59,4 +59,4 @@ Constructors that can be returned : [`upload.file`](../../constructor/upload.fil
 * [Layer 143](../../layer/143/README.md) : Changed
 * [Layer 109](../../layer/109/README.md) : Changed
 * [Layer 104](../../layer/104/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -36,4 +36,4 @@ auth.sentCodePaymentRequired#f8827ebf store_product:string phone_code_hash:strin
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ updateBotShippingQuery#b5aefd7d query_id:long user_id:long payload:bytes shippin
 
 * ID : `#b5aefd7d`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateBotShippingQuery/](https://tl.liveproto.dev/constructor/updateBotShippingQuery/)
 * Telegram docs : [core.telegram.org/constructor/updateBotShippingQuery](https://core.telegram.org/constructor/updateBotShippingQuery)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

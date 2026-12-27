@@ -28,4 +28,4 @@ inputEncryptedChat#f141b5e1 chat_id:int access_hash:long = InputEncryptedChat;
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

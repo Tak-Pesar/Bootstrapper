@@ -61,3 +61,4 @@ Constructors that can be returned : [`messageMediaEmpty`](../../constructor/mess
 
 * [Layer 177](../../layer/177/README.md) : Changed
 * [Layer 67](../../layer/67/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

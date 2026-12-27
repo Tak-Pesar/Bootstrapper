@@ -33,5 +33,4 @@ Other constructors of this type : [`messages.chats`](../../constructor/messages.
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Changed
 * [Layer 58](../../layer/58/README.md) : Added

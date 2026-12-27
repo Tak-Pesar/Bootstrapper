@@ -28,4 +28,4 @@ labeledPrice#cb296bf8 label:string amount:long = LabeledPrice;
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

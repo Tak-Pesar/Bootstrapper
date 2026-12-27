@@ -27,7 +27,3 @@ Constructors that can be returned : [`dh_gen_ok`](../../constructor/dh_gen_ok/RE
 ## Related
 
 [`req_DH_params`](../../method/req_DH_params/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

@@ -10,7 +10,7 @@ sendMessageGamePlayAction#dd6a8f48 = SendMessageAction;
 
 * ID : `#dd6a8f48`
 * Schema : API , Layer 233
-* Added : [Layer 57](../../layer/57/README.md)
+* Added : [Layer 60](../../layer/60/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/sendMessageGamePlayAction/](https://tl.liveproto.dev/constructor/sendMessageGamePlayAction/)
 * Telegram docs : [core.telegram.org/constructor/sendMessageGamePlayAction](https://core.telegram.org/constructor/sendMessageGamePlayAction)
 
@@ -26,6 +26,7 @@ Other constructors of this type : [`sendMessageTypingAction`](../../constructor/
 
 ## Layer history
 
+* [Layer 60](../../layer/60/README.md) : Added
 * [Layer 59](../../layer/59/README.md) : Added
 * [Layer 58](../../layer/58/README.md) : Removed
 * [Layer 57](../../layer/57/README.md) : Added

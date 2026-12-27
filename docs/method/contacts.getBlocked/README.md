@@ -10,7 +10,7 @@ contacts.getBlocked#9a868f80 flags:# my_stories_from:flags.0?true offset:int lim
 
 * ID : `#9a868f80`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/contacts.getBlocked/](https://tl.liveproto.dev/method/contacts.getBlocked/)
 * Telegram docs : [core.telegram.org/method/contacts.getBlocked](https://core.telegram.org/method/contacts.getBlocked)
 
@@ -36,4 +36,4 @@ Constructors that can be returned : [`contacts.blocked`](../../constructor/conta
 ## Layer history
 
 * [Layer 161](../../layer/161/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

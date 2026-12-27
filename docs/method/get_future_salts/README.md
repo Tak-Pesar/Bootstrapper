@@ -21,7 +21,3 @@ get_future_salts#b921bd04 num:int = FutureSalts;
 [`FutureSalts`](../../type/FutureSalts/README.md)
 
 Constructors that can be returned : [`future_salts`](../../constructor/future_salts/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

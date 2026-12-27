@@ -10,7 +10,7 @@ auth.sentCode#5e002502 flags:# type:auth.SentCodeType phone_code_hash:string nex
 
 * ID : `#5e002502`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/auth.sentCode/](https://tl.liveproto.dev/constructor/auth.sentCode/)
 * Telegram docs : [core.telegram.org/constructor/auth.sentCode](https://core.telegram.org/constructor/auth.sentCode)
 
@@ -39,4 +39,5 @@ Other constructors of this type : [`auth.sentCodeSuccess`](../../constructor/aut
 * [Layer 104](../../layer/104/README.md) : Changed
 * [Layer 80](../../layer/80/README.md) : Changed
 * [Layer 50](../../layer/50/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 12](../../layer/12/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

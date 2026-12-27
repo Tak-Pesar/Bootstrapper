@@ -10,7 +10,7 @@ inputMediaUploadedDocument#37c9330 flags:# nosound_video:flags.3?true force_file
 
 * ID : `#037c9330`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMediaUploadedDocument/](https://tl.liveproto.dev/constructor/inputMediaUploadedDocument/)
 * Telegram docs : [core.telegram.org/constructor/inputMediaUploadedDocument](https://core.telegram.org/constructor/inputMediaUploadedDocument)
 
@@ -52,4 +52,4 @@ Other constructors of this type : [`inputMediaEmpty`](../../constructor/inputMed
 * [Layer 56](../../layer/56/README.md) : Changed
 * [Layer 44](../../layer/44/README.md) : Changed
 * [Layer 22](../../layer/22/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

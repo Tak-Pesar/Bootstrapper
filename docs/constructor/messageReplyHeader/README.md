@@ -54,5 +54,4 @@ Other constructors of this type : [`messageReplyStoryHeader`](../../constructor/
 * [Layer 167](../../layer/167/README.md) : Changed
 * [Layer 166](../../layer/166/README.md) : Changed
 * [Layer 148](../../layer/148/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 119](../../layer/119/README.md) : Added

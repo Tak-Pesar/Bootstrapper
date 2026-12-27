@@ -10,7 +10,7 @@ auth.importBotAuthorization#67a3ff2c flags:int api_id:int api_hash:string bot_au
 
 * ID : `#67a3ff2c`
 * Schema : API , Layer 233
-* Added : [Layer 31](../../layer/31/README.md)
+* Added : [Layer 24](../../layer/24/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.importBotAuthorization/](https://tl.liveproto.dev/method/auth.importBotAuthorization/)
 * Telegram docs : [core.telegram.org/method/auth.importBotAuthorization](https://core.telegram.org/method/auth.importBotAuthorization)
 
@@ -44,4 +44,4 @@ Constructors that can be returned : [`auth.authorization`](../../constructor/aut
 
 ## Layer history
 
-* [Layer 31](../../layer/31/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Added

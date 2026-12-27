@@ -10,7 +10,7 @@ payments.paymentReceipt#70c4fe03 flags:# date:int bot_id:long provider_id:long t
 
 * ID : `#70c4fe03`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/payments.paymentReceipt/](https://tl.liveproto.dev/constructor/payments.paymentReceipt/)
 * Telegram docs : [core.telegram.org/constructor/payments.paymentReceipt](https://core.telegram.org/constructor/payments.paymentReceipt)
 
@@ -48,4 +48,4 @@ Other constructors of this type : [`payments.paymentReceiptStars`](../../constru
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 127](../../layer/127/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

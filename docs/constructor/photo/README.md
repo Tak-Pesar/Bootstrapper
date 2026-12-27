@@ -10,7 +10,7 @@ photo#fb197a65 flags:# has_stickers:flags.0?true id:long access_hash:long file_r
 
 * ID : `#fb197a65`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/photo/](https://tl.liveproto.dev/constructor/photo/)
 * Telegram docs : [core.telegram.org/constructor/photo](https://core.telegram.org/constructor/photo)
 
@@ -46,4 +46,4 @@ Other constructors of this type : [`photoEmpty`](../../constructor/photoEmpty/RE
 * [Layer 56](../../layer/56/README.md) : Changed
 * [Layer 33](../../layer/33/README.md) : Changed
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

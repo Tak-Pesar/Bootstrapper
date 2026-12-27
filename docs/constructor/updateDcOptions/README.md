@@ -10,7 +10,7 @@ updateDcOptions#8e5e9873 dc_options:Vector<DcOption> = Update;
 
 * ID : `#8e5e9873`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateDcOptions/](https://tl.liveproto.dev/constructor/updateDcOptions/)
 * Telegram docs : [core.telegram.org/constructor/updateDcOptions](https://core.telegram.org/constructor/updateDcOptions)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

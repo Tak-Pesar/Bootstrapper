@@ -10,7 +10,7 @@ inputMediaDocument#a8763ab5 flags:# spoiler:flags.2?true id:InputDocument video_
 
 * ID : `#a8763ab5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMediaDocument/](https://tl.liveproto.dev/constructor/inputMediaDocument/)
 * Telegram docs : [core.telegram.org/constructor/inputMediaDocument](https://core.telegram.org/constructor/inputMediaDocument)
 
@@ -44,4 +44,4 @@ Other constructors of this type : [`inputMediaEmpty`](../../constructor/inputMed
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 70](../../layer/70/README.md) : Changed
 * [Layer 44](../../layer/44/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

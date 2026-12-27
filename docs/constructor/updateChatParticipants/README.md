@@ -10,7 +10,7 @@ updateChatParticipants#7761198 participants:ChatParticipants = Update;
 
 * ID : `#07761198`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateChatParticipants/](https://tl.liveproto.dev/constructor/updateChatParticipants/)
 * Telegram docs : [core.telegram.org/constructor/updateChatParticipants](https://core.telegram.org/constructor/updateChatParticipants)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

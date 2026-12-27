@@ -10,7 +10,7 @@ contacts.unblock#b550d328 flags:# my_stories_from:flags.0?true id:InputPeer = Bo
 
 * ID : `#b550d328`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/contacts.unblock/](https://tl.liveproto.dev/method/contacts.unblock/)
 * Telegram docs : [core.telegram.org/method/contacts.unblock](https://core.telegram.org/method/contacts.unblock)
 
@@ -41,4 +41,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 * [Layer 161](../../layer/161/README.md) : Changed
 * [Layer 119](../../layer/119/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

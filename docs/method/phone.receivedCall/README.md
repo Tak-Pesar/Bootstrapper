@@ -10,7 +10,7 @@ phone.receivedCall#17d54f61 peer:InputPhoneCall = Bool;
 
 * ID : `#17d54f61`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/phone.receivedCall/](https://tl.liveproto.dev/method/phone.receivedCall/)
 * Telegram docs : [core.telegram.org/method/phone.receivedCall](https://core.telegram.org/method/phone.receivedCall)
 
@@ -39,4 +39,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

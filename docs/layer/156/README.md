@@ -8,8 +8,10 @@ Compared with layer 155
 * Source : [tdlib/td](https://raw.githubusercontent.com/tdlib/td/200b334f49ce8452707f92818de2c30a2b30a975/td/generate/scheme/telegram_api.tl)
 * Files : `telegram_api.tl` , `mtproto_api.tl`
 * Previous : [Layer 155](../../layer/155/README.md)
-* Next : [Layer 158](../../layer/158/README.md)
+* Next : [Layer 157](../../layer/157/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/156/](https://tl.liveproto.dev/layer/156/)
+
+The previous layer was archived from another official client , so a few of these differences belong to the client and not to the layer : telegramdesktop/tdesktop , tdlib/td
 
 ## Methods `+1`
 

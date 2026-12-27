@@ -10,7 +10,7 @@ encryptedFile#a8008cd8 id:long access_hash:long size:long dc_id:int key_fingerpr
 
 * ID : `#a8008cd8`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/encryptedFile/](https://tl.liveproto.dev/constructor/encryptedFile/)
 * Telegram docs : [core.telegram.org/constructor/encryptedFile](https://core.telegram.org/constructor/encryptedFile)
 
@@ -37,4 +37,4 @@ Other constructors of this type : [`encryptedFileEmpty`](../../constructor/encry
 ## Layer history
 
 * [Layer 143](../../layer/143/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

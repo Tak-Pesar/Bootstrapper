@@ -10,7 +10,7 @@ messages.deleteChatUser#a2185cab flags:# revoke_history:flags.0?true chat_id:lon
 
 * ID : `#a2185cab`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.deleteChatUser/](https://tl.liveproto.dev/method/messages.deleteChatUser/)
 * Telegram docs : [core.telegram.org/method/messages.deleteChatUser](https://core.telegram.org/method/messages.deleteChatUser)
 
@@ -48,5 +48,5 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 123](../../layer/123/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

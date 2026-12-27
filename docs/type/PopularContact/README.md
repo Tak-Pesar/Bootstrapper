@@ -28,4 +28,4 @@ popularContact#5ce14175 client_id:long importers:int = PopularContact;
 
 ## Layer history
 
-* [Layer 70](../../layer/70/README.md) : Added
+* [Layer 69](../../layer/69/README.md) : Added

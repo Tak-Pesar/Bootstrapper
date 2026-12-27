@@ -10,7 +10,7 @@ messages.chats#64ff9fd5 chats:Vector<Chat> = messages.Chats;
 
 * ID : `#64ff9fd5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.chats/](https://tl.liveproto.dev/constructor/messages.chats/)
 * Telegram docs : [core.telegram.org/constructor/messages.chats](https://core.telegram.org/constructor/messages.chats)
 
@@ -32,5 +32,5 @@ Other constructors of this type : [`messages.chatsSlice`](../../constructor/mess
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

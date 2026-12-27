@@ -10,7 +10,7 @@ messageMediaUnsupported#9f84f49e = MessageMedia;
 
 * ID : `#9f84f49e`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 24](../../layer/24/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageMediaUnsupported/](https://tl.liveproto.dev/constructor/messageMediaUnsupported/)
 * Telegram docs : [core.telegram.org/constructor/messageMediaUnsupported](https://core.telegram.org/constructor/messageMediaUnsupported)
 
@@ -26,5 +26,4 @@ Other constructors of this type : [`messageMediaEmpty`](../../constructor/messag
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Added

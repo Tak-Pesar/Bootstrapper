@@ -10,7 +10,7 @@ document#8fd4c4d8 flags:# id:long access_hash:long file_reference:bytes date:int
 
 * ID : `#8fd4c4d8`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/document/](https://tl.liveproto.dev/constructor/document/)
 * Telegram docs : [core.telegram.org/constructor/document](https://core.telegram.org/constructor/document)
 
@@ -49,4 +49,4 @@ Other constructors of this type : [`documentEmpty`](../../constructor/documentEm
 * [Layer 85](../../layer/85/README.md) : Changed
 * [Layer 54](../../layer/54/README.md) : Changed
 * [Layer 22](../../layer/22/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

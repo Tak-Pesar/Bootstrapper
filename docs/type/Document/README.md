@@ -34,4 +34,4 @@ document#8fd4c4d8 flags:# id:long access_hash:long file_reference:bytes date:int
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

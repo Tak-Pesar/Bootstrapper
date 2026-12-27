@@ -40,5 +40,4 @@ Other constructors of this type : [`updates.channelDifferenceEmpty`](../../const
 ## Layer history
 
 * [Layer 234](../../layer/234/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Added

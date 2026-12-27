@@ -10,7 +10,7 @@ messages.getDhConfig#26cf8950 version:int random_length:int = messages.DhConfig;
 
 * ID : `#26cf8950`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getDhConfig/](https://tl.liveproto.dev/method/messages.getDhConfig/)
 * Telegram docs : [core.telegram.org/method/messages.getDhConfig](https://core.telegram.org/method/messages.getDhConfig)
 
@@ -35,4 +35,4 @@ Constructors that can be returned : [`messages.dhConfigNotModified`](../../const
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

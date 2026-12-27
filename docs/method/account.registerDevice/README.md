@@ -10,7 +10,7 @@ account.registerDevice#ec86017a flags:# no_muted:flags.0?true token_type:int tok
 
 * ID : `#ec86017a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.registerDevice/](https://tl.liveproto.dev/method/account.registerDevice/)
 * Telegram docs : [core.telegram.org/method/account.registerDevice](https://core.telegram.org/method/account.registerDevice)
 
@@ -54,4 +54,5 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 74](../../layer/74/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 5](../../layer/5/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ payments.paymentResult#4e5f810d updates:Updates = payments.PaymentResult;
 
 * ID : `#4e5f810d`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/payments.paymentResult/](https://tl.liveproto.dev/constructor/payments.paymentResult/)
 * Telegram docs : [core.telegram.org/constructor/payments.paymentResult](https://core.telegram.org/constructor/payments.paymentResult)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`payments.paymentVerificationNeeded`](../../c
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

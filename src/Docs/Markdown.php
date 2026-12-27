@@ -132,7 +132,7 @@ final class Markdown {
 		$type = $definition->type;
 		$known = (is_null($type) === false and $this->catalog->has(Kind::TYPE,$type));
 		$facts = array($this->text('doc.id')=>self::code(chr(35).$definition->hex()),$this->text('files.schema')=>$this->text('schema.'.$definition->schema()).($definition->layer > 0 ? ' , '.$this->text('home.layer').chr(32).$definition->layer : strval(null)));
-		$since = array_find($this->history->timeline($kind,$name),fn(array $entry) : bool => $entry['change'] === 'added');
+		$since = array_find(array_reverse($this->history->timeline($kind,$name)),fn(array $entry) : bool => $entry['change'] === 'added');
 		if($definition->source === $this->catalog->primary and is_null($since) === false):
 			$facts[$this->text('layers.added')] = $this->link($this->text('home.layer').chr(32).$since['layer'],$this->changes($since['layer']),$from);
 		endif;
@@ -259,8 +259,14 @@ final class Markdown {
 			$this->trail(array(array($this->text('nav.layers'),self::LAYERS),array($this->text('home.layer').chr(32).$number,null)),$from),
 			'# '.$this->text('home.layer').chr(32).$number,
 			is_null($layer['previous']) ? strval(null) : $this->text('layers.since',$layer['previous']),
-			self::facts($facts)
+			self::facts($facts),
+			match(true){
+				is_null($this->history->bridge($number)) === false => $this->text('layers.json',$this->history->bridge($number)),
+				empty($this->history->clients($number)) === false => $this->text('layers.client').chr(32).self::escape(implode(' , ',$this->history->clients($number))),
+				default => strval(null)
+			}
 		);
+		$head = count($blocks);
 		foreach(History::SECTIONS as $section => $kind):
 			$counts = $this->counts($this->history->counts($number)[$section]);
 			if($counts === strval(0)):
@@ -287,7 +293,7 @@ final class Markdown {
 				$blocks []= $this->references($kind,$known,$from);
 			endforeach;
 		endforeach;
-		if(count($blocks) === 4):
+		if(count($blocks) === $head):
 			$blocks []= $this->text('layers.same');
 		endif;
 		return self::page($blocks);

@@ -10,7 +10,7 @@ updateNewAuthorization#8951abef flags:# unconfirmed:flags.0?true hash:long date:
 
 * ID : `#8951abef`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 163](../../layer/163/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateNewAuthorization/](https://tl.liveproto.dev/constructor/updateNewAuthorization/)
 * Telegram docs : [core.telegram.org/constructor/updateNewAuthorization](https://core.telegram.org/constructor/updateNewAuthorization)
 
@@ -38,5 +38,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 ## Layer history
 
 * [Layer 163](../../layer/163/README.md) : Added
-* [Layer 61](../../layer/61/README.md) : Removed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

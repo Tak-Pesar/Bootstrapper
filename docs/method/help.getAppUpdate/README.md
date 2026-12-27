@@ -10,7 +10,7 @@ help.getAppUpdate#522d5a7d source:string = help.AppUpdate;
 
 * ID : `#522d5a7d`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/help.getAppUpdate/](https://tl.liveproto.dev/method/help.getAppUpdate/)
 * Telegram docs : [core.telegram.org/method/help.getAppUpdate](https://core.telegram.org/method/help.getAppUpdate)
 
@@ -34,4 +34,4 @@ Constructors that can be returned : [`help.appUpdate`](../../constructor/help.ap
 
 * [Layer 83](../../layer/83/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

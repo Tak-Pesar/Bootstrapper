@@ -10,7 +10,7 @@ messageMediaInvoice#f6a548d3 flags:# shipping_address_requested:flags.1?true tes
 
 * ID : `#f6a548d3`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageMediaInvoice/](https://tl.liveproto.dev/constructor/messageMediaInvoice/)
 * Telegram docs : [core.telegram.org/constructor/messageMediaInvoice](https://core.telegram.org/constructor/messageMediaInvoice)
 
@@ -43,4 +43,4 @@ Other constructors of this type : [`messageMediaEmpty`](../../constructor/messag
 ## Layer history
 
 * [Layer 146](../../layer/146/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

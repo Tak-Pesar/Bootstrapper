@@ -10,7 +10,7 @@ contact#145ade0b user_id:long mutual:Bool = Contact;
 
 * ID : `#145ade0b`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/contact/](https://tl.liveproto.dev/constructor/contact/)
 * Telegram docs : [core.telegram.org/constructor/contact](https://core.telegram.org/constructor/contact)
 
@@ -32,4 +32,4 @@ contact#145ade0b user_id:long mutual:Bool = Contact;
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

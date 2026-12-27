@@ -10,7 +10,7 @@ account.updateStatus#6628562c offline:Bool = Bool;
 
 * ID : `#6628562c`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.updateStatus/](https://tl.liveproto.dev/method/account.updateStatus/)
 * Telegram docs : [core.telegram.org/method/account.updateStatus](https://core.telegram.org/method/account.updateStatus)
 
@@ -32,4 +32,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

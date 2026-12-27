@@ -10,7 +10,7 @@ photos.uploadProfilePhoto#388a3b5 flags:# fallback:flags.3?true bot:flags.5?Inpu
 
 * ID : `#0388a3b5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/photos.uploadProfilePhoto/](https://tl.liveproto.dev/method/photos.uploadProfilePhoto/)
 * Telegram docs : [core.telegram.org/method/photos.uploadProfilePhoto](https://core.telegram.org/method/photos.uploadProfilePhoto)
 
@@ -60,4 +60,4 @@ Constructors that can be returned : [`photos.photo`](../../constructor/photos.ph
 * [Layer 151](../../layer/151/README.md) : Changed
 * [Layer 116](../../layer/116/README.md) : Changed
 * [Layer 56](../../layer/56/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

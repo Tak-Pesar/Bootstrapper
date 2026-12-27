@@ -10,7 +10,7 @@ updateDeleteMessages#a20db0e5 messages:Vector<int> pts:int pts_count:int = Updat
 
 * ID : `#a20db0e5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateDeleteMessages/](https://tl.liveproto.dev/constructor/updateDeleteMessages/)
 * Telegram docs : [core.telegram.org/constructor/updateDeleteMessages](https://core.telegram.org/constructor/updateDeleteMessages)
 
@@ -34,5 +34,5 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

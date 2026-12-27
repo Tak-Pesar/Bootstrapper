@@ -10,7 +10,6 @@ inputAppEvent#1d1b1245 time:double type:string peer:long data:JSONValue = InputA
 
 * ID : `#1d1b1245`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputAppEvent/](https://tl.liveproto.dev/constructor/inputAppEvent/)
 * Telegram docs : [core.telegram.org/constructor/inputAppEvent](https://core.telegram.org/constructor/inputAppEvent)
 
@@ -34,4 +33,3 @@ inputAppEvent#1d1b1245 time:double type:string peer:long data:JSONValue = InputA
 ## Layer history
 
 * [Layer 90](../../layer/90/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added

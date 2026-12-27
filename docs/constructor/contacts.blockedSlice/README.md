@@ -10,7 +10,7 @@ contacts.blockedSlice#e1664194 count:int blocked:Vector<PeerBlocked> chats:Vecto
 
 * ID : `#e1664194`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/contacts.blockedSlice/](https://tl.liveproto.dev/constructor/contacts.blockedSlice/)
 * Telegram docs : [core.telegram.org/constructor/contacts.blockedSlice](https://core.telegram.org/constructor/contacts.blockedSlice)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`contacts.blocked`](../../constructor/contact
 ## Layer history
 
 * [Layer 119](../../layer/119/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

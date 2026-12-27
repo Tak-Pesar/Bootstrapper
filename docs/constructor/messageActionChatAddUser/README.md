@@ -10,7 +10,7 @@ messageActionChatAddUser#15cefd00 users:Vector<long> = MessageAction;
 
 * ID : `#15cefd00`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageActionChatAddUser/](https://tl.liveproto.dev/constructor/messageActionChatAddUser/)
 * Telegram docs : [core.telegram.org/constructor/messageActionChatAddUser](https://core.telegram.org/constructor/messageActionChatAddUser)
 
@@ -34,4 +34,4 @@ Other constructors of this type : [`messageActionEmpty`](../../constructor/messa
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 41](../../layer/41/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ messageMediaWebPage#ddf10c3b flags:# force_large_media:flags.0?true force_small_
 
 * ID : `#ddf10c3b`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageMediaWebPage/](https://tl.liveproto.dev/constructor/messageMediaWebPage/)
 * Telegram docs : [core.telegram.org/constructor/messageMediaWebPage](https://core.telegram.org/constructor/messageMediaWebPage)
 
@@ -38,4 +38,4 @@ Other constructors of this type : [`messageMediaEmpty`](../../constructor/messag
 ## Layer history
 
 * [Layer 166](../../layer/166/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

@@ -30,4 +30,4 @@ encryptedMessageService#23734b06 random_id:long chat_id:int date:int bytes:bytes
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

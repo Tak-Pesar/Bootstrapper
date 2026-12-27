@@ -10,7 +10,7 @@ updateReadHistoryInbox#9e84bc99 flags:# folder_id:flags.0?int peer:Peer top_msg_
 
 * ID : `#9e84bc99`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
+* Added : [Layer 24](../../layer/24/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateReadHistoryInbox/](https://tl.liveproto.dev/constructor/updateReadHistoryInbox/)
 * Telegram docs : [core.telegram.org/constructor/updateReadHistoryInbox](https://core.telegram.org/constructor/updateReadHistoryInbox)
 
@@ -41,4 +41,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 * [Layer 216](../../layer/216/README.md) : Changed
 * [Layer 99](../../layer/99/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Added

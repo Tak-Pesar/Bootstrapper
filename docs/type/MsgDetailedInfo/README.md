@@ -18,7 +18,3 @@
 msg_detailed_info#276d3ec6 msg_id:long answer_msg_id:long bytes:int status:int = MsgDetailedInfo;
 msg_new_detailed_info#809db6df answer_msg_id:long bytes:int status:int = MsgDetailedInfo;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

@@ -10,7 +10,6 @@ pageBlockAnchor#ce0d37b0 name:string = PageBlock;
 
 * ID : `#ce0d37b0`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/pageBlockAnchor/](https://tl.liveproto.dev/constructor/pageBlockAnchor/)
 * Telegram docs : [core.telegram.org/constructor/pageBlockAnchor](https://core.telegram.org/constructor/pageBlockAnchor)
 
@@ -29,7 +28,3 @@ Other constructors of this type : [`pageBlockUnsupported`](../../constructor/pag
 ## Related
 
 [`pageBlockAudio`](../../constructor/pageBlockAudio/README.md) , [`pageBlockBlockquote`](../../constructor/pageBlockBlockquote/README.md) , [`pageBlockChannel`](../../constructor/pageBlockChannel/README.md) , [`pageBlockCollage`](../../constructor/pageBlockCollage/README.md) , [`pageBlockCover`](../../constructor/pageBlockCover/README.md) , [`pageBlockDetails`](../../constructor/pageBlockDetails/README.md) , [`pageBlockDivider`](../../constructor/pageBlockDivider/README.md) , [`pageBlockDocument`](../../constructor/pageBlockDocument/README.md)
-
-## Layer history
-
-* [Layer 61](../../layer/61/README.md) : Added

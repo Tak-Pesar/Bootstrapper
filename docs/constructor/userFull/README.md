@@ -10,7 +10,7 @@ userFull#b90c2afd flags:# blocked:flags.0?true phone_calls_available:flags.4?tru
 
 * ID : `#b90c2afd`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/userFull/](https://tl.liveproto.dev/constructor/userFull/)
 * Telegram docs : [core.telegram.org/constructor/userFull](https://core.telegram.org/constructor/userFull)
 
@@ -128,10 +128,8 @@ userFull#b90c2afd flags:# blocked:flags.0?true phone_calls_available:flags.4?tru
 * [Layer 102](../../layer/102/README.md) : Changed
 * [Layer 99](../../layer/99/README.md) : Changed
 * [Layer 87](../../layer/87/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Changed
 * [Layer 59](../../layer/59/README.md) : Changed
 * [Layer 58](../../layer/58/README.md) : Changed
 * [Layer 49](../../layer/49/README.md) : Changed
 * [Layer 31](../../layer/31/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

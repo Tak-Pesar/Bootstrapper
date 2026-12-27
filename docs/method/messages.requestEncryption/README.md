@@ -10,7 +10,7 @@ messages.requestEncryption#f64daf43 user_id:InputUser random_id:int g_a:bytes = 
 
 * ID : `#f64daf43`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.requestEncryption/](https://tl.liveproto.dev/method/messages.requestEncryption/)
 * Telegram docs : [core.telegram.org/method/messages.requestEncryption](https://core.telegram.org/method/messages.requestEncryption)
 
@@ -44,4 +44,4 @@ Constructors that can be returned : [`encryptedChatEmpty`](../../constructor/enc
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

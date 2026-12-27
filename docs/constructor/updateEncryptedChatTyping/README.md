@@ -10,7 +10,7 @@ updateEncryptedChatTyping#1710f156 chat_id:int = Update;
 
 * ID : `#1710f156`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateEncryptedChatTyping/](https://tl.liveproto.dev/constructor/updateEncryptedChatTyping/)
 * Telegram docs : [core.telegram.org/constructor/updateEncryptedChatTyping](https://core.telegram.org/constructor/updateEncryptedChatTyping)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

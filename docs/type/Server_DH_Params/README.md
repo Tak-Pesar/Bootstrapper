@@ -24,7 +24,3 @@ server_DH_params_ok#d0e8075c nonce:int128 server_nonce:int128 encrypted_answer:s
 ### Returned by 1
 
 [`req_DH_params`](../../method/req_DH_params/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

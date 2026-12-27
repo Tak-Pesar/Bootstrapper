@@ -41,6 +41,5 @@ availableReaction#c077ec01 flags:# inactive:flags.0?true premium:flags.2?true re
 
 ## Layer history
 
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 137](../../layer/137/README.md) : Changed
 * [Layer 136](../../layer/136/README.md) : Added

@@ -10,7 +10,7 @@ inputDocument#1abfb575 id:long access_hash:long file_reference:bytes = InputDocu
 
 * ID : `#1abfb575`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputDocument/](https://tl.liveproto.dev/constructor/inputDocument/)
 * Telegram docs : [core.telegram.org/constructor/inputDocument](https://core.telegram.org/constructor/inputDocument)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`inputDocumentEmpty`](../../constructor/input
 ## Layer history
 
 * [Layer 85](../../layer/85/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

@@ -10,7 +10,7 @@ payments.clearSavedInfo#d83d70c1 flags:# credentials:flags.0?true info:flags.1?t
 
 * ID : `#d83d70c1`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/payments.clearSavedInfo/](https://tl.liveproto.dev/method/payments.clearSavedInfo/)
 * Telegram docs : [core.telegram.org/method/payments.clearSavedInfo](https://core.telegram.org/method/payments.clearSavedInfo)
 
@@ -34,4 +34,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

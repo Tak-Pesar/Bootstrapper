@@ -10,7 +10,7 @@ account.getTmpPassword#449e0b51 password:InputCheckPasswordSRP period:int = acco
 
 * ID : `#449e0b51`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.getTmpPassword/](https://tl.liveproto.dev/method/account.getTmpPassword/)
 * Telegram docs : [core.telegram.org/method/account.getTmpPassword](https://core.telegram.org/method/account.getTmpPassword)
 
@@ -42,4 +42,4 @@ Constructors that can be returned : [`account.tmpPassword`](../../constructor/ac
 ## Layer history
 
 * [Layer 84](../../layer/84/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

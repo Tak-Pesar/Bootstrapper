@@ -10,7 +10,7 @@ auth.importAuthorization#a57a7dad id:long bytes:bytes = auth.Authorization;
 
 * ID : `#a57a7dad`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.importAuthorization/](https://tl.liveproto.dev/method/auth.importAuthorization/)
 * Telegram docs : [core.telegram.org/method/auth.importAuthorization](https://core.telegram.org/method/auth.importAuthorization)
 
@@ -41,4 +41,4 @@ Constructors that can be returned : [`auth.authorization`](../../constructor/aut
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

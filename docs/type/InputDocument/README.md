@@ -34,4 +34,4 @@ inputDocument#1abfb575 id:long access_hash:long file_reference:bytes = InputDocu
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

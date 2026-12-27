@@ -10,7 +10,7 @@ chat#41cbf256 flags:# creator:flags.0?true left:flags.2?true deactivated:flags.5
 
 * ID : `#41cbf256`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/chat/](https://tl.liveproto.dev/constructor/chat/)
 * Telegram docs : [core.telegram.org/constructor/chat](https://core.telegram.org/constructor/chat)
 
@@ -53,6 +53,5 @@ Other constructors of this type : [`chatEmpty`](../../constructor/chatEmpty/READ
 * [Layer 122](../../layer/122/README.md) : Changed
 * [Layer 93](../../layer/93/README.md) : Changed
 * [Layer 41](../../layer/41/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

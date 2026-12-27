@@ -10,7 +10,7 @@ dialog#fc89f7f3 flags:# pinned:flags.2?true unread_mark:flags.3?true view_forum_
 
 * ID : `#fc89f7f3`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/dialog/](https://tl.liveproto.dev/constructor/dialog/)
 * Telegram docs : [core.telegram.org/constructor/dialog](https://core.telegram.org/constructor/dialog)
 
@@ -58,5 +58,6 @@ Other constructors of this type : [`dialogFolder`](../../constructor/dialogFolde
 * [Layer 71](../../layer/71/README.md) : Changed
 * [Layer 61](../../layer/61/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 14](../../layer/14/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

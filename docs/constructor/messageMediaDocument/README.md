@@ -10,7 +10,7 @@ messageMediaDocument#52d8ccd9 flags:# nopremium:flags.3?true spoiler:flags.4?tru
 
 * ID : `#52d8ccd9`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageMediaDocument/](https://tl.liveproto.dev/constructor/messageMediaDocument/)
 * Telegram docs : [core.telegram.org/constructor/messageMediaDocument](https://core.telegram.org/constructor/messageMediaDocument)
 
@@ -51,4 +51,4 @@ Other constructors of this type : [`messageMediaEmpty`](../../constructor/messag
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 70](../../layer/70/README.md) : Changed
 * [Layer 44](../../layer/44/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

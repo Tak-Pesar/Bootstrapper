@@ -10,7 +10,7 @@ inputWebFileLocation#c239d686 url:string access_hash:long = InputWebFileLocation
 
 * ID : `#c239d686`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputWebFileLocation/](https://tl.liveproto.dev/constructor/inputWebFileLocation/)
 * Telegram docs : [core.telegram.org/constructor/inputWebFileLocation](https://core.telegram.org/constructor/inputWebFileLocation)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`inputWebFileGeoPointLocation`](../../constru
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

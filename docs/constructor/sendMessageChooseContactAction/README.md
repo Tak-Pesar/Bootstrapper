@@ -10,7 +10,7 @@ sendMessageChooseContactAction#628cbc6f = SendMessageAction;
 
 * ID : `#628cbc6f`
 * Schema : API , Layer 233
-* Added : [Layer 18](../../layer/18/README.md)
+* Added : [Layer 17](../../layer/17/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/sendMessageChooseContactAction/](https://tl.liveproto.dev/constructor/sendMessageChooseContactAction/)
 * Telegram docs : [core.telegram.org/constructor/sendMessageChooseContactAction](https://core.telegram.org/constructor/sendMessageChooseContactAction)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`sendMessageTypingAction`](../../constructor/
 
 ## Layer history
 
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Added

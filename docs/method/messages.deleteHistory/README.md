@@ -10,7 +10,7 @@ messages.deleteHistory#b08f922a flags:# just_clear:flags.0?true revoke:flags.1?t
 
 * ID : `#b08f922a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.deleteHistory/](https://tl.liveproto.dev/method/messages.deleteHistory/)
 * Telegram docs : [core.telegram.org/method/messages.deleteHistory](https://core.telegram.org/method/messages.deleteHistory)
 
@@ -56,4 +56,4 @@ Constructors that can be returned : [`messages.affectedHistory`](../../construct
 * [Layer 97](../../layer/97/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 40](../../layer/40/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

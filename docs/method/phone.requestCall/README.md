@@ -10,7 +10,7 @@ phone.requestCall#42ff96ed flags:# video:flags.0?true user_id:InputUser random_i
 
 * ID : `#42ff96ed`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/phone.requestCall/](https://tl.liveproto.dev/method/phone.requestCall/)
 * Telegram docs : [core.telegram.org/method/phone.requestCall](https://core.telegram.org/method/phone.requestCall)
 
@@ -53,5 +53,4 @@ Constructors that can be returned : [`phone.phoneCall`](../../constructor/phone.
 * [Layer 202](../../layer/202/README.md) : Changed
 * [Layer 196](../../layer/196/README.md) : Changed
 * [Layer 98](../../layer/98/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

@@ -30,4 +30,4 @@ messages.stickers#30a6ec7e hash:long stickers:Vector<Document> = messages.Sticke
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 22](../../layer/22/README.md) : Added

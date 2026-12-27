@@ -10,7 +10,7 @@ updateMessageID#4e90bfd6 id:int random_id:long = Update;
 
 * ID : `#4e90bfd6`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateMessageID/](https://tl.liveproto.dev/constructor/updateMessageID/)
 * Telegram docs : [core.telegram.org/constructor/updateMessageID](https://core.telegram.org/constructor/updateMessageID)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

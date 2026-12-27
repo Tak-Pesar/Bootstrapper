@@ -10,7 +10,7 @@ updatePhoneCall#ab0f6b1e phone_call:PhoneCall = Update;
 
 * ID : `#ab0f6b1e`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updatePhoneCall/](https://tl.liveproto.dev/constructor/updatePhoneCall/)
 * Telegram docs : [core.telegram.org/constructor/updatePhoneCall](https://core.telegram.org/constructor/updatePhoneCall)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

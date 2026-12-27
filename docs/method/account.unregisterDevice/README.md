@@ -10,7 +10,7 @@ account.unregisterDevice#6a0d3206 token_type:int token:string other_uids:Vector<
 
 * ID : `#6a0d3206`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.unregisterDevice/](https://tl.liveproto.dev/method/account.unregisterDevice/)
 * Telegram docs : [core.telegram.org/method/account.unregisterDevice](https://core.telegram.org/method/account.unregisterDevice)
 
@@ -42,4 +42,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 74](../../layer/74/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ payments.paymentForm#a0058751 flags:# can_save_credentials:flags.2?true password
 
 * ID : `#a0058751`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/payments.paymentForm/](https://tl.liveproto.dev/constructor/payments.paymentForm/)
 * Telegram docs : [core.telegram.org/constructor/payments.paymentForm](https://core.telegram.org/constructor/payments.paymentForm)
 
@@ -50,7 +50,6 @@ Other constructors of this type : [`payments.paymentFormStars`](../../constructo
 
 * [Layer 144](../../layer/144/README.md) : Changed
 * [Layer 143](../../layer/143/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 127](../../layer/127/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

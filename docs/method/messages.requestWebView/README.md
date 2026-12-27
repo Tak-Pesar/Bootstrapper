@@ -65,5 +65,4 @@ Constructors that can be returned : [`webViewResultUrl`](../../constructor/webVi
 * [Layer 160](../../layer/160/README.md) : Changed
 * [Layer 148](../../layer/148/README.md) : Changed
 * [Layer 145](../../layer/145/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 140](../../layer/140/README.md) : Added

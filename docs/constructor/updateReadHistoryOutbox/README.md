@@ -10,7 +10,7 @@ updateReadHistoryOutbox#2f2f21bf peer:Peer max_id:int pts:int pts_count:int = Up
 
 * ID : `#2f2f21bf`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
+* Added : [Layer 24](../../layer/24/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateReadHistoryOutbox/](https://tl.liveproto.dev/constructor/updateReadHistoryOutbox/)
 * Telegram docs : [core.telegram.org/constructor/updateReadHistoryOutbox](https://core.telegram.org/constructor/updateReadHistoryOutbox)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Added

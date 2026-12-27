@@ -100,7 +100,6 @@ Other constructors of this type : [`chatEmpty`](../../constructor/chatEmpty/READ
 * [Layer 166](../../layer/166/README.md) : Changed
 * [Layer 164](../../layer/164/README.md) : Changed
 * [Layer 148](../../layer/148/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 135](../../layer/135/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 124](../../layer/124/README.md) : Changed
@@ -118,12 +117,10 @@ Other constructors of this type : [`chatEmpty`](../../constructor/chatEmpty/READ
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 75](../../layer/75/README.md) : Changed
 * [Layer 73](../../layer/73/README.md) : Changed
-* [Layer 70](../../layer/70/README.md) : Changed
 * [Layer 68](../../layer/68/README.md) : Changed
 * [Layer 49](../../layer/49/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
 * [Layer 46](../../layer/46/README.md) : Changed
 * [Layer 44](../../layer/44/README.md) : Changed
 * [Layer 41](../../layer/41/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Added

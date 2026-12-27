@@ -33,7 +33,3 @@ attachMenuPeerTypeBroadcast#7bfbdefc = AttachMenuPeerType;
 ### Contained in 1
 
 [`attachMenuBot`](../../constructor/attachMenuBot/README.md)
-
-## Layer history
-
-* [Layer 142](../../layer/142/README.md) : Added

@@ -43,3 +43,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 * [Layer 124](../../layer/124/README.md) : Changed
 * [Layer 43](../../layer/43/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

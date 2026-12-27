@@ -10,7 +10,7 @@ inputFileLocation#dfdaabe1 volume_id:long local_id:int secret:long file_referenc
 
 * ID : `#dfdaabe1`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputFileLocation/](https://tl.liveproto.dev/constructor/inputFileLocation/)
 * Telegram docs : [core.telegram.org/constructor/inputFileLocation](https://core.telegram.org/constructor/inputFileLocation)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`inputEncryptedFileLocation`](../../construct
 ## Layer history
 
 * [Layer 85](../../layer/85/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

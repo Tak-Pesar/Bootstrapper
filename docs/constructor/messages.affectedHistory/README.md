@@ -10,7 +10,7 @@ messages.affectedHistory#b45c69d1 pts:int pts_count:int offset:int = messages.Af
 
 * ID : `#b45c69d1`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.affectedHistory/](https://tl.liveproto.dev/constructor/messages.affectedHistory/)
 * Telegram docs : [core.telegram.org/constructor/messages.affectedHistory](https://core.telegram.org/constructor/messages.affectedHistory)
 
@@ -32,5 +32,5 @@ messages.affectedHistory#b45c69d1 pts:int pts_count:int offset:int = messages.Af
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

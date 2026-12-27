@@ -10,7 +10,7 @@ messages.setBotShippingResults#e5f672fa flags:# query_id:long error:flags.0?stri
 
 * ID : `#e5f672fa`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.setBotShippingResults/](https://tl.liveproto.dev/method/messages.setBotShippingResults/)
 * Telegram docs : [core.telegram.org/method/messages.setBotShippingResults](https://core.telegram.org/method/messages.setBotShippingResults)
 
@@ -42,4 +42,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

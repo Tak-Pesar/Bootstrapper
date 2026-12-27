@@ -10,7 +10,7 @@ inputPeerChat#35a95cb9 chat_id:long = InputPeer;
 
 * ID : `#35a95cb9`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPeerChat/](https://tl.liveproto.dev/constructor/inputPeerChat/)
 * Telegram docs : [core.telegram.org/constructor/inputPeerChat](https://core.telegram.org/constructor/inputPeerChat)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`inputPeerEmpty`](../../constructor/inputPeer
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

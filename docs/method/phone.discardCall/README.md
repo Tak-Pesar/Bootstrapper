@@ -10,7 +10,7 @@ phone.discardCall#b2cbc1c0 flags:# video:flags.0?true peer:InputPhoneCall durati
 
 * ID : `#b2cbc1c0`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/phone.discardCall/](https://tl.liveproto.dev/method/phone.discardCall/)
 * Telegram docs : [core.telegram.org/method/phone.discardCall](https://core.telegram.org/method/phone.discardCall)
 
@@ -46,5 +46,4 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 ## Layer history
 
 * [Layer 98](../../layer/98/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

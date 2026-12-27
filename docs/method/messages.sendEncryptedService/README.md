@@ -10,7 +10,7 @@ messages.sendEncryptedService#32d439a4 peer:InputEncryptedChat random_id:long da
 
 * ID : `#32d439a4`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.sendEncryptedService/](https://tl.liveproto.dev/method/messages.sendEncryptedService/)
 * Telegram docs : [core.telegram.org/method/messages.sendEncryptedService](https://core.telegram.org/method/messages.sendEncryptedService)
 
@@ -47,4 +47,4 @@ Constructors that can be returned : [`messages.sentEncryptedMessage`](../../cons
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

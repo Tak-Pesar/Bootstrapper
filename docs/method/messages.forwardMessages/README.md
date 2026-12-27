@@ -10,7 +10,7 @@ messages.forwardMessages#13704a7c flags:# silent:flags.5?true background:flags.6
 
 * ID : `#13704a7c`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.forwardMessages/](https://tl.liveproto.dev/method/messages.forwardMessages/)
 * Telegram docs : [core.telegram.org/method/messages.forwardMessages](https://core.telegram.org/method/messages.forwardMessages)
 
@@ -135,8 +135,7 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 * [Layer 56](../../layer/56/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Changed
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

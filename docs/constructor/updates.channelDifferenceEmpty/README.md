@@ -35,5 +35,4 @@ Other constructors of this type : [`updates.channelDifferenceTooLong`](../../con
 
 ## Layer history
 
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Added

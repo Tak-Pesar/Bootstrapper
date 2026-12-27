@@ -10,7 +10,7 @@ encryptedMessageService#23734b06 random_id:long chat_id:int date:int bytes:bytes
 
 * ID : `#23734b06`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/encryptedMessageService/](https://tl.liveproto.dev/constructor/encryptedMessageService/)
 * Telegram docs : [core.telegram.org/constructor/encryptedMessageService](https://core.telegram.org/constructor/encryptedMessageService)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`encryptedMessage`](../../constructor/encrypt
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

@@ -10,7 +10,7 @@ photos.getUserPhotos#91cd32a8 user_id:InputUser offset:int max_id:long limit:int
 
 * ID : `#91cd32a8`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 2](../../layer/2/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/photos.getUserPhotos/](https://tl.liveproto.dev/method/photos.getUserPhotos/)
 * Telegram docs : [core.telegram.org/method/photos.getUserPhotos](https://core.telegram.org/method/photos.getUserPhotos)
 
@@ -45,4 +45,4 @@ Constructors that can be returned : [`photos.photos`](../../constructor/photos.p
 ## Layer history
 
 * [Layer 33](../../layer/33/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 2](../../layer/2/README.md) : Added

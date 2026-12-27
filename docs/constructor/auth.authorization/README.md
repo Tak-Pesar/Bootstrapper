@@ -10,7 +10,7 @@ auth.authorization#2ea2c0d4 flags:# setup_password_required:flags.1?true otherwi
 
 * ID : `#2ea2c0d4`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/auth.authorization/](https://tl.liveproto.dev/constructor/auth.authorization/)
 * Telegram docs : [core.telegram.org/constructor/auth.authorization](https://core.telegram.org/constructor/auth.authorization)
 
@@ -41,4 +41,4 @@ Other constructors of this type : [`auth.authorizationSignUpRequired`](../../con
 * [Layer 135](../../layer/135/README.md) : Changed
 * [Layer 55](../../layer/55/README.md) : Changed
 * [Layer 31](../../layer/31/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

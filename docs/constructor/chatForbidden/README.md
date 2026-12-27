@@ -10,7 +10,7 @@ chatForbidden#6592a1a7 id:long title:string = Chat;
 
 * ID : `#6592a1a7`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/chatForbidden/](https://tl.liveproto.dev/constructor/chatForbidden/)
 * Telegram docs : [core.telegram.org/constructor/chatForbidden](https://core.telegram.org/constructor/chatForbidden)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`chatEmpty`](../../constructor/chatEmpty/READ
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

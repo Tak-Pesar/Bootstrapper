@@ -10,7 +10,7 @@ account.updateProfile#78515775 flags:# first_name:flags.0?string last_name:flags
 
 * ID : `#78515775`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.updateProfile/](https://tl.liveproto.dev/method/account.updateProfile/)
 * Telegram docs : [core.telegram.org/method/account.updateProfile](https://core.telegram.org/method/account.updateProfile)
 
@@ -44,4 +44,4 @@ Constructors that can be returned : [`userEmpty`](../../constructor/userEmpty/RE
 ## Layer history
 
 * [Layer 49](../../layer/49/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

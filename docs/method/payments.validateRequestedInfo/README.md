@@ -10,7 +10,7 @@ payments.validateRequestedInfo#b6c8f12b flags:# save:flags.0?true invoice:InputI
 
 * ID : `#b6c8f12b`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/payments.validateRequestedInfo/](https://tl.liveproto.dev/method/payments.validateRequestedInfo/)
 * Telegram docs : [core.telegram.org/method/payments.validateRequestedInfo](https://core.telegram.org/method/payments.validateRequestedInfo)
 
@@ -42,6 +42,5 @@ Constructors that can be returned : [`payments.validatedRequestedInfo`](../../co
 
 ## Layer history
 
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 127](../../layer/127/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

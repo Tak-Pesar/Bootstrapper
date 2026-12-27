@@ -10,7 +10,7 @@ inputPhoneContact#6a1dc4be flags:# client_id:long phone:string first_name:string
 
 * ID : `#6a1dc4be`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPhoneContact/](https://tl.liveproto.dev/constructor/inputPhoneContact/)
 * Telegram docs : [core.telegram.org/constructor/inputPhoneContact](https://core.telegram.org/constructor/inputPhoneContact)
 
@@ -36,4 +36,4 @@ inputPhoneContact#6a1dc4be flags:# client_id:long phone:string first_name:string
 ## Layer history
 
 * [Layer 217](../../layer/217/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

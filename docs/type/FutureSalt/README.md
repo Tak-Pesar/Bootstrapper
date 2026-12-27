@@ -16,7 +16,3 @@
 ```tl
 future_salt#0949d9dc valid_since:int valid_until:int salt:long = FutureSalt;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

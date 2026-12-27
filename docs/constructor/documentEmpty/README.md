@@ -10,7 +10,7 @@ documentEmpty#36f8c871 id:long = Document;
 
 * ID : `#36f8c871`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/documentEmpty/](https://tl.liveproto.dev/constructor/documentEmpty/)
 * Telegram docs : [core.telegram.org/constructor/documentEmpty](https://core.telegram.org/constructor/documentEmpty)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`document`](../../constructor/document/README
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

@@ -44,7 +44,6 @@ botInfo#4d8a0299 flags:# has_preview_medias:flags.6?true user_id:flags.0?long de
 * [Layer 193](../../layer/193/README.md) : Changed
 * [Layer 186](../../layer/186/README.md) : Changed
 * [Layer 185](../../layer/185/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 140](../../layer/140/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 49](../../layer/49/README.md) : Changed

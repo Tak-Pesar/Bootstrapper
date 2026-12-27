@@ -10,7 +10,7 @@ messageActionEmpty#b6aef7b0 = MessageAction;
 
 * ID : `#b6aef7b0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageActionEmpty/](https://tl.liveproto.dev/constructor/messageActionEmpty/)
 * Telegram docs : [core.telegram.org/constructor/messageActionEmpty](https://core.telegram.org/constructor/messageActionEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`messageActionChatCreate`](../../constructor/
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

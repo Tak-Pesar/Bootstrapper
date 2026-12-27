@@ -10,7 +10,7 @@ labeledPrice#cb296bf8 label:string amount:long = LabeledPrice;
 
 * ID : `#cb296bf8`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/labeledPrice/](https://tl.liveproto.dev/constructor/labeledPrice/)
 * Telegram docs : [core.telegram.org/constructor/labeledPrice](https://core.telegram.org/constructor/labeledPrice)
 
@@ -31,4 +31,4 @@ labeledPrice#cb296bf8 label:string amount:long = LabeledPrice;
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

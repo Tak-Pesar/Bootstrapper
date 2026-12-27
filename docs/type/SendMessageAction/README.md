@@ -74,4 +74,4 @@ sendMessageStopDraftAction#fbf902b0 random_id:long = SendMessageAction;
 
 ## Layer history
 
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Added

@@ -25,7 +25,3 @@ payments.exportedInvoice#aed0cbd9 url:string = payments.ExportedInvoice;
 ### Returned by 1
 
 [`payments.exportInvoice`](../../method/payments.exportInvoice/README.md)
-
-## Layer history
-
-* [Layer 142](../../layer/142/README.md) : Added

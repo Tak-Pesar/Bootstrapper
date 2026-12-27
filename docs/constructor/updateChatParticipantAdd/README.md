@@ -10,7 +10,7 @@ updateChatParticipantAdd#3dda5451 chat_id:long user_id:long inviter_id:long date
 
 * ID : `#3dda5451`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateChatParticipantAdd/](https://tl.liveproto.dev/constructor/updateChatParticipantAdd/)
 * Telegram docs : [core.telegram.org/constructor/updateChatParticipantAdd](https://core.telegram.org/constructor/updateChatParticipantAdd)
 
@@ -38,4 +38,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 37](../../layer/37/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

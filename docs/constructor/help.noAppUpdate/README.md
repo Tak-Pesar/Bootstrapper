@@ -10,7 +10,7 @@ help.noAppUpdate#c45a6536 = help.AppUpdate;
 
 * ID : `#c45a6536`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/help.noAppUpdate/](https://tl.liveproto.dev/constructor/help.noAppUpdate/)
 * Telegram docs : [core.telegram.org/constructor/help.noAppUpdate](https://core.telegram.org/constructor/help.noAppUpdate)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`help.appUpdate`](../../constructor/help.appU
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

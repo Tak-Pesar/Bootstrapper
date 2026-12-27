@@ -10,7 +10,7 @@ contacts.importContacts#2c800be5 contacts:Vector<InputContact> = contacts.Import
 
 * ID : `#2c800be5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/contacts.importContacts/](https://tl.liveproto.dev/method/contacts.importContacts/)
 * Telegram docs : [core.telegram.org/method/contacts.importContacts](https://core.telegram.org/method/contacts.importContacts)
 
@@ -33,4 +33,4 @@ Constructors that can be returned : [`contacts.importedContacts`](../../construc
 ## Layer history
 
 * [Layer 71](../../layer/71/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,6 @@ bots.sendCustomRequest#aa2769ed custom_method:string params:DataJSON = DataJSON;
 
 * ID : `#aa2769ed`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/bots.sendCustomRequest/](https://tl.liveproto.dev/method/bots.sendCustomRequest/)
 * Telegram docs : [core.telegram.org/method/bots.sendCustomRequest](https://core.telegram.org/method/bots.sendCustomRequest)
 
@@ -38,7 +37,3 @@ Constructors that can be returned : [`dataJSON`](../../constructor/dataJSON/READ
 ## Related
 
 [`bots.setCustomVerification`](../../method/bots.setCustomVerification/README.md) , [`bots.invokeWebViewCustomMethod`](../../method/bots.invokeWebViewCustomMethod/README.md)
-
-## Layer history
-
-* [Layer 65](../../layer/65/README.md) : Added

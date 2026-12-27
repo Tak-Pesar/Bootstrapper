@@ -19,7 +19,3 @@ Other constructors of this type : [`rpc_answer_dropped_running`](../../construct
 ## Related
 
 [`rpc_answer_dropped`](../../constructor/rpc_answer_dropped/README.md) , [`rpc_answer_dropped_running`](../../constructor/rpc_answer_dropped_running/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

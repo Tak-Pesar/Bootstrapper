@@ -10,7 +10,7 @@ messages.getMessages#63c66506 id:Vector<InputMessage> = messages.Messages;
 
 * ID : `#63c66506`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getMessages/](https://tl.liveproto.dev/method/messages.getMessages/)
 * Telegram docs : [core.telegram.org/method/messages.getMessages](https://core.telegram.org/method/messages.getMessages)
 
@@ -40,4 +40,4 @@ Constructors that can be returned : [`messages.messages`](../../constructor/mess
 ## Layer history
 
 * [Layer 76](../../layer/76/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

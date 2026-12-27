@@ -10,7 +10,7 @@ messages.acceptEncryption#3dbc0415 peer:InputEncryptedChat g_b:bytes key_fingerp
 
 * ID : `#3dbc0415`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.acceptEncryption/](https://tl.liveproto.dev/method/messages.acceptEncryption/)
 * Telegram docs : [core.telegram.org/method/messages.acceptEncryption](https://core.telegram.org/method/messages.acceptEncryption)
 
@@ -42,4 +42,4 @@ Constructors that can be returned : [`encryptedChatEmpty`](../../constructor/enc
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

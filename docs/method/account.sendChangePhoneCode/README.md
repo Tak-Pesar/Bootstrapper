@@ -42,6 +42,6 @@ Constructors that can be returned : [`auth.sentCode`](../../constructor/auth.sen
 
 ## Layer history
 
-* [Layer 95](../../layer/95/README.md) : Changed
+* [Layer 94](../../layer/94/README.md) : Changed
 * [Layer 50](../../layer/50/README.md) : Changed
 * [Layer 20](../../layer/20/README.md) : Added

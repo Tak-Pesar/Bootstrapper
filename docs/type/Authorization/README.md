@@ -32,4 +32,4 @@ authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true pa
 
 ## Layer history
 
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

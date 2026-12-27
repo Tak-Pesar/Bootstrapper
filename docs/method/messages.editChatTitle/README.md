@@ -10,7 +10,7 @@ messages.editChatTitle#73783ffd chat_id:long title:string = Updates;
 
 * ID : `#73783ffd`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.editChatTitle/](https://tl.liveproto.dev/method/messages.editChatTitle/)
 * Telegram docs : [core.telegram.org/method/messages.editChatTitle](https://core.telegram.org/method/messages.editChatTitle)
 
@@ -44,5 +44,5 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

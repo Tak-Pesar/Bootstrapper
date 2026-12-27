@@ -2,16 +2,18 @@
 
 # Layer 158
 
-Compared with layer 156
+Compared with layer 157
 
 * Date : 2023-04-11
 * Source : [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c3f20c59b59a27c89b06338e1aeacd357e1b9c1f/Telegram/Resources/tl/api.tl)
 * Files : `api.tl` , `mtproto.tl`
-* Previous : [Layer 156](../../layer/156/README.md)
+* Previous : [Layer 157](../../layer/157/README.md)
 * Next : [Layer 159](../../layer/159/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/158/](https://tl.liveproto.dev/layer/158/)
 
-## Methods `+14 ~5 -1`
+Layer 157 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+## Methods `+14 ~5`
 
 ### Added 14
 
@@ -51,15 +53,9 @@ Compared with layer 156
 
 [`account.uploadWallPaper`](../../method/account.uploadWallPaper/README.md) , [`bots.getBotInfo`](../../method/bots.getBotInfo/README.md) , [`bots.setBotInfo`](../../method/bots.setBotInfo/README.md) , [`photos.updateProfilePhoto`](../../method/photos.updateProfilePhoto/README.md) , [`photos.uploadProfilePhoto`](../../method/photos.uploadProfilePhoto/README.md)
 
-### Removed 1
+## Constructors `+12 ~3`
 
-```diff
-- folders.deleteFolder#1c295881 folder_id:int = Updates;
-```
-
-## Constructors `+13 ~7`
-
-### Added 13
+### Added 12
 
 ```diff
 + bots.botInfo#e8a775b0 name:string about:string description:string = bots.BotInfo;
@@ -74,34 +70,25 @@ Compared with layer 156
 + inputChatlistDialogFilter#f3e0da33 filter_id:int = InputChatlist;
 + messageActionSetChatWallPaper#bc44a927 wallpaper:WallPaper = MessageAction;
 + messageActionSetSameChatWallPaper#c0787d6d wallpaper:WallPaper = MessageAction;
-+ null#56730bcc = Null;
 ```
 
-[`bots.botInfo`](../../constructor/bots.botInfo/README.md) , [`chatlists.chatlistInvite`](../../constructor/chatlists.chatlistInvite/README.md) , [`chatlists.chatlistInviteAlready`](../../constructor/chatlists.chatlistInviteAlready/README.md) , [`chatlists.chatlistUpdates`](../../constructor/chatlists.chatlistUpdates/README.md) , [`chatlists.exportedChatlistInvite`](../../constructor/chatlists.exportedChatlistInvite/README.md) , [`chatlists.exportedInvites`](../../constructor/chatlists.exportedInvites/README.md) , [`dialogFilterChatlist`](../../constructor/dialogFilterChatlist/README.md) , [`exportedChatlistInvite`](../../constructor/exportedChatlistInvite/README.md) , [`inlineQueryPeerTypeBotPM`](../../constructor/inlineQueryPeerTypeBotPM/README.md) , [`inputChatlistDialogFilter`](../../constructor/inputChatlistDialogFilter/README.md) , [`messageActionSetChatWallPaper`](../../constructor/messageActionSetChatWallPaper/README.md) , [`null`](../../constructor/null/README.md)
+[`bots.botInfo`](../../constructor/bots.botInfo/README.md) , [`chatlists.chatlistInvite`](../../constructor/chatlists.chatlistInvite/README.md) , [`chatlists.chatlistInviteAlready`](../../constructor/chatlists.chatlistInviteAlready/README.md) , [`chatlists.chatlistUpdates`](../../constructor/chatlists.chatlistUpdates/README.md) , [`chatlists.exportedChatlistInvite`](../../constructor/chatlists.exportedChatlistInvite/README.md) , [`chatlists.exportedInvites`](../../constructor/chatlists.exportedInvites/README.md) , [`dialogFilterChatlist`](../../constructor/dialogFilterChatlist/README.md) , [`exportedChatlistInvite`](../../constructor/exportedChatlistInvite/README.md) , [`inlineQueryPeerTypeBotPM`](../../constructor/inlineQueryPeerTypeBotPM/README.md) , [`inputChatlistDialogFilter`](../../constructor/inputChatlistDialogFilter/README.md) , [`messageActionSetChatWallPaper`](../../constructor/messageActionSetChatWallPaper/README.md)
 
-### Changed 7
+### Changed 3
 
 ```diff
 - channelAdminLogEventActionParticipantJoinByInvite#5cdada77 invite:ExportedChatInvite = ChannelAdminLogEventAction;
 + channelAdminLogEventActionParticipantJoinByInvite#fe9fc158 flags:# via_chatlist:flags.0?true invite:ExportedChatInvite = ChannelAdminLogEventAction;
-- chatInviteImporter#8c5adfd9 flags:# requested:flags.0?true user_id:long date:int about:flags.2?string approved_by:flags.1?long = ChatInviteImporter;
-+ chatInviteImporter#8c5adfd9 flags:# requested:flags.0?true via_chatlist:flags.3?true user_id:long date:int about:flags.2?string approved_by:flags.1?long = ChatInviteImporter;
 - keyboardButtonSwitchInline#568a748 flags:# same_peer:flags.0?true text:string query:string = KeyboardButton;
 + keyboardButtonSwitchInline#93b9fbb5 flags:# same_peer:flags.0?true text:string query:string peer_types:flags.1?Vector<InlineQueryPeerType> = KeyboardButton;
-- messageActionGiftPremium#aba0f5c6 currency:string amount:long months:int = MessageAction;
-+ messageActionGiftPremium#c83d6aec flags:# currency:string amount:long months:int crypto_currency:flags.0?string crypto_amount:flags.0?long = MessageAction;
-- updateChannelParticipant#985d3abb flags:# channel_id:long date:int actor_id:long user_id:long prev_participant:flags.0?ChannelParticipant new_participant:flags.1?ChannelParticipant invite:flags.2?ExportedChatInvite qts:int = Update;
-+ updateChannelParticipant#985d3abb flags:# via_chatlist:flags.3?true channel_id:long date:int actor_id:long user_id:long prev_participant:flags.0?ChannelParticipant new_participant:flags.1?ChannelParticipant invite:flags.2?ExportedChatInvite qts:int = Update;
-- user#8f97c628 flags:# self:flags.10?true contact:flags.11?true mutual_contact:flags.12?true deleted:flags.13?true bot:flags.14?true bot_chat_history:flags.15?true bot_nochats:flags.16?true verified:flags.17?true restricted:flags.18?true min:flags.20?true bot_inline_geo:flags.21?true support:flags.23?true scam:flags.24?true apply_min_photo:flags.25?true fake:flags.26?true bot_attach_menu:flags.27?true premium:flags.28?true attach_menu_enabled:flags.29?true flags2:# id:long access_hash:flags.0?long first_name:flags.1?string last_name:flags.2?string username:flags.3?string phone:flags.4?string photo:flags.5?UserProfilePhoto status:flags.6?UserStatus bot_info_version:flags.14?int restriction_reason:flags.18?Vector<RestrictionReason> bot_inline_placeholder:flags.19?string lang_code:flags.22?string emoji_status:flags.30?EmojiStatus usernames:flags2.0?Vector<Username> = User;
-+ user#8f97c628 flags:# self:flags.10?true contact:flags.11?true mutual_contact:flags.12?true deleted:flags.13?true bot:flags.14?true bot_chat_history:flags.15?true bot_nochats:flags.16?true verified:flags.17?true restricted:flags.18?true min:flags.20?true bot_inline_geo:flags.21?true support:flags.23?true scam:flags.24?true apply_min_photo:flags.25?true fake:flags.26?true bot_attach_menu:flags.27?true premium:flags.28?true attach_menu_enabled:flags.29?true flags2:# bot_can_edit:flags2.1?true id:long access_hash:flags.0?long first_name:flags.1?string last_name:flags.2?string username:flags.3?string phone:flags.4?string photo:flags.5?UserProfilePhoto status:flags.6?UserStatus bot_info_version:flags.14?int restriction_reason:flags.18?Vector<RestrictionReason> bot_inline_placeholder:flags.19?string lang_code:flags.22?string emoji_status:flags.30?EmojiStatus usernames:flags2.0?Vector<Username> = User;
 - userFull#f8d32aed flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme_emoticon:flags.15?string private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights premium_gifts:flags.19?Vector<PremiumGiftOption> = UserFull;
 + userFull#93eadb53 flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme_emoticon:flags.15?string private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights premium_gifts:flags.19?Vector<PremiumGiftOption> wallpaper:flags.24?WallPaper = UserFull;
 ```
 
-[`channelAdminLogEventActionParticipantJoinByInvite`](../../constructor/channelAdminLogEventActionParticipantJoinByInvite/README.md) , [`chatInviteImporter`](../../constructor/chatInviteImporter/README.md) , [`messageActionGiftPremium`](../../constructor/messageActionGiftPremium/README.md) , [`updateChannelParticipant`](../../constructor/updateChannelParticipant/README.md) , [`user`](../../constructor/user/README.md) , [`userFull`](../../constructor/userFull/README.md)
+[`channelAdminLogEventActionParticipantJoinByInvite`](../../constructor/channelAdminLogEventActionParticipantJoinByInvite/README.md) , [`userFull`](../../constructor/userFull/README.md)
 
-## Types `+8`
+## Types `+7`
 
-### Added 8
+### Added 7
 
-[`bots.BotInfo`](../../type/bots.BotInfo/README.md) , [`chatlists.ChatlistInvite`](../../type/chatlists.ChatlistInvite/README.md) , [`chatlists.ChatlistUpdates`](../../type/chatlists.ChatlistUpdates/README.md) , [`chatlists.ExportedChatlistInvite`](../../type/chatlists.ExportedChatlistInvite/README.md) , [`chatlists.ExportedInvites`](../../type/chatlists.ExportedInvites/README.md) , [`ExportedChatlistInvite`](../../type/ExportedChatlistInvite/README.md) , [`InputChatlist`](../../type/InputChatlist/README.md) , [`Null`](../../type/Null/README.md)
+[`bots.BotInfo`](../../type/bots.BotInfo/README.md) , [`chatlists.ChatlistInvite`](../../type/chatlists.ChatlistInvite/README.md) , [`chatlists.ChatlistUpdates`](../../type/chatlists.ChatlistUpdates/README.md) , [`chatlists.ExportedChatlistInvite`](../../type/chatlists.ExportedChatlistInvite/README.md) , [`chatlists.ExportedInvites`](../../type/chatlists.ExportedInvites/README.md) , [`ExportedChatlistInvite`](../../type/ExportedChatlistInvite/README.md) , [`InputChatlist`](../../type/InputChatlist/README.md)

@@ -36,5 +36,4 @@ Other constructors of this type : [`replyKeyboardHide`](../../constructor/replyK
 ## Layer history
 
 * [Layer 130](../../layer/130/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 31](../../layer/31/README.md) : Added

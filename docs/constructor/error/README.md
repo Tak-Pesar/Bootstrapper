@@ -10,7 +10,7 @@ error#c4b9f9bb code:int text:string = Error;
 
 * ID : `#c4b9f9bb`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/error/](https://tl.liveproto.dev/constructor/error/)
 * Telegram docs : [core.telegram.org/constructor/error](https://core.telegram.org/constructor/error)
 
@@ -31,4 +31,4 @@ error#c4b9f9bb code:int text:string = Error;
 
 ## Layer history
 
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

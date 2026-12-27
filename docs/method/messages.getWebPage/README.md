@@ -40,5 +40,4 @@ Constructors that can be returned : [`messages.webPage`](../../constructor/messa
 ## Layer history
 
 * [Layer 165](../../layer/165/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Changed
 * [Layer 59](../../layer/59/README.md) : Added

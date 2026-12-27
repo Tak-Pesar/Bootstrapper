@@ -10,7 +10,7 @@ updateNewMessage#1f2b0afd message:Message pts:int pts_count:int = Update;
 
 * ID : `#1f2b0afd`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateNewMessage/](https://tl.liveproto.dev/constructor/updateNewMessage/)
 * Telegram docs : [core.telegram.org/constructor/updateNewMessage](https://core.telegram.org/constructor/updateNewMessage)
 
@@ -34,5 +34,5 @@ Other constructors of this type : [`updateMessageID`](../../constructor/updateMe
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

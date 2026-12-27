@@ -10,7 +10,7 @@ messages.discardEncryption#f393aea0 flags:# delete_history:flags.0?true chat_id:
 
 * ID : `#f393aea0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.discardEncryption/](https://tl.liveproto.dev/method/messages.discardEncryption/)
 * Telegram docs : [core.telegram.org/method/messages.discardEncryption](https://core.telegram.org/method/messages.discardEncryption)
 
@@ -44,4 +44,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 ## Layer history
 
 * [Layer 123](../../layer/123/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

@@ -10,7 +10,7 @@ inputUserEmpty#b98886cf = InputUser;
 
 * ID : `#b98886cf`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputUserEmpty/](https://tl.liveproto.dev/constructor/inputUserEmpty/)
 * Telegram docs : [core.telegram.org/constructor/inputUserEmpty](https://core.telegram.org/constructor/inputUserEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputUserSelf`](../../constructor/inputUserS
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

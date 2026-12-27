@@ -10,7 +10,7 @@ messages.receivedMessages#5a954c0 max_id:int = Vector<ReceivedNotifyMessage>;
 
 * ID : `#05a954c0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.receivedMessages/](https://tl.liveproto.dev/method/messages.receivedMessages/)
 * Telegram docs : [core.telegram.org/method/messages.receivedMessages](https://core.telegram.org/method/messages.receivedMessages)
 
@@ -33,4 +33,4 @@ Constructors that can be returned : [`receivedNotifyMessage`](../../constructor/
 ## Layer history
 
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ sendMessageRecordVideoAction#a187d66f = SendMessageAction;
 
 * ID : `#a187d66f`
 * Schema : API , Layer 233
-* Added : [Layer 18](../../layer/18/README.md)
+* Added : [Layer 17](../../layer/17/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/sendMessageRecordVideoAction/](https://tl.liveproto.dev/constructor/sendMessageRecordVideoAction/)
 * Telegram docs : [core.telegram.org/constructor/sendMessageRecordVideoAction](https://core.telegram.org/constructor/sendMessageRecordVideoAction)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`sendMessageTypingAction`](../../constructor/
 
 ## Layer history
 
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Added

@@ -10,7 +10,7 @@ messages.editChatPhoto#35ddd674 chat_id:long photo:InputChatPhoto = Updates;
 
 * ID : `#35ddd674`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.editChatPhoto/](https://tl.liveproto.dev/method/messages.editChatPhoto/)
 * Telegram docs : [core.telegram.org/method/messages.editChatPhoto](https://core.telegram.org/method/messages.editChatPhoto)
 
@@ -46,5 +46,5 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

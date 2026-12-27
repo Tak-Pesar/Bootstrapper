@@ -10,7 +10,7 @@ encryptedChatWaiting#66b25953 id:int access_hash:long date:int admin_id:long par
 
 * ID : `#66b25953`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/encryptedChatWaiting/](https://tl.liveproto.dev/constructor/encryptedChatWaiting/)
 * Telegram docs : [core.telegram.org/constructor/encryptedChatWaiting](https://core.telegram.org/constructor/encryptedChatWaiting)
 
@@ -37,4 +37,4 @@ Other constructors of this type : [`encryptedChatEmpty`](../../constructor/encry
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

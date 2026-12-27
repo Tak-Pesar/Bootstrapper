@@ -10,7 +10,6 @@ pageBlockUnsupported#13567e8a = PageBlock;
 
 * ID : `#13567e8a`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/pageBlockUnsupported/](https://tl.liveproto.dev/constructor/pageBlockUnsupported/)
 * Telegram docs : [core.telegram.org/constructor/pageBlockUnsupported](https://core.telegram.org/constructor/pageBlockUnsupported)
 
@@ -23,7 +22,3 @@ Other constructors of this type : [`pageBlockTitle`](../../constructor/pageBlock
 ## Related
 
 [`pageBlockAnchor`](../../constructor/pageBlockAnchor/README.md) , [`pageBlockAudio`](../../constructor/pageBlockAudio/README.md) , [`pageBlockBlockquote`](../../constructor/pageBlockBlockquote/README.md) , [`pageBlockChannel`](../../constructor/pageBlockChannel/README.md) , [`pageBlockCollage`](../../constructor/pageBlockCollage/README.md) , [`pageBlockCover`](../../constructor/pageBlockCover/README.md) , [`pageBlockDetails`](../../constructor/pageBlockDetails/README.md) , [`pageBlockDivider`](../../constructor/pageBlockDivider/README.md)
-
-## Layer history
-
-* [Layer 61](../../layer/61/README.md) : Added

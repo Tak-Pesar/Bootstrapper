@@ -10,7 +10,6 @@ bots.answerWebhookJSONQuery#e6213f4d query_id:long data:DataJSON = Bool;
 
 * ID : `#e6213f4d`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/bots.answerWebhookJSONQuery/](https://tl.liveproto.dev/method/bots.answerWebhookJSONQuery/)
 * Telegram docs : [core.telegram.org/method/bots.answerWebhookJSONQuery](https://core.telegram.org/method/bots.answerWebhookJSONQuery)
 
@@ -34,7 +33,3 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 | 400 | `DATA_JSON_INVALID` | The provided JSON data is invalid |
 | 400 | `QUERY_ID_INVALID` | The query ID is invalid |
 | 400 | `USER_BOT_REQUIRED` | This method can only be called by a bot |
-
-## Layer history
-
-* [Layer 65](../../layer/65/README.md) : Added

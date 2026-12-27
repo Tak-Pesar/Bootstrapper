@@ -10,7 +10,7 @@ inputNotifyChats#4a95e84e = InputNotifyPeer;
 
 * ID : `#4a95e84e`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputNotifyChats/](https://tl.liveproto.dev/constructor/inputNotifyChats/)
 * Telegram docs : [core.telegram.org/constructor/inputNotifyChats](https://core.telegram.org/constructor/inputNotifyChats)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputNotifyPeer`](../../constructor/inputNot
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ messages.readEncryptedHistory#7f4b690a peer:InputEncryptedChat max_date:int = Bo
 
 * ID : `#7f4b690a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.readEncryptedHistory/](https://tl.liveproto.dev/method/messages.readEncryptedHistory/)
 * Telegram docs : [core.telegram.org/method/messages.readEncryptedHistory](https://core.telegram.org/method/messages.readEncryptedHistory)
 
@@ -41,4 +41,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

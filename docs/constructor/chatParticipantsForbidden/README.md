@@ -10,7 +10,7 @@ chatParticipantsForbidden#8763d3e1 flags:# chat_id:long self_participant:flags.0
 
 * ID : `#8763d3e1`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/chatParticipantsForbidden/](https://tl.liveproto.dev/constructor/chatParticipantsForbidden/)
 * Telegram docs : [core.telegram.org/constructor/chatParticipantsForbidden](https://core.telegram.org/constructor/chatParticipantsForbidden)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`chatParticipants`](../../constructor/chatPar
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 37](../../layer/37/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

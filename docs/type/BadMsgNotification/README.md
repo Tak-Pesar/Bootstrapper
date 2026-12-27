@@ -18,7 +18,3 @@
 bad_msg_notification#a7eff811 bad_msg_id:long bad_msg_seqno:int error_code:int = BadMsgNotification;
 bad_server_salt#edab447b bad_msg_id:long bad_msg_seqno:int error_code:int new_server_salt:long = BadMsgNotification;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

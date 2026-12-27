@@ -10,7 +10,7 @@ chatTheme#c3dffc04 emoticon:string = ChatTheme;
 
 * ID : `#c3dffc04`
 * Schema : API , Layer 233
-* Added : [Layer 132](../../layer/132/README.md)
+* Added : [Layer 214](../../layer/214/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/chatTheme/](https://tl.liveproto.dev/constructor/chatTheme/)
 * Telegram docs : [core.telegram.org/constructor/chatTheme](https://core.telegram.org/constructor/chatTheme)
 

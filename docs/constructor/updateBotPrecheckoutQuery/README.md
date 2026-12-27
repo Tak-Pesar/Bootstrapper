@@ -10,7 +10,7 @@ updateBotPrecheckoutQuery#8caa9a96 flags:# query_id:long user_id:long payload:by
 
 * ID : `#8caa9a96`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateBotPrecheckoutQuery/](https://tl.liveproto.dev/constructor/updateBotPrecheckoutQuery/)
 * Telegram docs : [core.telegram.org/constructor/updateBotPrecheckoutQuery](https://core.telegram.org/constructor/updateBotPrecheckoutQuery)
 
@@ -40,4 +40,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

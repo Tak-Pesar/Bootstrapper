@@ -10,7 +10,7 @@ webPage#e89c45b2 flags:# has_large_media:flags.13?true video_cover_photo:flags.1
 
 * ID : `#e89c45b2`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/webPage/](https://tl.liveproto.dev/constructor/webPage/)
 * Telegram docs : [core.telegram.org/constructor/webPage](https://core.telegram.org/constructor/webPage)
 
@@ -57,5 +57,5 @@ Other constructors of this type : [`webPageEmpty`](../../constructor/webPageEmpt
 * [Layer 108](../../layer/108/README.md) : Changed
 * [Layer 105](../../layer/105/README.md) : Changed
 * [Layer 59](../../layer/59/README.md) : Changed
-* [Layer 36](../../layer/36/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 35](../../layer/35/README.md) : Changed
+* [Layer 26](../../layer/26/README.md) : Added

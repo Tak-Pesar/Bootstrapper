@@ -10,7 +10,7 @@ codeSettings#ad253d78 flags:# allow_flashcall:flags.0?true current_number:flags.
 
 * ID : `#ad253d78`
 * Schema : API , Layer 233
-* Added : [Layer 95](../../layer/95/README.md)
+* Added : [Layer 94](../../layer/94/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/codeSettings/](https://tl.liveproto.dev/constructor/codeSettings/)
 * Telegram docs : [core.telegram.org/constructor/codeSettings](https://core.telegram.org/constructor/codeSettings)
 
@@ -43,4 +43,4 @@ codeSettings#ad253d78 flags:# allow_flashcall:flags.0?true current_number:flags.
 * [Layer 152](../../layer/152/README.md) : Changed
 * [Layer 135](../../layer/135/README.md) : Changed
 * [Layer 104](../../layer/104/README.md) : Changed
-* [Layer 95](../../layer/95/README.md) : Added
+* [Layer 94](../../layer/94/README.md) : Added

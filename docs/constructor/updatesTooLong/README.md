@@ -10,7 +10,7 @@ updatesTooLong#e317af7e = Updates;
 
 * ID : `#e317af7e`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updatesTooLong/](https://tl.liveproto.dev/constructor/updatesTooLong/)
 * Telegram docs : [core.telegram.org/constructor/updatesTooLong](https://core.telegram.org/constructor/updatesTooLong)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`updateShortMessage`](../../constructor/updat
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

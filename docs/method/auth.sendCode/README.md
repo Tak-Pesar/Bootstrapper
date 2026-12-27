@@ -10,7 +10,7 @@ auth.sendCode#a677244f phone_number:string api_id:int api_hash:string settings:C
 
 * ID : `#a677244f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.sendCode/](https://tl.liveproto.dev/method/auth.sendCode/)
 * Telegram docs : [core.telegram.org/method/auth.sendCode](https://core.telegram.org/method/auth.sendCode)
 
@@ -52,7 +52,8 @@ Constructors that can be returned : [`auth.sentCode`](../../constructor/auth.sen
 
 ## Layer history
 
-* [Layer 95](../../layer/95/README.md) : Changed
+* [Layer 94](../../layer/94/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 50](../../layer/50/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 5](../../layer/5/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

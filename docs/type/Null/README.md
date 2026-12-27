@@ -25,7 +25,6 @@ null#56730bcc = Null;
 * [Layer 238](../../layer/238/README.md) : Removed
 * [Layer 195](../../layer/195/README.md) : Added
 * [Layer 194](../../layer/194/README.md) : Removed
-* [Layer 158](../../layer/158/README.md) : Added
 * [Layer 156](../../layer/156/README.md) : Removed
 * [Layer 148](../../layer/148/README.md) : Added
 * [Layer 147](../../layer/147/README.md) : Removed
@@ -35,4 +34,4 @@ null#56730bcc = Null;
 * [Layer 110](../../layer/110/README.md) : Removed
 * [Layer 102](../../layer/102/README.md) : Added
 * [Layer 101](../../layer/101/README.md) : Removed
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

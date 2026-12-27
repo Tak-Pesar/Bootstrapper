@@ -10,7 +10,7 @@ updates.difference#f49ca0 new_messages:Vector<Message> new_encrypted_messages:Ve
 
 * ID : `#00f49ca0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updates.difference/](https://tl.liveproto.dev/constructor/updates.difference/)
 * Telegram docs : [core.telegram.org/constructor/updates.difference](https://core.telegram.org/constructor/updates.difference)
 
@@ -38,4 +38,5 @@ Other constructors of this type : [`updates.differenceEmpty`](../../constructor/
 ## Layer history
 
 * [Layer 234](../../layer/234/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

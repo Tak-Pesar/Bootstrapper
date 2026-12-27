@@ -10,7 +10,7 @@ messages.getDialogs#a0f4cb4f flags:# exclude_pinned:flags.0?true folder_id:flags
 
 * ID : `#a0f4cb4f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getDialogs/](https://tl.liveproto.dev/method/messages.getDialogs/)
 * Telegram docs : [core.telegram.org/method/messages.getDialogs](https://core.telegram.org/method/messages.getDialogs)
 
@@ -60,4 +60,4 @@ Constructors that can be returned : [`messages.dialogs`](../../constructor/messa
 * [Layer 61](../../layer/61/README.md) : Changed
 * [Layer 42](../../layer/42/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

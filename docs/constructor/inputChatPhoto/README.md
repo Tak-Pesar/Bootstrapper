@@ -10,7 +10,7 @@ inputChatPhoto#8953ad37 id:InputPhoto = InputChatPhoto;
 
 * ID : `#8953ad37`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputChatPhoto/](https://tl.liveproto.dev/constructor/inputChatPhoto/)
 * Telegram docs : [core.telegram.org/constructor/inputChatPhoto](https://core.telegram.org/constructor/inputChatPhoto)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`inputChatPhotoEmpty`](../../constructor/inpu
 ## Layer history
 
 * [Layer 56](../../layer/56/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

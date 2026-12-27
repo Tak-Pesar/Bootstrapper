@@ -53,7 +53,6 @@ sponsoredMessage#7dbf8673 flags:# recommended:flags.5?true can_report:flags.12?t
 * [Layer 159](../../layer/159/README.md) : Changed
 * [Layer 154](../../layer/154/README.md) : Changed
 * [Layer 148](../../layer/148/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 136](../../layer/136/README.md) : Changed
 * [Layer 134](../../layer/134/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed

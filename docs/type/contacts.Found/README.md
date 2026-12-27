@@ -28,4 +28,4 @@ contacts.found#b3134d9d my_results:Vector<Peer> results:Vector<Peer> chats:Vecto
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 18](../../layer/18/README.md) : Added

@@ -10,7 +10,7 @@ inputPaymentCredentialsSaved#c10eb2cf id:string tmp_password:bytes = InputPaymen
 
 * ID : `#c10eb2cf`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPaymentCredentialsSaved/](https://tl.liveproto.dev/constructor/inputPaymentCredentialsSaved/)
 * Telegram docs : [core.telegram.org/constructor/inputPaymentCredentialsSaved](https://core.telegram.org/constructor/inputPaymentCredentialsSaved)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`inputPaymentCredentials`](../../constructor/
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

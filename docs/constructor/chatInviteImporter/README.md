@@ -36,7 +36,6 @@ chatInviteImporter#8c5adfd9 flags:# requested:flags.0?true via_chatlist:flags.3?
 
 ## Layer history
 
-* [Layer 158](../../layer/158/README.md) : Changed
 * [Layer 134](../../layer/134/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 124](../../layer/124/README.md) : Added

@@ -10,7 +10,7 @@ updateUserName#a7848924 user_id:long first_name:string last_name:string username
 
 * ID : `#a7848924`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateUserName/](https://tl.liveproto.dev/constructor/updateUserName/)
 * Telegram docs : [core.telegram.org/constructor/updateUserName](https://core.telegram.org/constructor/updateUserName)
 
@@ -38,4 +38,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 * [Layer 148](../../layer/148/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 18](../../layer/18/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

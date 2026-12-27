@@ -10,7 +10,7 @@ boolFalse#bc799737 = Bool;
 
 * ID : `#bc799737`
 * Schema : API , Layer 233
-* Added : [Layer 40](../../layer/40/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/boolFalse/](https://tl.liveproto.dev/constructor/boolFalse/)
 * Telegram docs : [core.telegram.org/constructor/boolFalse](https://core.telegram.org/constructor/boolFalse)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`boolTrue`](../../constructor/boolTrue/README
 
 ## Layer history
 
-* [Layer 40](../../layer/40/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

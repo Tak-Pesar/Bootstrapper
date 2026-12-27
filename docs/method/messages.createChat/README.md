@@ -10,7 +10,7 @@ messages.createChat#92ceddd4 flags:# users:Vector<InputUser> title:string ttl_pe
 
 * ID : `#92ceddd4`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.createChat/](https://tl.liveproto.dev/method/messages.createChat/)
 * Telegram docs : [core.telegram.org/method/messages.createChat](https://core.telegram.org/method/messages.createChat)
 
@@ -50,5 +50,5 @@ Constructors that can be returned : [`messages.invitedUsers`](../../constructor/
 
 * [Layer 177](../../layer/177/README.md) : Changed
 * [Layer 150](../../layer/150/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

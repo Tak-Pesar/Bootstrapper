@@ -10,7 +10,7 @@ account.authorizations#4bff8ea0 authorization_ttl_days:int authorizations:Vector
 
 * ID : `#4bff8ea0`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/account.authorizations/](https://tl.liveproto.dev/constructor/account.authorizations/)
 * Telegram docs : [core.telegram.org/constructor/account.authorizations](https://core.telegram.org/constructor/account.authorizations)
 
@@ -32,4 +32,4 @@ account.authorizations#4bff8ea0 authorization_ttl_days:int authorizations:Vector
 ## Layer history
 
 * [Layer 135](../../layer/135/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

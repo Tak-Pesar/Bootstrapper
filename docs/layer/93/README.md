@@ -8,7 +8,7 @@ Compared with layer 92
 * Source : [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/d2d6b319b649e7e07e172cea18a814e3a17395f3/Telegram/Resources/scheme.tl)
 * Files : `scheme.tl`
 * Previous : [Layer 92](../../layer/92/README.md)
-* Next : [Layer 95](../../layer/95/README.md)
+* Next : [Layer 94](../../layer/94/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/93/](https://tl.liveproto.dev/layer/93/)
 
 ## Methods `+6 ~4 -4`

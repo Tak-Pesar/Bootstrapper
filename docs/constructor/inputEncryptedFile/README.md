@@ -10,7 +10,7 @@ inputEncryptedFile#5a17b5e5 id:long access_hash:long = InputEncryptedFile;
 
 * ID : `#5a17b5e5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputEncryptedFile/](https://tl.liveproto.dev/constructor/inputEncryptedFile/)
 * Telegram docs : [core.telegram.org/constructor/inputEncryptedFile](https://core.telegram.org/constructor/inputEncryptedFile)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`inputEncryptedFileEmpty`](../../constructor/
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

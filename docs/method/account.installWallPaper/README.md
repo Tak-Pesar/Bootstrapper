@@ -10,7 +10,7 @@ account.installWallPaper#feed5769 wallpaper:InputWallPaper settings:WallPaperSet
 
 * ID : `#feed5769`
 * Schema : API , Layer 233
-* Added : [Layer 93](../../layer/93/README.md)
+* Added : [Layer 95](../../layer/95/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.installWallPaper/](https://tl.liveproto.dev/method/account.installWallPaper/)
 * Telegram docs : [core.telegram.org/method/account.installWallPaper](https://core.telegram.org/method/account.installWallPaper)
 
@@ -39,5 +39,5 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 95](../../layer/95/README.md) : Changed
+* [Layer 95](../../layer/95/README.md) : Added
 * [Layer 93](../../layer/93/README.md) : Added

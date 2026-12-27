@@ -11,6 +11,8 @@ Compared with layer 146
 * Next : [Layer 148](../../layer/148/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/147/](https://tl.liveproto.dev/layer/147/)
 
+The previous layer was archived from another official client , so a few of these differences belong to the client and not to the layer : telegramdesktop/tdesktop , tdlib/td
+
 ## Constructors `+1 ~2 -1`
 
 ### Added 1

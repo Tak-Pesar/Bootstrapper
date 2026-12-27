@@ -25,7 +25,3 @@ Other constructors of this type : [`destroy_session_ok`](../../constructor/destr
 ## Related
 
 [`destroy_session_ok`](../../constructor/destroy_session_ok/README.md) , [`destroy_auth_key_none`](../../constructor/destroy_auth_key_none/README.md) , [`new_session_created`](../../constructor/new_session_created/README.md) , [`destroy_auth_key_fail`](../../constructor/destroy_auth_key_fail/README.md) , [`destroy_auth_key_ok`](../../constructor/destroy_auth_key_ok/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

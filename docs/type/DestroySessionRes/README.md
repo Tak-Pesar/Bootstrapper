@@ -24,7 +24,3 @@ destroy_session_none#62d350c9 session_id:long = DestroySessionRes;
 ### Returned by 1
 
 [`destroy_session`](../../method/destroy_session/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

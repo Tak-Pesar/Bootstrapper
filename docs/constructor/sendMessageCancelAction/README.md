@@ -10,7 +10,7 @@ sendMessageCancelAction#fd5ec8f5 = SendMessageAction;
 
 * ID : `#fd5ec8f5`
 * Schema : API , Layer 233
-* Added : [Layer 18](../../layer/18/README.md)
+* Added : [Layer 17](../../layer/17/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/sendMessageCancelAction/](https://tl.liveproto.dev/constructor/sendMessageCancelAction/)
 * Telegram docs : [core.telegram.org/constructor/sendMessageCancelAction](https://core.telegram.org/constructor/sendMessageCancelAction)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`sendMessageTypingAction`](../../constructor/
 
 ## Layer history
 
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Added

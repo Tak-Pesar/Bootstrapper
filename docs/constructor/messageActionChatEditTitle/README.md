@@ -10,7 +10,7 @@ messageActionChatEditTitle#b5a1ce5a title:string = MessageAction;
 
 * ID : `#b5a1ce5a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageActionChatEditTitle/](https://tl.liveproto.dev/constructor/messageActionChatEditTitle/)
 * Telegram docs : [core.telegram.org/constructor/messageActionChatEditTitle](https://core.telegram.org/constructor/messageActionChatEditTitle)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`messageActionEmpty`](../../constructor/messa
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ messageActionPaymentSent#c624b16e flags:# recurring_init:flags.2?true recurring_
 
 * ID : `#c624b16e`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageActionPaymentSent/](https://tl.liveproto.dev/constructor/messageActionPaymentSent/)
 * Telegram docs : [core.telegram.org/constructor/messageActionPaymentSent](https://core.telegram.org/constructor/messageActionPaymentSent)
 
@@ -40,4 +40,4 @@ Other constructors of this type : [`messageActionEmpty`](../../constructor/messa
 
 * [Layer 194](../../layer/194/README.md) : Changed
 * [Layer 143](../../layer/143/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

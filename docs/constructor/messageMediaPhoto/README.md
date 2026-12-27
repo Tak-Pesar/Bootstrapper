@@ -10,7 +10,7 @@ messageMediaPhoto#e216eb63 flags:# spoiler:flags.3?true live_photo:flags.4?true 
 
 * ID : `#e216eb63`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageMediaPhoto/](https://tl.liveproto.dev/constructor/messageMediaPhoto/)
 * Telegram docs : [core.telegram.org/constructor/messageMediaPhoto](https://core.telegram.org/constructor/messageMediaPhoto)
 
@@ -42,4 +42,4 @@ Other constructors of this type : [`messageMediaEmpty`](../../constructor/messag
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 70](../../layer/70/README.md) : Changed
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

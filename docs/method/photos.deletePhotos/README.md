@@ -10,7 +10,7 @@ photos.deletePhotos#87cf7f2f id:Vector<InputPhoto> = Vector<long>;
 
 * ID : `#87cf7f2f`
 * Schema : API , Layer 233
-* Added : [Layer 22](../../layer/22/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/photos.deletePhotos/](https://tl.liveproto.dev/method/photos.deletePhotos/)
 * Telegram docs : [core.telegram.org/method/photos.deletePhotos](https://core.telegram.org/method/photos.deletePhotos)
 
@@ -30,4 +30,4 @@ photos.deletePhotos#87cf7f2f id:Vector<InputPhoto> = Vector<long>;
 
 ## Layer history
 
-* [Layer 22](../../layer/22/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added
