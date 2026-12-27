@@ -33,30 +33,6 @@ echo $descriptor->name; // inputPeerUser
 
 Every object is a `Tak\Liveproto\Tl\TLObject` , encoded by `Encoder` and decoded by `Decoder` from the compiled metadata
 
-## Memory
-
-* A descriptor is read from the file the first time it is used and its fields are shared with every other descriptor that has the same field
-* `type` , `predicate` , `layer` , `params` and `order` are read from the file on demand and take no memory
-* `Schema::sweep()` drops the descriptors that were not used since the previous sweep , objects that still hold a descriptor keep working
-
-```php
-Schema::sweep();
-
-echo Schema::loaded();
-```
-
-## Tests & Benchmarks
-
-```bash
-php tests/run.php
-php tests/run.php compatibility
-php benchmarks/run.php
-php benchmarks/scale.php > after.json
-php benchmarks/scale.php compare before.json after.json
-```
-
-Set `TLAUTOLOAD=/path/to/vendor/autoload.php` when the package is not installed inside a `vendor` directory
-
 ## TL documentation
 
 [tl.liveproto.dev](https://tl.liveproto.dev) is generated from the `.tl` schemas by `Tak\Liveproto\Tl\DocBuilder` , nothing in `docs/` is written by hand except `docs/site`
@@ -83,3 +59,26 @@ The descriptions are not part of the schema , they are cached in `docs/site/data
 
 The theme , the scripts and the English / Persian texts of the website are in `docs/site/theme` , `docs/site/client` and `docs/site/locales`
 
+## Memory
+
+* A descriptor is read from the file the first time it is used and its fields are shared with every other descriptor that has the same field
+* `type` , `predicate` , `layer` , `params` and `order` are read from the file on demand and take no memory
+* `Schema::sweep()` drops the descriptors that were not used since the previous sweep , objects that still hold a descriptor keep working
+
+```php
+Schema::sweep();
+
+echo Schema::loaded();
+```
+
+## Tests & Benchmarks
+
+```bash
+php tests/run.php
+php tests/run.php compatibility
+php benchmarks/run.php
+php benchmarks/scale.php > after.json
+php benchmarks/scale.php compare before.json after.json
+```
+
+Set `TLAUTOLOAD=/path/to/vendor/autoload.php` when the package is not installed inside a `vendor` directory
