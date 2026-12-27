@@ -34,6 +34,7 @@ return array(
 		'constructor'=>'Constructor',
 		'type'=>'Type',
 		'namespace'=>'Namespace',
+		'compare'=>'Comparison',
 		'layer'=>'Layer'
 	),
 	'schema'=>array(
@@ -83,6 +84,18 @@ return array(
 		'official'=>'Telegram docs',
 		'previous'=>'Previous',
 		'next'=>'Next'
+	),
+	'access'=>array(
+		'title'=>'Who can use the method',
+		'users'=>'Accounts only',
+		'bots'=>'Bots only',
+		'both'=>'Accounts and bots',
+		'business'=>'Business connection',
+		'filter'=>array(
+			'all'=>'All',
+			'users'=>'Accounts',
+			'bots'=>'Bots'
+		)
 	),
 	'param'=>array(
 		'name'=>'Name',
@@ -160,6 +173,19 @@ return array(
 		'date'=>'Date',
 		'source'=>'Source',
 		'files'=>'Files'
+	),
+	'compare'=>array(
+		'title'=>'Compare layers',
+		'lead'=>'Pick any two layers and see every method , constructor and type that was added , changed or removed between them',
+		'from'=>'From',
+		'to'=>'To',
+		'go'=>'Compare',
+		'other'=>'Compare with another layer',
+		'loading'=>'Loading the layers ...',
+		'failed'=>'The layers could not be loaded , check your connection and try again',
+		'pick'=>'Pick two different layers',
+		'same'=>'These two layers have the same schema',
+		'script'=>'The comparison needs JavaScript'
 	),
 	'missing'=>array(
 		'title'=>'This is not the page you are looking for',

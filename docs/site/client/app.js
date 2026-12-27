@@ -29,10 +29,10 @@ function languages(){
 	const apply = (code) => {
 		language = code;
 		root.lang = code;
-		root.dir = code === 'fa' ? 'rtl' : 'ltr';
+		root.dir = site.languages[code].direction;
 		translate(document);
 		document.querySelectorAll('[data-lang-short]').forEach((node) => {
-			node.textContent = code.toUpperCase();
+			node.textContent = site.languages[code].label;
 		});
 		document.querySelectorAll('[data-lang]').forEach((button) => {
 			button.classList.toggle('is-active',button.getAttribute('data-lang') === code);
@@ -49,7 +49,7 @@ function languages(){
 		}
 	});
 	window.addEventListener('storage',(event) => {
-		if(event.key === 'lp-lang' && (event.newValue === 'fa' || event.newValue === 'en') && event.newValue !== language){
+		if(event.key === 'lp-lang' && site.languages.hasOwnProperty(event.newValue) && event.newValue !== language){
 			apply(event.newValue);
 		}
 	});
@@ -264,24 +264,35 @@ function sieve(){
 	const rows = Array.from(document.querySelectorAll('#content .def-list > li, #content [data-filter-list] > li')).map((row) => ({ row,value: row.textContent.toLowerCase() }));
 	const sections = Array.from(document.querySelectorAll('#content [data-filter-group]'));
 	const extras = Array.from(document.querySelectorAll('#content .jumps'));
+	const choices = Array.from(document.querySelectorAll('#content [data-filter-access]'));
+	let access = 'all';
 	let timer = 0;
 	const apply = () => {
 		const terms = input.value.toLowerCase().split(/\s+/).filter((term) => term !== '');
+		const active = terms.length > 0 || access !== 'all';
 		let shown = 0;
 		for(const item of rows){
-			const visible = terms.every((term) => item.value.indexOf(term) !== -1);
+			const usable = item.row.getAttribute('data-access');
+			const visible = terms.every((term) => item.value.indexOf(term) !== -1) && (access === 'all' || usable === 'both' || usable === access);
 			item.row.hidden = visible === false;
 			shown += visible ? 1 : 0;
 		}
 		for(const section of sections){
-			section.hidden = terms.length > 0 && section.querySelector('.def-list > li:not([hidden])') === null;
+			section.hidden = active && section.querySelector('.def-list > li:not([hidden])') === null;
 		}
 		extras.forEach((extra) => {
-			extra.hidden = terms.length > 0;
+			extra.hidden = active;
 		});
-		counter.textContent = terms.length > 0 ? text('list.shown',shown) : '';
-		empty.hidden = terms.length === 0 || shown > 0;
+		counter.textContent = active ? text('list.shown',shown) : '';
+		empty.hidden = active === false || shown > 0;
 	};
+	choices.forEach((choice) => {
+		choice.addEventListener('click',() => {
+			access = choice.getAttribute('data-filter-access');
+			choices.forEach((other) => other.setAttribute('aria-pressed',String(other === choice)));
+			apply();
+		});
+	});
 	input.addEventListener('input',() => {
 		clearTimeout(timer);
 		timer = setTimeout(apply,rows.length > 800 ? 90 : 0);
@@ -440,6 +451,7 @@ function router(panels){
 		marks();
 		release = contents();
 		sieve();
+		compare();
 		members();
 		suggest();
 	};

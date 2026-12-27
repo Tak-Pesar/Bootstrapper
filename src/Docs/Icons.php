@@ -4,75 +4,27 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Docs;
 
-abstract class Icons {
-	private const array LINES = array(
-		'menu'=>'<path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/>',
-		'x'=>'<path d="M18 6 6 18"/> <path d="m6 6 12 12"/>',
-		'search'=>'<path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/>',
-		'globe'=>'<circle cx="12" cy="12" r="10"/> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/> <path d="M2 12h20"/>',
-		'chevron-down'=>'<path d="m6 9 6 6 6-6"/>',
-		'chevron-right'=>'<path d="m9 18 6-6-6-6"/>',
-		'moon'=>'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
-		'sun'=>'<circle cx="12" cy="12" r="4"/> <path d="M12 2v2"/> <path d="M12 20v2"/> <path d="m4.93 4.93 1.41 1.41"/> <path d="m17.66 17.66 1.41 1.41"/> <path d="M2 12h2"/> <path d="M20 12h2"/> <path d="m6.34 17.66-1.41 1.41"/> <path d="m19.07 4.93-1.41 1.41"/>',
-		'check'=>'<path d="M20 6 9 17l-5-5"/>',
-		'copy'=>'<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-		'external-link'=>'<path d="M15 3h6v6"/> <path d="M10 14 21 3"/> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
-		'arrow-up'=>'<path d="m5 12 7-7 7 7"/> <path d="M12 19V5"/>',
-		'arrow-down'=>'<path d="M12 5v14"/> <path d="m19 12-7 7-7-7"/>',
-		'arrow-left'=>'<path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/>',
-		'arrow-right'=>'<path d="M5 12h14"/> <path d="m12 5 7 7-7 7"/>',
-		'corner-down-left'=>'<path d="M20 4v7a4 4 0 0 1-4 4H4"/> <path d="m9 10-5 5 5 5"/>',
-		'house'=>'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-		'braces'=>'<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/> <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>',
-		'shapes'=>'<path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z"/> <rect x="3" y="14" width="7" height="7" rx="1"/> <circle cx="17.5" cy="17.5" r="3.5"/>',
-		'box'=>'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/> <path d="m3.3 7 8.7 5 8.7-5"/> <path d="M12 22V12"/>',
-		'boxes'=>'<path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z"/> <path d="m7 16.5-4.74-2.85"/> <path d="m7 16.5 5-3"/> <path d="M7 16.5v5.17"/> <path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z"/> <path d="m17 16.5-5-3"/> <path d="m17 16.5 4.74-2.85"/> <path d="M17 16.5v5.17"/> <path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z"/> <path d="M12 8 7.26 5.15"/> <path d="m12 8 4.74-2.85"/> <path d="M12 13.5V8"/>',
-		'layers'=>'<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/>',
-		'history'=>'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/> <path d="M3 3v5h5"/> <path d="M12 7v5l4 2"/>',
-		'file-code-2'=>'<path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="m5 16-3 3 3 3"/> <path d="m9 22 3-3-3-3"/>',
-		'binary'=>'<rect x="14" y="14" width="4" height="6" rx="2"/> <rect x="6" y="4" width="4" height="6" rx="2"/> <path d="M6 20h4"/> <path d="M14 10h4"/> <path d="M6 14h2v6"/> <path d="M14 4h2v6"/>',
-		'list-tree'=>'<path d="M8 5h13"/> <path d="M13 12h8"/> <path d="M13 19h8"/> <path d="M3 10a2 2 0 0 0 2 2h3"/> <path d="M3 5v12a2 2 0 0 0 2 2h3"/>',
-		'hash'=>'<line x1="4" x2="20" y1="9" y2="9"/> <line x1="4" x2="20" y1="15" y2="15"/> <line x1="10" x2="8" y1="3" y2="21"/> <line x1="16" x2="14" y1="3" y2="21"/>',
-		'link'=>'<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/> <path d="m9 15 6-6"/>',
-		'heart'=>'<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>',
-		'plus'=>'<path d="M5 12h14"/> <path d="M12 5v14"/>',
-		'minus'=>'<path d="M5 12h14"/>',
-		'pen-line'=>'<path d="M13 21h8"/> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
-		'triangle-alert'=>'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/> <path d="M12 9v4"/> <path d="M12 17h.01"/>',
-		'wrap-text'=>'<path d="m16 16-3 3 3 3"/> <path d="M3 12h14.5a1 1 0 0 1 0 7H13"/> <path d="M3 19h6"/> <path d="M3 5h18"/>',
-		'book-open'=>'<path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
-		'package'=>'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/> <path d="M12 22V12"/> <polyline points="3.29 7 12 12 20.71 7"/> <path d="m7.5 4.27 9 5.15"/>',
-		'list-filter'=>'<path d="M2 5h20"/> <path d="M6 12h12"/> <path d="M9 19h6"/>',
-		'download'=>'<path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/>',
-		'send'=>'<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/> <path d="M20.7 3.3 9.34 14.66"/>',
-		'database'=>'<ellipse cx="12" cy="5" rx="9" ry="3"/> <path d="M3 5v14a9 3 0 0 0 18 0V5"/> <path d="M3 12a9 3 0 0 0 18 0"/>',
-		'git-compare-arrows'=>'<circle cx="5" cy="6" r="3"/> <path d="M12 6h5a2 2 0 0 1 2 2v7"/> <path d="m15 9-3-3 3-3"/> <circle cx="19" cy="18" r="3"/> <path d="M12 18H7a2 2 0 0 1-2-2V9"/> <path d="m9 15 3 3-3 3"/>',
-		'arrow-right-left'=>'<path d="m16 3 4 4-4 4"/> <path d="M20 7H4"/> <path d="m8 21-4-4 4-4"/> <path d="M4 17h16"/>',
-		'info'=>'<circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/>',
-		'text-search'=>'<path d="M21 5H3"/> <path d="M10 12H3"/> <path d="M10 19H3"/> <circle cx="17" cy="15" r="3"/> <path d="m21 19-1.9-1.9"/>',
-		'flag'=>'<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>',
-		'tag'=>'<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>',
-		'lock'=>'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
-		'network'=>'<rect x="16" y="16" width="6" height="6" rx="1"/> <rect x="2" y="16" width="6" height="6" rx="1"/> <rect x="9" y="2" width="6" height="6" rx="1"/> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/> <path d="M12 12V8"/>',
-		'circle-dot'=>'<circle cx="12" cy="12" r="1"/> <circle cx="12" cy="12" r="10"/>'
-	);
-	private const array BRANDS = array(
-		'github'=>'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12',
-		'telegram'=>'M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z'
-	);
+final class Icons {
+	private array $symbols = array();
 
-	static public function sprite() : string {
-		$symbols = array();
-		foreach(self::LINES as $name => $body):
-			$symbols []= '<symbol id="'.$name.'" viewBox="0 0 24 24">'.$body.'</symbol>';
+	public function __construct(string $folder){
+		foreach(glob($folder.DIRECTORY_SEPARATOR.'*.svg') ?: array() as $file):
+			$content = preg_replace('~<!--.*?-->~s',strval(null),strval(file_get_contents($file)));
+			if(preg_match('~<svg\b([^>]*)>(.*)</svg>~s',$content,$match)):
+				$box = preg_match('~viewBox="([^"]+)"~',$match[1],$view) ? $view[1] : '0 0 24 24';
+				$this->symbols[basename($file,'.svg')] = '<symbol id="'.basename($file,'.svg').'" viewBox="'.$box.'">'.trim(preg_replace('~\s+~',chr(32),$match[2])).'</symbol>';
+			endif;
 		endforeach;
-		foreach(self::BRANDS as $name => $path):
-			$symbols []= '<symbol id="brand-'.$name.'" viewBox="0 0 24 24"><path d="'.$path.'"/></symbol>';
-		endforeach;
-		return '<svg xmlns="http://www.w3.org/2000/svg">'.implode($symbols).'</svg>'.chr(10);
+		ksort($this->symbols,SORT_STRING);
 	}
-	static public function has(string $name) : bool {
-		return array_key_exists($name,self::LINES) or (str_starts_with($name,'brand-') and array_key_exists(substr($name,6),self::BRANDS));
+	public function has(string $name) : bool {
+		return array_key_exists($name,$this->symbols);
+	}
+	public function names() : array {
+		return array_keys($this->symbols);
+	}
+	public function sprite() : string {
+		return '<svg xmlns="http://www.w3.org/2000/svg">'.implode($this->symbols).'</svg>'.chr(10);
 	}
 }
 

@@ -5,18 +5,19 @@ declare(strict_types = 1);
 namespace Tak\Liveproto\Docs;
 
 final class Site {
-	public const array STYLES = array('tokens.css','base.css','layout.css','search.css','reference.css','interact.css');
-	public const array SCRIPTS = array('core.js','engine.js','search.js','app.js');
-	public const array LOCALES = array('en','fa');
-	public const array IMAGES = array('logo-1-sprout-plane.svg'=>'logo.svg','logo-2-leaf-bubble.svg'=>'leaf.svg','badge.svg'=>'badge.svg','touch.png'=>'touch.png','favicon.ico'=>'favicon.ico');
-	public const array FONTS = array(
-		'inter-latin-wght-normal.woff2'=>array('Inter Variable','100 900','U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'),
-		'inter-latin-ext-wght-normal.woff2'=>array('Inter Variable','100 900','U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF'),
-		'jetbrains-mono-latin-wght-normal.woff2'=>array('JetBrains Mono Variable','100 800','U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD'),
-		'vazirmatn-arabic-wght-normal.woff2'=>array('Vazirmatn Variable','100 900','U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC')
-	);
+	private readonly array $settings;
 
 	public function __construct(private readonly Catalog $catalog,private readonly Descriptions $descriptions,private readonly History $history,private readonly string $resources,private readonly string $base = '/'){
+		$this->settings = self::settings($resources);
+	}
+	static public function settings(string $resources) : array {
+		$file = $resources.DIRECTORY_SEPARATOR.'config.php';
+		$settings = is_file($file) ? require $file : throw new \RuntimeException('The settings file '.$file.' was not found');
+		is_array($settings) || throw new \RuntimeException('The settings file '.$file.' must return an array');
+		$domain = @file_get_contents(dirname($resources).DIRECTORY_SEPARATOR.'CNAME');
+		$settings['url'] = rtrim(is_string($domain) && trim($domain) !== strval(null) ? 'https://'.trim($domain) : strval($settings['url'] ?? 'http://localhost'),chr(47));
+		$settings['icons'] = new Icons($resources.DIRECTORY_SEPARATOR.'icons');
+		return $settings;
 	}
 	static public function flatten(array $texts,string $prefix = '') : array {
 		$flat = array();
@@ -31,7 +32,8 @@ final class Site {
 		return self::flatten(is_array($texts) ? $texts : throw new \RuntimeException('The locale file '.$file.' must return an array'));
 	}
 	public function build(Output $output) : array {
-		$locales = array_combine(self::LOCALES,array_map($this->locale(...),self::LOCALES));
+		$codes = array_map(strval(...),array_keys($this->settings['locales']));
+		$locales = array_combine($codes,array_map($this->locale(...),$codes));
 		$english = current($locales);
 		foreach($locales as $code => $texts):
 			$difference = array_merge(array_diff_key($english,$texts),array_diff_key($texts,$english));
@@ -39,7 +41,7 @@ final class Site {
 				throw new \RuntimeException('The locale '.$code.' does not have the same texts as '.array_key_first($locales).' : '.implode(' , ',array_keys($difference)));
 			endif;
 		endforeach;
-		$pages = new Pages($this->catalog,$this->descriptions,$this->history,$english,$this->base);
+		$pages = new Pages($this->catalog,$this->descriptions,$this->history,$english,$this->settings,$this->base);
 		$addresses = array();
 		$emit = function(array $page) use($output,$pages,& $addresses) : void {
 			$file = $page['file'] ?? $page['path'].'index.html';
@@ -67,25 +69,30 @@ final class Site {
 		foreach(array_keys($this->history->layers) as $layer):
 			$emit($pages->layer($layer));
 		endforeach;
+		$emit($pages->compare());
 		$emit($pages->missing());
-		$output->put('assets/shell.js',$pages->shell());
+		foreach(new Markdown($this->catalog,$this->descriptions,$this->history,$english,$this->settings)->files() as $path => $content):
+			$output->put($path,$content);
+		endforeach;
+		$output->put('assets/shell.js',$pages->shell($this->read('client',$this->settings['shell'])));
 		$output->put('assets/site.css',$this->styles());
-		$output->put('assets/site.js',$this->scripts($locales,$pages->tail()));
-		foreach(array_keys(self::FONTS) as $font):
+		$output->put('assets/site.js',$this->scripts($locales,$pages->tail(),Search::starters($this->catalog,$this->descriptions)));
+		foreach(array_keys($this->settings['fonts']) as $font):
 			$output->copy('assets/fonts/'.$font,$this->resources.DIRECTORY_SEPARATOR.'fonts'.DIRECTORY_SEPARATOR.$font);
 		endforeach;
-		foreach(self::IMAGES as $image => $name):
+		foreach($this->settings['images'] as $image => $name):
 			$output->copy('assets/images/'.$name,$this->resources.DIRECTORY_SEPARATOR.'images'.DIRECTORY_SEPARATOR.$image);
 		endforeach;
-		$output->put('assets/icons.svg',Icons::sprite());
+		$output->put('assets/icons.svg',$this->settings['icons']->sprite());
+		$output->put('layers/changes.json',Search::changes($this->history));
 		$output->put('search/index.json',Search::index($this->catalog,$this->descriptions,$this->history));
 		foreach($this->catalog->sources as $source => $information):
 			$output->put('schema/'.$source,$information['content']);
 			$output->put('schema/'.basename(strval($source),'.tl').'.json',Search::schema($this->catalog,strval($source)));
 		endforeach;
 		sort($addresses,SORT_STRING);
-		$output->put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>'.chr(10).'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.chr(10).implode(array_map(fn(string $address) : string => '<url><loc>'.Layout::URL.chr(47).Layout::e($address).'</loc></url>'.chr(10),$addresses)).'</urlset>'.chr(10));
-		$output->put('robots.txt','User-agent: *'.chr(10).'Allow: /'.chr(10).'Sitemap: '.Layout::URL.'/sitemap.xml'.chr(10));
+		$output->put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>'.chr(10).'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'.chr(10).implode(array_map(fn(string $address) : string => '<url><loc>'.$this->settings['url'].chr(47).Layout::e($address).'</loc></url>'.chr(10),$addresses)).'</urlset>'.chr(10));
+		$output->put('robots.txt','User-agent: *'.chr(10).'Allow: /'.chr(10).'Sitemap: '.$this->settings['url'].'/sitemap.xml'.chr(10));
 		$output->put('.nojekyll',strval(null));
 		return $output->finish() + array('pages'=>count($addresses) + 1);
 	}
@@ -95,14 +102,14 @@ final class Site {
 	}
 	private function styles() : string {
 		$faces = strval(null);
-		foreach(self::FONTS as $font => list($family,$weight,$range)):
+		foreach($this->settings['fonts'] as $font => list($family,$weight,$range)):
 			$faces .= '@font-face{font-family:\''.$family.'\';font-style:normal;font-display:swap;font-weight:'.$weight.';src:url(fonts/'.$font.') format(\'woff2-variations\');unicode-range:'.$range.'}'.chr(10);
 		endforeach;
-		return $faces.implode(chr(10),array_map(fn(string $file) : string => $this->read('theme',$file),self::STYLES));
+		return $faces.implode(chr(10),array_map(fn(string $file) : string => $this->read('theme',$file),$this->settings['styles']));
 	}
-	private function scripts(array $locales,string $tail) : string {
-		$data = json_encode(array('locales'=>$locales,'kinds'=>Search::KINDS,'tail'=>$tail),JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-		return '(function(){'.chr(10).'\'use strict\';'.chr(10).'const site = '.$data.';'.chr(10).implode(chr(10),array_map(fn(string $file) : string => $this->read('client',$file),self::SCRIPTS)).'})();'.chr(10);
+	private function scripts(array $locales,string $tail,array $starters) : string {
+		$data = json_encode(array('locales'=>$locales,'languages'=>$this->settings['locales'],'kinds'=>Search::KINDS,'starters'=>$starters,'tail'=>$tail),JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+		return '(function(){'.chr(10).'\'use strict\';'.chr(10).'const site = '.$data.';'.chr(10).implode(chr(10),array_map(fn(string $file) : string => $this->read('client',$file),$this->settings['scripts'])).'})();'.chr(10);
 	}
 }
 

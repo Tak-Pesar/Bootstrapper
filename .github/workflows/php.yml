@@ -12,10 +12,11 @@ on:
       - 'schemas/changelog.json'
       - 'docs/site/**'
       - 'docs/render.php'
+      - 'docs/fetch.php'
   workflow_dispatch:
     inputs:
       descriptions:
-        description: 'Fetch the descriptions of the definitions that have none from core.telegram.org'
+        description: 'Read every description and availability again from core.telegram.org'
         type: boolean
         default: false
 
@@ -45,9 +46,13 @@ jobs:
           extensions: mbstring, gmp, dom
           coverage: none
 
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
       - name: Fetch descriptions
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.descriptions }}
-        run: php docs/fetch.php --quiet
+        env:
+          EVERYTHING: ${{ github.event_name == 'workflow_dispatch' && inputs.descriptions && '--all' || '' }}
+        run: php docs/fetch.php --quiet $EVERYTHING || echo "::warning::The descriptions were not refreshed"
 
       - name: Run render
         run: php docs/render.php

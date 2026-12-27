@@ -20,12 +20,7 @@ use Tak\Liveproto\Compiler\Ast\Declaration;
 
 use Tak\Liveproto\Tl\Schema;
 
-spl_autoload_register(function(string $class) : void {
-	$file = dirname(__DIR__).DIRECTORY_SEPARATOR.'src'.DIRECTORY_SEPARATOR.str_replace(chr(92),DIRECTORY_SEPARATOR,substr($class,strlen('Tak\\Liveproto\\'))).'.php';
-	if(str_starts_with($class,'Tak\\Liveproto\\') and is_file($file)):
-		require $file;
-	endif;
-});
+require dirname(__DIR__).DIRECTORY_SEPARATOR.'vendor'.DIRECTORY_SEPARATOR.'autoload.php';
 
 $arguments = array_slice($argv,1);
 

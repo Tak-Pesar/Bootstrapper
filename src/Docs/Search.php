@@ -36,6 +36,41 @@ abstract class Search {
 		endforeach;
 		return json_encode(array('version'=>self::VERSION,'layer'=>$catalog->layer(),'kinds'=>self::KINDS,'items'=>$items),JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 	}
+	static public function starters(Catalog $catalog,Descriptions $descriptions,int $limit = 3) : array {
+		$uses = array();
+		foreach(array_keys($catalog->types) as $name):
+			$uses[$name] = count($catalog->accepted[Kind::TYPE->value.chr(58).$name] ?? array());
+		endforeach;
+		$errors = array();
+		foreach($catalog->methods as $name => $method):
+			$errors[$name] = count($descriptions->errors(strval($name))) * 100 + count($method->arguments);
+		endforeach;
+		$starters = array();
+		foreach(array(array(Kind::METHOD,$errors),array(Kind::TYPE,$uses)) as list($kind,$scores)):
+			uksort($scores,fn(int | string $first,int | string $second) : int => ($scores[$second] <=> $scores[$first]) ?: Catalog::compare(strval($first),strval($second)));
+			foreach(array_slice(array_keys($scores),0,$limit) as $name):
+				$starters []= array(array_search($kind->value,self::KINDS,true),strval($name));
+			endforeach;
+		endforeach;
+		return $starters;
+	}
+	static public function changes(History $history) : string {
+		$layers = array();
+		$text = fn(array $item) : string => strval($item['text'] ?? $item['name']);
+		foreach($history->layers as $number => $layer):
+			$entry = array('layer'=>$number,'date'=>$layer['date']);
+			foreach(History::SECTIONS as $section => $kind):
+				$changes = $layer['changes'][$section];
+				$entry[$section] = $kind === Kind::TYPE ? array('added'=>array_column($changes['added'],'name'),'removed'=>array_column($changes['removed'],'name')) : array(
+					'added'=>array_map($text,$changes['added']),
+					'removed'=>array_map($text,$changes['removed']),
+					'changed'=>array_map(fn(array $item) : array => array(strval($item['before']['text'] ?? $item['name']),strval($item['after']['text'] ?? $item['name'])),$changes['changed'])
+				);
+			endforeach;
+			$layers []= $entry;
+		endforeach;
+		return json_encode(array('version'=>self::VERSION,'layers'=>$layers),JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+	}
 	static public function schema(Catalog $catalog,string $source) : string {
 		$sections = array('constructors'=>array(),'methods'=>array());
 		foreach(array('constructors'=>$catalog->constructors,'methods'=>$catalog->methods) as $section => $table):

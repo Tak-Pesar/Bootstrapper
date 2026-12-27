@@ -28,7 +28,7 @@ A missing or damaged `schema.bin` is compiled again the first time the schema is
 
 ### Command line
 
-Needs nothing but PHP , no `composer install`
+Needs `composer install` once , for the autoloader
 
 ```bash
 php bin/tl.php check
@@ -74,17 +74,20 @@ Every object is a `Tak\Liveproto\Tl\TLObject` , encoded by `Encoder` and decoded
 
 ## TL documentation
 
-[tl.liveproto.dev](https://tl.liveproto.dev) is generated from the `.tl` schemas by `Tak\Liveproto\Tl\DocBuilder` , nothing in `docs/` is written by hand except `docs/site`
+[tl.liveproto.dev](https://tl.liveproto.dev) and the Markdown pages of [`docs`](docs/README.md) are generated from the `.tl` schemas by `Tak\Liveproto\Tl\DocBuilder` , nothing in `docs/` is written by hand except `docs/site`
 
-`Catalog` → `Pages` → `Site` → `Output` → `docs/`
+`Catalog` → `Pages` + `Markdown` → `Site` → `Output` → `docs/`
 
 * **Catalog** : every declaration of `api.tl` , `mtproto.tl` and `secret.tl` with its namespace , its type family , its cross references and its related definitions
-* **Pages** : one page per method , constructor , type , namespace and layer , the listings and the core types
-* **Search** : `search/index.json` for the search of the website and a `.json` copy of every schema beside the original `.tl` file
+* **Pages** : one page per method , constructor , type , namespace and layer , the listings , the core types and the comparison of any two layers
+* **Markdown** : the same definitions as `README.md` files that GitHub renders , [`methods.md`](docs/methods.md) , [`types.md`](docs/types.md) , [`constructors.md`](docs/constructors.md) , [`layers.md`](docs/layers.md) and one file beside every page
+* **Search** : `search/index.json` for the search of the website , `layers/changes.json` for the comparison and a `.json` copy of every schema beside the original `.tl` file
 * **History** : `schemas/changelog.json` of the layer archive , the changelog pages are left out while that file does not exist
+* **Descriptions** : the texts , the errors and who can use a method ( accounts , bots or both ) , read from the Telegram documentation and cached in `docs/site/data/descriptions.json`
 * **Output** : writes a file only when its content changed , writes atomically and removes only the files that a previous build listed in `docs/manifest.json`
 
 ```bash
+composer install
 php docs/render.php
 php docs/render.php --check
 php docs/render.php --output=/tmp/site --base=/
@@ -92,11 +95,11 @@ php docs/fetch.php
 php docs/fetch.php --all
 ```
 
-`render.php` needs no dependency and no network , the same sources always give the same files and the same digest , and it exits with a non zero code when anything fails or when `--check` finds a difference
+`render.php` needs no network , the same sources always give the same files and the same digest , and it exits with a non zero code when anything fails or when `--check` finds a difference
 
-The descriptions are not part of the schema , they are cached in `docs/site/data/descriptions.json` and only `fetch.php` reads them from `core.telegram.org` , for the definitions that have none or for all of them with `--all`
+`fetch.php` is the only part that reads `core.telegram.org` , it asks for the definitions that have no description or no availability yet , once per layer , or for all of them with `--all`
 
-The theme , the scripts and the English / Persian texts of the website are in `docs/site/theme` , `docs/site/client` and `docs/site/locales`
+The name , the addresses , the fonts , the styles and the scripts of the website are listed in `docs/site/config.php` , the icons are the `.svg` files of `docs/site/icons` and the English / Persian texts are in `docs/site/locales`
 
 ## Memory
 
@@ -123,20 +126,18 @@ php tools/run.php sync
 php tools/run.php verify
 ```
 
-## Tests & Benchmarks
+## Tests
 
 ```bash
+composer install
 php tests/run.php
 php tests/run.php compiler
 composer install --working-dir=tests
 php tests/run.php
-php benchmarks/run.php
-php benchmarks/scale.php > after.json
-php benchmarks/scale.php compare before.json after.json
 ```
 
-Without the dependencies the tests of the lexer , parser , analyzer , compiler and schema run on their own and the ones that need LiveProto are skipped
+`composer install` gives the autoloader and the released LiveProto , a test that needs something that is not installed is skipped
 
-`composer install --working-dir=tests` installs LiveProto next to this working copy , then everything runs
+`composer install --working-dir=tests` installs the main branch of LiveProto next to this working copy , `tests/run.php` uses it when it exists
 
 Set `TLAUTOLOAD=/path/to/vendor/autoload.php` to use another autoloader

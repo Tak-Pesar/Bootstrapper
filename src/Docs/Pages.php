@@ -7,7 +7,6 @@ namespace Tak\Liveproto\Docs;
 final class Pages extends Layout {
 	private const int CLIP = 150;
 	private const int FOLD = 40;
-	private const string REFERENCE = '~[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*~';
 	private const array ICONS = array('method'=>'braces','type'=>'shapes','constructor'=>'box');
 
 	public function name(string $name) : string {
@@ -20,20 +19,9 @@ final class Pages extends Layout {
 	public function describe(string $text,? string $self = null) : string {
 		$html = strval(null);
 		$cursor = 0;
-		preg_match_all(self::REFERENCE,$text,$matches,PREG_OFFSET_CAPTURE);
-		foreach($matches[false] as list($word,$offset)):
-			if(str_contains($word,chr(46)) or preg_match('~[a-z0-9][A-Z]~',$word)):
-				$parts = explode(chr(46),$word);
-				for($size = min(2,count($parts));$size > 0;$size--):
-					$candidate = implode(chr(46),array_slice($parts,0,$size));
-					$kind = array_find(array(Kind::METHOD,Kind::CONSTRUCTOR,Kind::TYPE),fn(Kind $kind) : bool => $this->catalog->has($kind,$candidate));
-					if(is_null($kind) === false and $kind->value.chr(58).$candidate !== $self and ($size > 1 or preg_match('~[a-z0-9][A-Z]~',$candidate))):
-						$html .= self::e(substr($text,$cursor,$offset - $cursor)).'<a class="ref-inline" href="'.$this->url($this->catalog->path($kind,$candidate)).'">'.self::e($candidate).'</a>';
-						$cursor = $offset + strlen($candidate);
-						break;
-					endif;
-				endfor;
-			endif;
+		foreach($this->catalog->mentions($text,$self) as list($offset,$kind,$name)):
+			$html .= self::e(substr($text,$cursor,$offset - $cursor)).'<a class="ref-inline" href="'.$this->url($this->catalog->path($kind,$name)).'">'.self::e($name).'</a>';
+			$cursor = $offset + strlen($name);
 		endforeach;
 		return $html.self::e(substr($text,$cursor));
 	}
@@ -99,6 +87,21 @@ final class Pages extends Layout {
 		$button = $toggle ? '<button class="code-source" type="button" data-code-layout aria-pressed="'.($pretty ? 'true' : 'false').chr(34).$this->label('labels.layout').chr(62).$this->icon('wrap-text').'</button>' : strval(null);
 		return '<figure class="code'.($pretty ? ' is-pretty' : strval(null)).'" dir="ltr"><figcaption class="code-head"><span class="code-title">TL</span><span class="code-actions">'.$button.'<button class="code-copy" type="button" data-copy>'.$this->icon('copy').$this->icon('check').$this->t('labels.copy').'</button></span></figcaption><pre tabindex="0"><code>'.implode($lines).'</code></pre></figure>';
 	}
+	public function access(string $name,Kind $kind = Kind::METHOD,bool $short = false) : array {
+		$access = $kind === Kind::METHOD ? $this->descriptions->access($name) : null;
+		if(is_null($access)):
+			return array();
+		endif;
+		$icons = implode(array_map($this->icon(...),array('users'=>array('user'),'bots'=>array('bot'),'both'=>array('user','bot'))[$access]));
+		if($short):
+			return array('<span class="def-access"'.$this->label('access.'.$access,'title').$this->label('access.'.$access).chr(62).$icons.'</span>');
+		endif;
+		$badges = array('<span class="badge badge-access badge-access-'.$access.'">'.$icons.$this->t('access.'.$access).'</span>');
+		if($this->descriptions->business($name)):
+			$badges []= '<span class="badge badge-soft">'.$this->icon('briefcase-business').$this->t('access.business').'</span>';
+		endif;
+		return $badges;
+	}
 	public function row(Kind $kind,string $name,bool $id = false) : string {
 		$description = $this->descriptions->of($kind,$name);
 		$meta = match($kind){
@@ -106,7 +109,8 @@ final class Pages extends Layout {
 			Kind::CONSTRUCTOR => self::e($id ? chr(35).$this->catalog->constructors[$name]->hex() : strval($this->catalog->constructors[$name]->type)),
 			Kind::TYPE => self::number(count($this->catalog->types[$name]))
 		};
-		return '<li><a class="def" href="'.$this->url($this->catalog->path($kind,$name)).'"><span class="def-name">'.$this->name($name).'</span><span class="def-desc">'.self::e($this->clip($description)).'</span><span class="def-meta">'.$meta.'</span></a></li>';
+		$access = $kind === Kind::METHOD ? $this->descriptions->access($name) : null;
+		return '<li'.(is_null($access) ? strval(null) : ' data-access="'.$access.chr(34)).'><a class="def" href="'.$this->url($this->catalog->path($kind,$name)).'"><span class="def-name">'.$this->name($name).'</span><span class="def-desc">'.self::e($this->clip($description)).'</span><span class="def-meta">'.implode($this->access($name,$kind,true)).$meta.'</span></a></li>';
 	}
 	public function references(array $targets) : string {
 		$items = array_map(fn(array $target) : string => '<a class="ref" href="'.$this->target($target).'">'.self::e($target[true]).'</a>',$targets);
@@ -188,15 +192,23 @@ final class Pages extends Layout {
 		elseif($definition->source === $this->catalog->primary and is_null($since) === false):
 			$badges []= '<a class="badge badge-soft" href="'.$this->url('layer/'.$since['layer'].chr(47).chr(35).$kind->plural().chr(45).self::e($name)).'">'.$this->t('doc.since',$since['layer']).'</a>';
 		endif;
+		array_push($badges,...$this->access($name,$kind));
 		$facts = array(
-			'<button class="fact" type="button" data-copy-text="'.$definition->hex().'"><span class="fact-label">'.$this->t('doc.id').'</span><code dir="ltr">#'.$definition->hex().'</code>'.$this->icon('copy').$this->icon('check').'</button>',
-			'<button class="fact" type="button" data-copy-text="'.self::e($name).'"><span class="fact-label">'.$this->t('doc.name').'</span><code dir="ltr">'.self::e($name).'</code>'.$this->icon('copy').$this->icon('check').'</button>'
+			$this->fact('doc.id',chr(35).$definition->hex(),copy : $definition->hex()),
+			$this->fact('doc.name',self::e($name),copy : self::e($name))
 		);
 		if($definition->source === $this->catalog->primary):
-			$facts []= '<a class="fact" href="'.self::TELEGRAM.chr(47).$kind->value.chr(47).self::e($name).'" target="_blank" rel="noopener"><span class="fact-label">'.$this->t('doc.official').'</span><code dir="ltr">core.telegram.org</code>'.$this->icon('external-link').'</a>';
+			$facts []= $this->fact('doc.official',$this->official(),link : $this->settings['telegram'].chr(47).$kind->value.chr(47).self::e($name));
 		endif;
-		$head = '<header class="doc-head"><div class="badges">'.implode($badges).'</div><h1 dir="ltr">'.$this->name($name).'</h1>'.($description === strval(null) ? '<p class="lead muted">'.$this->t('doc.nodescription').'</p>' : '<p class="lead" dir="ltr">'.$this->describe($description,$self).'</p>').'<div class="facts">'.implode($facts).'</div></header>';
-		$page = array('path'=>$this->catalog->path($kind,$name),'title'=>$name,'description'=>$this->summary($description,$definition->text()),'nav'=>'space:'.$definition->group,'tab'=>$kind->plural(),'crumbs'=>array(array($this->t('nav.'.$kind->plural()),$kind->plural().chr(47)),array('<span dir="ltr">'.self::e($definition->group).'</span>',$this->space($definition->group)),array('<span dir="ltr">'.self::e($definition->short()).'</span>',null)));
+		$head = $this->head(array('<div class="badges">'.implode($badges).'</div>','<h1 dir="ltr">'.$this->name($name).'</h1>',$this->lead($description,$self),'<div class="facts">'.implode($facts).'</div>'));
+		$page = array(
+			'path'=>$this->catalog->path($kind,$name),
+			'title'=>$name,
+			'description'=>$this->summary($description,$definition->text()),
+			'nav'=>'space:'.$definition->group,
+			'tab'=>$kind->plural(),
+			'crumbs'=>array(array($this->t('nav.'.$kind->plural()),$kind->plural().chr(47)),array($this->ltr($definition->group),$this->space($definition->group)),array($this->ltr($definition->short()),null))
+		);
 		$page['html'] = $this->main($page,$head.implode($sections).$this->pager($kind,$definition->group,$name),$contents);
 		return $page;
 	}
@@ -222,13 +234,25 @@ final class Pages extends Layout {
 			$section('history','doc.history',$timeline);
 		endif;
 		$schema = $this->catalog->schema(Kind::TYPE,$name);
-		$facts = array('<button class="fact" type="button" data-copy-text="'.self::e($name).'"><span class="fact-label">'.$this->t('doc.name').'</span><code dir="ltr">'.self::e($name).'</code>'.$this->icon('copy').$this->icon('check').'</button>');
+		$facts = array($this->fact('doc.name',self::e($name),copy : self::e($name)));
 		if($schema === basename($this->catalog->primary,'.tl')):
-			$facts []= '<a class="fact" href="'.self::TELEGRAM.'/type/'.self::e($name).'" target="_blank" rel="noopener"><span class="fact-label">'.$this->t('doc.official').'</span><code dir="ltr">core.telegram.org</code>'.$this->icon('external-link').'</a>';
+			$facts []= $this->fact('doc.official',$this->official(),link : $this->settings['telegram'].'/type/'.self::e($name));
 		endif;
-		$head = '<header class="doc-head"><div class="badges"><span class="badge badge-type">'.$this->icon('shapes').$this->t('kind.type').'</span><span class="badge badge-soft">'.$this->t('schema.'.$schema).'</span></div><h1 dir="ltr">'.$this->name($name).'</h1>'.($description === strval(null) ? '<p class="lead muted">'.$this->t('doc.nodescription').'</p>' : '<p class="lead" dir="ltr">'.$this->describe($description,$self).'</p>').'<div class="facts">'.implode($facts).'</div></header>';
+		$head = $this->head(array(
+			'<div class="badges"><span class="badge badge-type">'.$this->icon('shapes').$this->t('kind.type').'</span><span class="badge badge-soft">'.$this->t('schema.'.$schema).'</span></div>',
+			'<h1 dir="ltr">'.$this->name($name).'</h1>',
+			$this->lead($description,$self),
+			'<div class="facts">'.implode($facts).'</div>'
+		));
 		$short = str_contains($name,chr(46)) ? substr($name,strrpos($name,chr(46)) + 1) : $name;
-		$page = array('path'=>$this->catalog->path(Kind::TYPE,$name),'title'=>$name,'description'=>$this->summary($description,$name.' : '.implode(' , ',array_map(fn(Definition $constructor) : string => $constructor->name,$constructors))),'nav'=>'space:'.$group,'tab'=>'types','crumbs'=>array(array($this->t('nav.types'),'types/'),array('<span dir="ltr">'.self::e($group).'</span>',$this->space($group)),array('<span dir="ltr">'.self::e($short).'</span>',null)));
+		$page = array(
+			'path'=>$this->catalog->path(Kind::TYPE,$name),
+			'title'=>$name,
+			'description'=>$this->summary($description,$name.' : '.implode(' , ',array_map(fn(Definition $constructor) : string => $constructor->name,$constructors))),
+			'nav'=>'space:'.$group,
+			'tab'=>'types',
+			'crumbs'=>array(array($this->t('nav.types'),'types/'),array($this->ltr($group),$this->space($group)),array($this->ltr($short),null))
+		);
 		$page['html'] = $this->main($page,$head.implode($sections).$this->pager(Kind::TYPE,$group,$name),$contents);
 		return $page;
 	}
@@ -242,14 +266,14 @@ final class Pages extends Layout {
 			if(empty($names) === false):
 				$group = strval($group);
 				$sections []= $this->group($kind,$group,$names,'<a href="'.$this->url($this->space($group)).'" dir="ltr">'.self::e($group).'</a>',$group);
-				$contents []= array($group,'<span dir="ltr">'.self::e($group).'</span>');
+				$contents []= array($group,$this->ltr($group));
 				$jumps []= '<a class="ref" href="#'.self::e($group).'">'.self::e($group).'<span class="ref-count">'.count($names).'</span></a>';
 			endif;
 		endforeach;
 		$total = count($this->catalog->table($kind));
-		$head = '<header class="doc-head"><h1>'.$this->t('nav.'.$plural).'</h1><p class="lead">'.$this->t('list.'.$plural,$total).'</p></header>';
+		$head = $this->head(array('<h1>'.$this->t('nav.'.$plural).'</h1>','<p class="lead">'.$this->t('list.'.$plural,$total).'</p>'));
 		$page = array('path'=>$plural.chr(47),'title'=>$this->text('nav.'.$plural),'description'=>$this->text('list.'.$plural,$total),'nav'=>$plural,'tab'=>$plural,'crumbs'=>array(array($this->t('nav.home'),strval(null)),array($this->t('nav.'.$plural),null)));
-		$page['html'] = $this->main($page,$head.$this->filter().'<div class="refs jumps">'.implode($jumps).'</div>'.implode($sections).$this->empty(),$contents);
+		$page['html'] = $this->main($page,$head.$this->filter($kind === Kind::METHOD ? array_map(strval(...),array_keys($this->catalog->methods)) : array()).'<div class="refs jumps">'.implode($jumps).'</div>'.implode($sections).$this->empty(),$contents);
 		return $page;
 	}
 	public function spaces(string $group) : array {
@@ -264,9 +288,9 @@ final class Pages extends Layout {
 				$counts []= '<a class="badge badge-soft" href="#'.$kind->plural().'">'.$this->t('count.'.$kind->plural(),count($kinds[$kind->value])).'</a>';
 			endif;
 		endforeach;
-		$head = '<header class="doc-head"><div class="badges"><span class="badge badge-space">'.$this->icon('package').$this->t('kind.namespace').'</span></div><h1 dir="ltr">'.self::e($group).'</h1><div class="badges">'.implode($counts).'</div></header>';
-		$page = array('path'=>$this->space($group),'title'=>$group,'description'=>str_replace('{name}',$group,$this->text('space.description')),'nav'=>'space:'.$group,'tab'=>null,'crumbs'=>array(array($this->t('nav.home'),strval(null)),array($this->t('nav.spaces'),null),array('<span dir="ltr">'.self::e($group).'</span>',null)));
-		$page['html'] = $this->main($page,$head.$this->filter().implode($sections).$this->empty(),$contents);
+		$head = $this->head(array('<div class="badges"><span class="badge badge-space">'.$this->icon('package').$this->t('kind.namespace').'</span></div>','<h1 dir="ltr">'.self::e($group).'</h1>','<div class="badges">'.implode($counts).'</div>'));
+		$page = array('path'=>$this->space($group),'title'=>$group,'description'=>str_replace('{name}',$group,$this->text('space.description')),'nav'=>'space:'.$group,'tab'=>null,'crumbs'=>array(array($this->t('nav.home'),strval(null)),array($this->t('nav.spaces'),null),array($this->ltr($group),null)));
+		$page['html'] = $this->main($page,$head.$this->filter($kinds[Kind::METHOD->value]).implode($sections).$this->empty(),$contents);
 		return $page;
 	}
 	public function home() : array {
@@ -301,7 +325,7 @@ final class Pages extends Layout {
 			$latest,
 			'<section class="home-section"><h2>'.$this->t('nav.spaces').'<span class="count" dir="ltr">'.count($this->catalog->groups).'</span></h2><ul class="spaces">'.implode($spaces).'</ul></section>'
 		));
-		$page = array('path'=>strval(null),'title'=>self::NAME,'nav'=>'home','tab'=>null,'class'=>'content-home');
+		$page = array('path'=>strval(null),'title'=>$this->settings['name'],'nav'=>'home','tab'=>null,'class'=>'content-home');
 		$page['html'] = $this->main($page,$body);
 		return $page;
 	}
@@ -315,7 +339,7 @@ final class Pages extends Layout {
 			endif;
 		endforeach;
 		$lines = array_map(fn(array $builtin) : string => '<span class="line">'.$this->plain($builtin['text']).'</span>',$this->catalog->builtins);
-		$body = '<header class="doc-head"><h1>'.$this->t('nav.core').'</h1><p class="lead">'.$this->t('core.lead').'</p></header>';
+		$body = $this->head(array('<h1>'.$this->t('nav.core').'</h1>','<p class="lead">'.$this->t('core.lead').'</p>'));
 		$body .= '<section id="types"><h2>'.$this->t('core.types').'</h2><div class="table-wrap"><table class="table table-core"><thead><tr><th>'.$this->t('param.type').'</th><th>'.$this->t('param.description').'</th><th>'.$this->t('core.uses').'</th></tr></thead><tbody>'.implode($rows).'</tbody></table></div></section>';
 		$contents = array(array('types',$this->t('core.types')));
 		if(empty($lines) === false):
@@ -330,9 +354,16 @@ final class Pages extends Layout {
 		$rows = array();
 		foreach($this->catalog->sources as $source => $information):
 			$layers = count($information['layers']) > 1 ? current($information['layers']).' – '.end($information['layers']) : ($information['layer'] > 0 ? strval($information['layer']) : '—');
-			$rows []= '<tr><td><a class="file" href="'.$this->url('schema/'.$source).'" download dir="ltr">'.$this->icon('download').self::e(strval($source)).'</a></td><td>'.$this->t('schema.'.basename(strval($source),'.tl')).'</td><td dir="ltr">'.$layers.'</td><td dir="ltr">'.self::number($information['declarations']).'</td><td dir="ltr">'.self::number(strlen($information['content'])).'</td><td><code class="digest" dir="ltr">'.hash('sha256',$information['content']).'</code></td></tr>';
+			$rows []= '<tr>'.implode(array(
+				'<td><a class="file" href="'.$this->url('schema/'.$source).'" download dir="ltr">'.$this->icon('download').self::e(strval($source)).'</a></td>',
+				'<td>'.$this->t('schema.'.basename(strval($source),'.tl')).'</td>',
+				'<td dir="ltr">'.$layers.'</td>',
+				'<td dir="ltr">'.self::number($information['declarations']).'</td>',
+				'<td dir="ltr">'.self::number(strlen($information['content'])).'</td>',
+				'<td><code class="digest" dir="ltr">'.hash('sha256',$information['content']).'</code></td>'
+			)).'</tr>';
 		endforeach;
-		$body = '<header class="doc-head"><h1>'.$this->t('nav.schema').'</h1><p class="lead">'.$this->t('files.lead').'</p></header>';
+		$body = $this->head(array('<h1>'.$this->t('nav.schema').'</h1>','<p class="lead">'.$this->t('files.lead').'</p>'));
 		$body .= '<section id="files"><div class="table-wrap"><table class="table table-files"><thead><tr><th>'.$this->t('files.file').'</th><th>'.$this->t('files.schema').'</th><th>'.$this->t('home.layer').'</th><th>'.$this->t('files.declarations').'</th><th>'.$this->t('files.bytes').'</th><th>SHA-256</th></tr></thead><tbody>'.implode($rows).'</tbody></table></div></section>';
 		$body .= '<section id="json"><h2>JSON</h2><p class="hint">'.$this->t('files.json').'</p><div class="refs">'.implode(array_map(fn(string $source) : string => '<a class="ref" href="'.$this->url('schema/'.basename($source,'.tl').'.json').'" download>'.self::e(basename($source,'.tl')).'.json</a>',array_map(strval(...),array_keys($this->catalog->sources)))).'</div></section>';
 		$page = array('path'=>'schema/','title'=>$this->text('nav.schema'),'description'=>$this->text('files.lead'),'nav'=>'schema','tab'=>null,'crumbs'=>array(array($this->t('nav.home'),strval(null)),array($this->t('nav.schema'),null)));
@@ -344,16 +375,42 @@ final class Pages extends Layout {
 		foreach(array_reverse($this->history->layers,true) as $number => $layer):
 			$items []= '<li><a class="layer-row" href="'.$this->url('layer/'.$number.chr(47)).'"><span class="pill '.($number === $this->catalog->layer() ? 'pill-version' : 'pill-soft').'" dir="ltr">Layer '.$number.'</span><span class="layer-date" dir="ltr">'.self::e(strval($layer['date'])).'</span>'.$this->summaryCounts($number).$this->icon('chevron-right','flip').'</a></li>';
 		endforeach;
-		$body = '<header class="doc-head"><h1>'.$this->t('layers.title').'</h1><p class="lead">'.$this->t('layers.lead').'</p><div class="badges"><span class="badge badge-soft" dir="ltr">Layer '.$this->catalog->layer().'</span>'.(empty($items) ? strval(null) : '<span class="badge badge-soft">'.$this->t('layers.archived',count($items)).'</span>').'</div></header>';
+		$body = $this->head(array(
+			'<h1>'.$this->t('layers.title').'</h1>',
+			'<p class="lead">'.$this->t('layers.lead').'</p>',
+			'<div class="badges"><span class="badge badge-soft" dir="ltr">Layer '.$this->catalog->layer().'</span>'.(empty($items) ? strval(null) : '<span class="badge badge-soft">'.$this->t('layers.archived',count($items)).'</span>').'</div>'
+		));
 		if(empty($items)):
 			$body .= '<p class="notice">'.$this->icon('info').$this->t('layers.none').'</p>';
 		else:
-			$body .= $this->filter().'<ul class="layer-list" data-filter-list>'.implode($items).'</ul>'.$this->empty();
+			$body .= (count($items) > 1 ? '<section class="compare-box"><h2>'.$this->t('compare.title').'</h2>'.$this->picker().'</section>' : strval(null)).$this->filter().'<ul class="layer-list" data-filter-list>'.implode($items).'</ul>'.$this->empty();
 			if(empty($this->history->missing) === false):
 				$body .= '<p class="notice">'.$this->icon('info').'<span>'.$this->t('layers.missing').' <span dir="ltr">'.implode(' , ',$this->history->missing).'</span></span></p>';
 			endif;
 		endif;
 		$page = array('path'=>'layers/','title'=>$this->text('layers.title'),'description'=>$this->text('layers.lead'),'nav'=>'layers','tab'=>'layers','crumbs'=>array(array($this->t('nav.home'),strval(null)),array($this->t('nav.layers'),null)));
+		$page['html'] = $this->main($page,$body);
+		return $page;
+	}
+	public function picker() : string {
+		$numbers = array_reverse(array_keys($this->history->layers));
+		$options = fn(int $chosen) : string => implode(array_map(fn(int $number) : string => '<option value="'.$number.chr(34).($number === $chosen ? ' selected' : strval(null)).'>Layer '.$number.(is_null($this->history->layers[$number]['date']) ? strval(null) : ' , '.self::e($this->history->layers[$number]['date'])).'</option>',$numbers));
+		return implode(array(
+			'<form class="compare" action="'.$this->url('compare/').'" method="get" data-compare-form>',
+			'<label class="compare-field"><span class="compare-label">'.$this->t('compare.from').'</span><select name="from" dir="ltr">'.$options($numbers[1] ?? $numbers[0]).'</select></label>',
+			'<label class="compare-field"><span class="compare-label">'.$this->t('compare.to').'</span><select name="to" dir="ltr">'.$options($numbers[0]).'</select></label>',
+			'<button class="compare-go" type="submit">'.$this->icon('git-compare-arrows').$this->t('compare.go').'</button>',
+			'</form>'
+		));
+	}
+	public function compare() : array {
+		$body = $this->head(array('<div class="badges"><span class="badge badge-space">'.$this->icon('git-compare-arrows').$this->t('kind.compare').'</span></div>','<h1>'.$this->t('compare.title').'</h1>','<p class="lead">'.$this->t('compare.lead').'</p>'));
+		if(count($this->history->layers) < 2):
+			$body .= '<p class="notice">'.$this->icon('info').$this->t('layers.none').'</p>';
+		else:
+			$body .= $this->picker().'<div class="compare-result" data-compare aria-live="polite"><p class="notice">'.$this->icon('info').$this->t('compare.loading').'</p></div><noscript><p class="notice">'.self::e($this->text('compare.script')).'</p></noscript>';
+		endif;
+		$page = array('path'=>'compare/','title'=>$this->text('compare.title'),'description'=>$this->text('compare.lead'),'nav'=>'compare','tab'=>'layers','crumbs'=>array(array($this->t('nav.layers'),'layers/'),array($this->t('compare.title'),null)));
 		$page['html'] = $this->main($page,$body);
 		return $page;
 	}
@@ -397,31 +454,57 @@ final class Pages extends Layout {
 		endforeach;
 		$facts = array();
 		if(is_null($layer['date']) === false):
-			$facts []= '<span class="fact"><span class="fact-label">'.$this->t('layers.date').'</span><code dir="ltr">'.self::e($layer['date']).'</code></span>';
+			$facts []= $this->fact('layers.date',self::e($layer['date']));
 		endif;
 		$address = strval($layer['source']['url'] ?? null);
 		if(preg_match('~^https://~',$address)):
-			$facts []= '<a class="fact" href="'.self::e($address).'" target="_blank" rel="noopener"><span class="fact-label">'.$this->t('layers.source').'</span><code dir="ltr">'.self::e(strval($layer['source']['repository'] ?? parse_url($address,PHP_URL_HOST))).(isset($layer['source']['commit']) ? chr(64).self::e(substr($layer['source']['commit'],0,10)) : strval(null)).'</code>'.$this->icon('external-link').'</a>';
+			$facts []= $this->fact('layers.source',self::e(strval($layer['source']['repository'] ?? parse_url($address,PHP_URL_HOST))).(isset($layer['source']['commit']) ? chr(64).self::e(substr($layer['source']['commit'],0,10)) : strval(null)),link : self::e($address));
 		endif;
 		if(empty($layer['files']) === false):
-			$facts []= '<span class="fact"><span class="fact-label">'.$this->t('layers.files').'</span><code dir="ltr">'.self::e(implode(' , ',$layer['files'])).'</code></span>';
+			$facts []= $this->fact('layers.files',self::e(implode(' , ',$layer['files'])));
 		endif;
-		$pagers = array();
-		foreach(array('previous'=>$numbers[$index - 1] ?? null,'next'=>$numbers[$index + 1] ?? null) as $side => $other):
-			$pagers []= is_null($other) ? '<span></span>' : '<a class="pager pager-'.$side.'" href="'.$this->url('layer/'.$other.chr(47)).'" rel="'.($side === 'previous' ? 'prev' : 'next').'"><span class="pager-kind">'.($side === 'previous' ? $this->icon('arrow-left','flip') : strval(null)).$this->t('doc.'.$side).($side === 'next' ? $this->icon('arrow-right','flip') : strval(null)).'</span><span class="pager-title" dir="ltr">Layer '.$other.'</span></a>';
-		endforeach;
-		$head = '<header class="doc-head"><div class="badges"><span class="badge badge-space">'.$this->icon('history').$this->t('kind.layer').'</span>'.(is_null($layer['previous']) ? strval(null) : '<a class="badge badge-soft" href="'.$this->url('layer/'.$layer['previous'].chr(47)).'">'.$this->t('layers.since',$layer['previous']).'</a>').'</div><h1 dir="ltr">Layer '.$number.'</h1><div class="layer-summary">'.$this->summaryCounts($number).'</div>'.(empty($facts) ? strval(null) : '<div class="facts">'.implode($facts).'</div>').'</header>';
+		$pager = fn(? int $other) : ? array => is_null($other) ? null : array('layer/'.$other.chr(47),'Layer '.$other);
+		$badges = array('<span class="badge badge-space">'.$this->icon('history').$this->t('kind.layer').'</span>');
+		if(is_null($layer['previous']) === false):
+			$badges []= '<a class="badge badge-soft" href="'.$this->url('layer/'.$layer['previous'].chr(47)).'">'.$this->t('layers.since',$layer['previous']).'</a>';
+			$badges []= '<a class="badge badge-soft" href="'.$this->url('compare/?from='.$layer['previous'].'&amp;to='.$number).'">'.$this->icon('git-compare-arrows').$this->t('compare.other').'</a>';
+		endif;
+		$head = $this->head(array(
+			'<div class="badges">'.implode($badges).'</div>',
+			'<h1 dir="ltr">Layer '.$number.'</h1>',
+			'<div class="layer-summary">'.$this->summaryCounts($number).'</div>',
+			empty($facts) ? strval(null) : '<div class="facts">'.implode($facts).'</div>'
+		));
 		$origin = $this->history->layers[$layer['previous'] ?? 0]['source']['repository'] ?? null;
 		if(is_null($origin) === false and isset($layer['source']['repository']) and $origin !== $layer['source']['repository']):
 			$head .= '<p class="notice">'.$this->icon('info').'<span>'.$this->t('layers.client').' <span dir="ltr">'.self::e($origin).' , '.self::e($layer['source']['repository']).'</span></span></p>';
 		endif;
-		$body = $head.(empty($sections) ? '<p class="notice">'.$this->icon('info').$this->t('layers.same').'</p>' : implode($sections)).'<footer class="doc-foot"><nav class="pagers">'.implode($pagers).'</nav></footer>';
-		$page = array('path'=>'layer/'.$number.chr(47),'title'=>'Layer '.$number,'description'=>str_replace('{n}',strval($number),$this->text('layers.description')),'nav'=>'layers','tab'=>'layers','crumbs'=>array(array($this->t('nav.layers'),'layers/'),array('<span dir="ltr">Layer '.$number.'</span>',null)));
+		$body = $head.(empty($sections) ? '<p class="notice">'.$this->icon('info').$this->t('layers.same').'</p>' : implode($sections)).$this->pagers($pager($numbers[$index - 1] ?? null),$pager($numbers[$index + 1] ?? null));
+		$page = array(
+			'path'=>'layer/'.$number.chr(47),
+			'title'=>'Layer '.$number,
+			'description'=>str_replace('{n}',strval($number),$this->text('layers.description')),
+			'nav'=>'layers',
+			'tab'=>'layers',
+			'crumbs'=>array(array($this->t('nav.layers'),'layers/'),array($this->ltr('Layer '.$number),null))
+		);
 		$page['html'] = $this->main($page,$body,$contents);
 		return $page;
 	}
 	public function missing() : array {
-		$body = '<div class="error-page"><img src="'.$this->url('assets/images/leaf.svg').'" width="132" height="132" alt=""><p class="error-code" dir="ltr">404</p><h1 class="error-title">'.$this->t('missing.title').'</h1><p class="error-text">'.$this->t('missing.text').'</p><div class="error-suggest" data-suggest hidden><p class="hint">'.$this->t('missing.suggest').'</p><ul class="def-list"></ul></div><div class="error-actions"><a class="button button-primary" href="'.$this->url().'">'.$this->icon('house').$this->t('missing.home').'</a><button class="button button-ghost" type="button" data-search>'.$this->icon('search').$this->t('search.label').'</button></div></div>';
+		$body = implode(array(
+			'<div class="error-page">',
+			'<img src="'.$this->url('assets/images/leaf.svg').'" width="132" height="132" alt="">',
+			'<p class="error-code" dir="ltr">404</p>',
+			'<h1 class="error-title">'.$this->t('missing.title').'</h1>',
+			'<p class="error-text">'.$this->t('missing.text').'</p>',
+			'<div class="error-suggest" data-suggest hidden><p class="hint">'.$this->t('missing.suggest').'</p><ul class="def-list"></ul></div>',
+			'<div class="error-actions">',
+			'<a class="button button-primary" href="'.$this->url().'">'.$this->icon('house').$this->t('missing.home').'</a>',
+			'<button class="button button-ghost" type="button" data-search>'.$this->icon('search').$this->t('search.label').'</button>',
+			'</div>',
+			'</div>'
+		));
 		$page = array('path'=>'404.html','file'=>'404.html','title'=>'404','nav'=>null,'tab'=>null,'error'=>true,'class'=>'content-error');
 		$page['html'] = $this->main($page,$body);
 		return $page;
@@ -502,11 +585,44 @@ final class Pages extends Layout {
 	private function pager(Kind $kind,string $group,string $name) : string {
 		$names = $this->catalog->groups[$group][$kind->value];
 		$index = array_search($name,$names,true);
+		$pager = fn(? string $other) : ? array => is_null($other) ? null : array($this->catalog->path($kind,$other),self::e($other));
+		return $this->pagers($pager($names[$index - 1] ?? null),$pager($names[$index + 1] ?? null));
+	}
+	private function pagers(? array $previous,? array $next) : string {
 		$pagers = array();
-		foreach(array('previous'=>$names[$index - 1] ?? null,'next'=>$names[$index + 1] ?? null) as $side => $other):
-			$pagers []= is_null($other) ? '<span></span>' : '<a class="pager pager-'.$side.'" href="'.$this->url($this->catalog->path($kind,$other)).'" rel="'.($side === 'previous' ? 'prev' : 'next').'"><span class="pager-kind">'.($side === 'previous' ? $this->icon('arrow-left','flip') : strval(null)).$this->t('doc.'.$side).($side === 'next' ? $this->icon('arrow-right','flip') : strval(null)).'</span><span class="pager-title" dir="ltr">'.self::e($other).'</span></a>';
+		foreach(array('previous'=>$previous,'next'=>$next) as $side => $target):
+			if(is_null($target)):
+				$pagers []= '<span></span>';
+				continue;
+			endif;
+			$pagers []= implode(array(
+				'<a class="pager pager-'.$side.'" href="'.$this->url($target[false]).'" rel="'.substr($side,0,4).'">',
+				'<span class="pager-kind">'.($side === 'previous' ? $this->icon('arrow-left','flip') : strval(null)).$this->t('doc.'.$side).($side === 'next' ? $this->icon('arrow-right','flip') : strval(null)).'</span>',
+				'<span class="pager-title" dir="ltr">'.$target[true].'</span>',
+				'</a>'
+			));
 		endforeach;
 		return '<footer class="doc-foot"><nav class="pagers">'.implode($pagers).'</nav></footer>';
+	}
+	private function head(array $parts) : string {
+		return '<header class="doc-head">'.implode($parts).'</header>';
+	}
+	private function lead(string $description,string $self) : string {
+		return $description === strval(null) ? '<p class="lead muted">'.$this->t('doc.nodescription').'</p>' : '<p class="lead" dir="ltr">'.$this->describe($description,$self).'</p>';
+	}
+	private function ltr(string $text) : string {
+		return '<span dir="ltr">'.self::e($text).'</span>';
+	}
+	private function official() : string {
+		return self::e(strval(parse_url($this->settings['telegram'],PHP_URL_HOST)));
+	}
+	private function fact(string $key,string $value,? string $link = null,? string $copy = null) : string {
+		$body = '<span class="fact-label">'.$this->t($key).'</span><code dir="ltr">'.$value.'</code>';
+		return match(true){
+			is_null($copy) === false => '<button class="fact" type="button" data-copy-text="'.$copy.'">'.$body.$this->icon('copy').$this->icon('check').'</button>',
+			is_null($link) === false => '<a class="fact" href="'.$link.'" target="_blank" rel="noopener">'.$body.$this->icon('external-link').'</a>',
+			default => '<span class="fact">'.$body.'</span>'
+		};
 	}
 	private function group(Kind $kind,string $group,array $names,string $title,string $id) : string {
 		$families = array();
@@ -519,7 +635,7 @@ final class Pages extends Layout {
 			$body = strval(null);
 			foreach($families as $family => $members):
 				$family = strval($family);
-				$label = in_array($family,array(strval(null),Catalog::OTHER),true) ? $this->t('list.other') : '<span dir="ltr">'.self::e($family).'</span>';
+				$label = in_array($family,array(strval(null),Catalog::OTHER),true) ? $this->t('list.other') : $this->ltr($family);
 				$body .= '<div class="list-family" data-filter-group><h3 id="'.self::e($id.chr(45).($family === strval(null) ? Catalog::OTHER : $family)).'">'.$label.'<span class="count" dir="ltr">'.count($members).'</span></h3><ul class="def-list">'.implode(array_map(fn(string $name) : string => $this->row($kind,$name),$members)).'</ul></div>';
 			endforeach;
 		else:
@@ -527,8 +643,16 @@ final class Pages extends Layout {
 		endif;
 		return '<section class="list-group" id="'.self::e($id).'" data-filter-group><h2>'.$title.'<span class="count" dir="ltr">'.self::number(count($names)).'</span></h2>'.$body.'</section>';
 	}
-	private function filter() : string {
-		return '<div class="filter"><label class="filter-field">'.$this->icon('list-filter').'<input type="search" data-filter autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"'.$this->label('list.filter','placeholder').$this->label('list.filter').'></label><span class="filter-count" data-filter-count dir="ltr"></span></div>';
+	private function filter(array $names = array()) : string {
+		$choices = strval(null);
+		if(array_any($names,fn(string $name) : bool => is_null($this->descriptions->access($name)) === false)):
+			$choices = '<div class="filter-access" role="group"'.$this->label('access.title').chr(62);
+			foreach(array('all'=>array(),'users'=>array('user'),'bots'=>array('bot')) as $choice => $icons):
+				$choices .= '<button type="button" data-filter-access="'.$choice.'" aria-pressed="'.($choice === 'all' ? 'true' : 'false').'">'.implode(array_map($this->icon(...),$icons)).$this->t('access.filter.'.$choice).'</button>';
+			endforeach;
+			$choices .= '</div>';
+		endif;
+		return '<div class="filter"><label class="filter-field">'.$this->icon('list-filter').'<input type="search" data-filter autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"'.$this->label('list.filter','placeholder').$this->label('list.filter').'></label>'.$choices.'<span class="filter-count" data-filter-count dir="ltr"></span></div>';
 	}
 	private function empty() : string {
 		return '<p class="notice" data-filter-empty hidden>'.$this->icon('info').$this->t('list.empty').'</p>';

@@ -5,16 +5,9 @@ declare(strict_types = 1);
 namespace Tak\Liveproto\Docs;
 
 abstract class Layout {
-	public const string NAME = 'LiveProto TL';
-	public const string URL = 'https://tl.liveproto.dev';
-	public const string REPOSITORY = 'https://github.com/TakNone/Bootstrapper';
-	public const string DOCUMENTS = 'https://docs.liveproto.dev';
-	public const string TELEGRAM = 'https://core.telegram.org';
-	public const string AUTHOR = 'https://TakNone.t.me';
 	public const array TABS = array('methods'=>'methods/','types'=>'types/','constructors'=>'constructors/','layers'=>'layers/');
-	public const array FONTS = array('inter-latin-wght-normal.woff2','jetbrains-mono-latin-wght-normal.woff2');
 
-	public function __construct(protected readonly Catalog $catalog,protected readonly Descriptions $descriptions,protected readonly History $history,protected readonly array $texts,protected readonly string $base = '/'){
+	public function __construct(protected readonly Catalog $catalog,protected readonly Descriptions $descriptions,protected readonly History $history,protected readonly array $texts,protected readonly array $settings,protected readonly string $base = '/'){
 	}
 	static public function e(string $text) : string {
 		return htmlspecialchars($text,ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5,'UTF-8');
@@ -36,7 +29,7 @@ abstract class Layout {
 		return chr(32).$attribute.'="'.self::e($this->text($key)).'" data-t-'.str_replace('aria-',strval(null),$attribute).'="'.$key.chr(34);
 	}
 	public function icon(string $name,string $class = '') : string {
-		Icons::has($name) || throw new \LogicException('The icon '.$name.' is not defined');
+		$this->settings['icons']->has($name) || throw new \LogicException('The icon '.$name.' is not defined');
 		return '<svg class="'.trim('icon icon-'.$name.chr(32).$class).'" aria-hidden="true"><use href="'.$this->base.'assets/icons.svg#'.$name.'"/></svg>';
 	}
 	public function space(string $group) : string {
@@ -51,9 +44,9 @@ abstract class Layout {
 		};
 	}
 	public function page(array $page,string $main) : string {
-		$title = $page['path'] === strval(null) ? self::NAME.' , '.$this->text('site.title') : $page['title'].' | '.self::NAME;
+		$title = $page['path'] === strval(null) ? $this->settings['name'].' , '.$this->text('site.title') : $page['title'].' | '.$this->settings['name'];
 		$description = $page['description'] ?? $this->text('site.description');
-		$address = self::URL.chr(47).($page['file'] ?? $page['path']);
+		$address = $this->settings['url'].chr(47).($page['file'] ?? $page['path']);
 		$error = boolval($page['error'] ?? false);
 		$head = array(
 			'<!doctype html>',
@@ -68,16 +61,16 @@ abstract class Layout {
 			'<meta name="theme-color" content="#06100d">',
 			$error ? '<meta name="robots" content="noindex">' : '<link rel="canonical" href="'.self::e($address).'">',
 			'<meta property="og:type" content="website">',
-			'<meta property="og:site_name" content="'.self::NAME.'">',
+			'<meta property="og:site_name" content="'.$this->settings['name'].'">',
 			'<meta property="og:title" content="'.self::e($title).'">',
 			'<meta property="og:description" content="'.self::e($description).'">',
 			$error ? strval(null) : '<meta property="og:url" content="'.self::e($address).'">',
-			'<meta property="og:image" content="'.self::URL.'/assets/images/touch.png">',
+			'<meta property="og:image" content="'.$this->settings['url'].'/assets/images/touch.png">',
 			'<meta name="twitter:card" content="summary">',
 			'<link rel="icon" href="'.$this->url('assets/images/badge.svg').'" type="image/svg+xml">',
 			'<link rel="alternate icon" href="'.$this->url('assets/images/favicon.ico').'">',
 			'<link rel="apple-touch-icon" href="'.$this->url('assets/images/touch.png').'">',
-			...array_map(fn(string $font) : string => '<link rel="preload" href="'.$this->url('assets/fonts/'.$font).'" as="font" type="font/woff2" crossorigin>',self::FONTS),
+			...array_map(fn(string $font) : string => '<link rel="preload" href="'.$this->url('assets/fonts/'.$font).'" as="font" type="font/woff2" crossorigin>',$this->settings['preload']),
 			'<link rel="stylesheet" href="'.$this->url('assets/site.css').'">',
 			'<script defer src="'.$this->url('assets/site.js').'"></script>',
 			'</head>'
@@ -88,17 +81,15 @@ abstract class Layout {
 			'<body'.$attributes.chr(62),
 			'<script src="'.$this->url('assets/shell.js').'"></script>',
 			$main,
-			'<noscript><nav class="fallback"><a href="'.$this->url().'">'.self::e($this->text('nav.home')).'</a><a href="'.$this->url('methods/').'">'.self::e($this->text('nav.methods')).'</a><a href="'.$this->url('types/').'">'.self::e($this->text('nav.types')).'</a><a href="'.$this->url('constructors/').'">'.self::e($this->text('nav.constructors')).'</a><a href="'.$this->url('layers/').'">'.self::e($this->text('nav.layers')).'</a></nav></noscript>',
+			'<noscript><nav class="fallback">'.implode(array_map(fn(string $tab,string $path) : string => '<a href="'.$this->url($path).'">'.self::e($this->text('nav.'.$tab)).'</a>',array('home',...array_keys(self::TABS)),array(strval(null),...array_values(self::TABS)))).'</nav></noscript>',
 			'</body>',
 			'</html>'
 		),fn(string $line) : bool => $line !== strval(null))).chr(10);
 	}
-	public function shell() : string {
-		$boot = 'var d=document.documentElement,t="dark",l="en";try{var s=localStorage.getItem("lp-theme");if(s==="light"||s==="dark"){t=s}var q=/[?&]lang=(en|fa)(&|$)/.exec(location.search),g=q?q[1]:localStorage.getItem("lp-lang");if(q){localStorage.setItem("lp-lang",g)}if(g==="fa"||g==="en"){l=g}}catch(e){}d.setAttribute("data-theme",t);if(l!=="en"){d.lang=l;d.dir="rtl";d.classList.add("is-translating");setTimeout(function(){d.classList.remove("is-translating")},2000)}';
-		$legacy = 'var h=location.hash;if(h.indexOf("#/")===0){var p=h.slice(2).split("?")[0].replace(/\\.md$/i,"").replace(/^\\/+|\\/+$/g,"").split("/"),e='.json_encode($this->base,JSON_UNESCAPED_SLASHES).',m={method:"methods/",constructor:"constructors/",type:"types/",home:"",README:""};if(p.length===1&&m.hasOwnProperty(p[0])){location.replace(e+m[p[0]])}else if(p.length===2&&/^(method|constructor|type)$/.test(p[0])&&/^[A-Za-z0-9_.]+$/.test(p[1])){location.replace(e+p[0]+"/"+p[1]+"/")}}';
+	public function shell(string $script) : string {
 		$html = implode(chr(10),array('<a class="skip" href="#content">'.$this->t('nav.skip').'</a>',$this->header(),$this->sidebar()));
-		$mark = 'var b=document.body,n=b.getAttribute("data-nav"),t=b.getAttribute("data-tab");b.querySelectorAll(".item[data-nav],.tabs a[data-tab]").forEach(function(a){if(a.getAttribute("data-nav")===n||(t&&a.getAttribute("data-tab")===t)){a.classList.add("is-active");a.setAttribute("aria-current","page")}});';
-		return '(function(){'.$boot.$legacy.'document.body.insertAdjacentHTML("afterbegin",'.json_encode($html,JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR).');'.$mark.'})();'.chr(10);
+		$arguments = array(array_map(fn(array $language) : string => $language['direction'],$this->settings['locales']),array_map(fn(Kind $kind) : string => $kind->value,Kind::cases()),$this->base,$html);
+		return '(function(){'.chr(10).$script.'shell('.implode(chr(44),array_map(fn(mixed $argument) : string => json_encode($argument,JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),$arguments)).');'.chr(10).'})();'.chr(10);
 	}
 	public function tail() : string {
 		return $this->footer().'<button class="to-top" type="button" data-top'.$this->label('nav.top').' hidden>'.$this->icon('arrow-up').'</button>';
@@ -137,10 +128,9 @@ abstract class Layout {
 		return '<nav class="tabs"'.$this->label('nav.main').'><ul>'.implode($items).'</ul></nav>';
 	}
 	protected function header() : string {
-		$languages = array('en'=>array('EN','English','ltr'),'fa'=>array('FA','فارسی','rtl'));
 		$menu = array();
-		foreach($languages as $code => list($short,$name,$direction)):
-			$menu []= '<li><button type="button" data-lang="'.$code.'" lang="'.$code.'"><span class="lang-code" dir="ltr">'.$short.'</span><span dir="'.$direction.'">'.$name.'</span>'.$this->icon('check').'</button></li>';
+		foreach($this->settings['locales'] as $code => $language):
+			$menu []= '<li><button type="button" data-lang="'.$code.'" lang="'.$code.'"><span class="lang-code" dir="ltr">'.self::e($language['label']).'</span><span dir="'.$language['direction'].'">'.self::e($language['name']).'</span>'.$this->icon('check').'</button></li>';
 		endforeach;
 		return implode(chr(10),array(
 			'<header class="topbar">',
@@ -152,11 +142,11 @@ abstract class Layout {
 			'<div class="topbar-actions">',
 			'<button class="icon-button search-button" type="button" data-search aria-haspopup="dialog"'.$this->label('search.label').chr(62).$this->icon('search').'</button>',
 			'<div class="lang">',
-			'<button class="lang-button" type="button" data-menu="lang-menu" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"'.$this->label('nav.language').chr(62).$this->icon('globe').'<span dir="ltr" data-lang-short>EN</span>'.$this->icon('chevron-down','chevron').'</button>',
+			'<button class="lang-button" type="button" data-menu="lang-menu" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"'.$this->label('nav.language').chr(62).$this->icon('globe').'<span dir="ltr" data-lang-short>'.self::e(current($this->settings['locales'])['label']).'</span>'.$this->icon('chevron-down','chevron').'</button>',
 			'<ul class="lang-menu" id="lang-menu" hidden>'.implode($menu).'</ul>',
 			'</div>',
 			'<button class="icon-button theme-button" type="button" data-theme-toggle'.$this->label('nav.theme').chr(62).$this->icon('moon').$this->icon('sun').'</button>',
-			'<a class="icon-button github-button" href="'.self::REPOSITORY.'" target="_blank" rel="noopener"'.$this->label('nav.github').chr(62).$this->icon('brand-github').'</a>',
+			'<a class="icon-button github-button" href="'.$this->settings['repository'].'" target="_blank" rel="noopener"'.$this->label('nav.github').chr(62).$this->icon('brand-github').'</a>',
 			'</div>',
 			'</div>',
 			'</header>'
@@ -173,6 +163,7 @@ abstract class Layout {
 			$this->item('constructors','constructors/','box',$this->t('nav.constructors'),count($this->catalog->constructors)),
 			$this->item('core','core/','binary',$this->t('nav.core')),
 			$this->item('layers','layers/','history',$this->t('nav.layers')),
+			$this->item('compare','compare/','git-compare-arrows',$this->t('compare.title')),
 			$this->item('schema','schema/','file-code-2',$this->t('nav.schema'))
 		);
 		$spaces = array();
@@ -189,7 +180,7 @@ abstract class Layout {
 			'<div class="sidebar-scroll" data-scroll="sidebar">',
 			'<div class="sidebar-top">',
 			'<a class="pill pill-version" href="'.$this->url('layers/').'" dir="ltr">Layer '.$this->catalog->layer().'</a>',
-			'<a class="sidebar-link" href="'.self::DOCUMENTS.'" target="_blank" rel="noopener">'.$this->t('nav.docs').$this->icon('external-link').'</a>',
+			'<a class="sidebar-link" href="'.$this->settings['documents'].'" target="_blank" rel="noopener">'.$this->t('nav.docs').$this->icon('external-link').'</a>',
 			'</div>',
 			'<nav class="tree"><ul>'.$group('browse',$browse).str_replace('class="group"','class="group group-spaces"',$group('spaces',$spaces)).'</ul></nav>',
 			'</div>',
@@ -202,9 +193,9 @@ abstract class Layout {
 			'<footer class="site-footer">',
 			'<div class="footer-inner">',
 			'<div class="footer-bar">',
-			'<a class="footer-repo" href="'.self::REPOSITORY.'" target="_blank" rel="noopener" dir="ltr">'.$this->icon('brand-github').'<span>TakNone/Bootstrapper</span></a>',
+			'<a class="footer-repo" href="'.$this->settings['repository'].'" target="_blank" rel="noopener" dir="ltr">'.$this->icon('brand-github').'<span>'.self::e(trim(strval(parse_url($this->settings['repository'],PHP_URL_PATH)),chr(47))).'</span></a>',
 			'<p class="footer-slogan">'.$this->t('site.slogan').'</p>',
-			'<p class="footer-made">'.$this->icon('heart').'<span>'.$this->t('footer.made').' <a href="'.self::AUTHOR.'" target="_blank" rel="noopener" dir="ltr">TakNone</a></span></p>',
+			'<p class="footer-made">'.$this->icon('heart').'<span>'.$this->t('footer.made').' <a href="'.$this->settings['author']['url'].'" target="_blank" rel="noopener" dir="ltr">'.self::e($this->settings['author']['name']).'</a></span></p>',
 			'</div>',
 			'</div>',
 			'</footer>'

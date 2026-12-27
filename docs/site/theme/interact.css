@@ -17,7 +17,7 @@
 }
 
 @media (hover: hover) {
-	:where(.icon-button, .lang-button, .code-source, .search-esc, .group-toggle, a.item, .member, .tabs a, .lang-menu button, .toc-list a, .toc-mobile a, .toc-mobile summary, .more summary, .search-trigger, .search-item, .search-filter, .search-more, .search-heading button, .def, .layer-row):hover {
+	:where(.icon-button, .lang-button, .code-source, .search-esc, .group-toggle, a.item, .member, .tabs a, .lang-menu button, .toc-list a, .toc-mobile a, .toc-mobile summary, .more summary, .search-trigger, .search-item, .search-filter, .search-more, .search-heading button, .def, .layer-row, .filter-access button, .compare-go):hover {
 		background-color: var(--hover);
 		color: var(--text);
 	}
@@ -48,7 +48,7 @@
 	}
 }
 
-:where(.icon-button, .lang-button, .code-source, .search-esc, .group-toggle, a.item, .member, .tabs a, .lang-menu button, .toc-list a, .toc-mobile a, .toc-mobile summary, .more summary, .search-trigger, .search-item, .search-filter, .search-more, .search-heading button, .def, .layer-row):active {
+:where(.icon-button, .lang-button, .code-source, .search-esc, .group-toggle, a.item, .member, .tabs a, .lang-menu button, .toc-list a, .toc-mobile a, .toc-mobile summary, .more summary, .search-trigger, .search-item, .search-filter, .search-more, .search-heading button, .def, .layer-row, .filter-access button, .compare-go):active {
 	background-color: var(--press);
 	color: var(--text);
 }
