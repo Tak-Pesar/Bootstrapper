@@ -1,10 +1,11 @@
 (function(){
 'use strict';
-const site = {"locales":{"en":{"site.title":"Telegram TL schema reference","site.description":"Every raw method , constructor and type of the Telegram TL schema , searchable and cross referenced","site.slogan":"Build. Integrate. Scale.","nav.home":"Overview","nav.methods":"Methods","nav.types":"Types","nav.constructors":"Constructors","nav.layers":"Layers","nav.core":"Core types","nav.schema":"Schema files","nav.browse":"Browse","nav.spaces":"Namespaces","nav.docs":"LiveProto Docs","nav.menu":"Open navigation","nav.close":"Close","nav.main":"Main navigation","nav.sidebar":"Schema navigation","nav.language":"Change language","nav.theme":"Switch between dark and light theme","nav.github":"Bootstrapper on GitHub","nav.skip":"Skip to content","nav.breadcrumbs":"Breadcrumbs","nav.top":"Back to top","nav.members":"Show the definitions of this namespace","kind.method":"Method","kind.constructor":"Constructor","kind.type":"Type","kind.namespace":"Namespace","kind.layer":"Layer","schema.api":"API","schema.mtproto":"MTProto","schema.secret":"Secret chats","count.methods":"{n} methods","count.types":"{n} types","count.constructors":"{n} constructors","list.methods":"{n} methods that can be invoked , grouped by namespace","list.types":"{n} boxed types , grouped by namespace and family","list.constructors":"{n} constructors , grouped by namespace and the family of their type","list.filter":"Filter this page","list.empty":"Nothing on this page matches the filter","list.other":"Other","list.shown":"{n} shown","space.description":"Methods , types and constructors of the {name} namespace","doc.toc":"On this page","doc.signature":"Signature","doc.parameters":"Parameters","doc.result":"Result","doc.type":"Type","doc.errors":"Possible errors","doc.constructors":"Constructors","doc.versions":"Earlier versions","doc.usage":"Used by","doc.returned":"Returned by","doc.accepted":"Accepted by","doc.contained":"Contained in","doc.related":"Related","doc.history":"Layer history","doc.since":"Since layer {n}","doc.possible":"Constructors that can be returned","doc.siblings":"Other constructors of this type","doc.nodescription":"No description is available for this definition yet","doc.showall":"Show all {n}","doc.id":"ID","doc.name":"Name","doc.official":"Telegram docs","doc.previous":"Previous","doc.next":"Next","param.name":"Name","param.type":"Type","param.presence":"Presence","param.description":"Description","param.required":"Required","param.optional":"Optional","param.switch":"Flag","param.flags":"Bit field","error.code":"Code","error.name":"Error","labels.copy":"Copy","labels.copied":"Copied","labels.layout":"Switch between one line and one parameter per line","home.eyebrow":"Telegram TL schema","home.title":"Every raw TL definition. One search away.","home.lead":"Methods , constructors and types of the Telegram API , MTProto and secret chats schemas , generated straight from the schema files","home.search":"Search {n} definitions","home.layer":"Layer","home.latest":"Latest layer","home.methods":"Functions you can invoke on the API","home.types":"Boxed types and the constructors behind them","home.constructors":"Every object the API sends or accepts","home.core":"Builtin types and how they are serialized","home.layers":"What changed from one layer to the next","home.schema":"Download the original .tl and JSON files","core.lead":"Builtin types of the TL language that every other definition is made of","core.types":"Builtin types","core.builtins":"Builtin declarations","core.declared":"Declarations of the schema files that describe the builtin types themselves","core.uses":"Uses","core.flags":"32 bit field , every conditional parameter names the bit that tells if it is present","core.int":"32 bit signed integer , little endian","core.long":"64 bit signed integer , little endian","core.double":"64 bit floating point number , IEEE 754","core.int128":"128 bit number , 16 raw bytes","core.int256":"256 bit number , 32 raw bytes","core.int512":"512 bit number , 64 raw bytes","core.string":"Text , prefixed with its length and padded to a multiple of 4 bytes","core.bytes":"Raw bytes , serialized exactly like string","core.true":"A value without any bytes , it only exists as a bit of a bit field","core.vector":"List of values : the vector id , the number of items as int and then the items","core.Object":"Any boxed value , its constructor id tells which one it is","files.lead":"The original schema files this website is generated from , byte for byte","files.file":"File","files.schema":"Schema","files.declarations":"Declarations","files.bytes":"Bytes","files.json":"The same definitions as JSON , in the format of the official TL schema","layers.title":"Layer changelog","layers.lead":"What was added , changed and removed in every layer of the Telegram TL schema","layers.description":"Methods , constructors and types that were added , changed and removed in layer {n}","layers.archived":"{n} archived layers","layers.none":"The layer archive has not been generated yet , the changelog appears here as soon as it exists","layers.missing":"These layers are not available from any official source :","layers.same":"No schema changes","layers.client":"The previous layer was archived from another official client , so a few of these differences belong to the client and not to the layer :","layers.since":"Compared with layer {n}","layers.added":"Added","layers.changed":"Changed","layers.removed":"Removed","layers.date":"Date","layers.source":"Source","layers.files":"Files","missing.title":"This is not the page you are looking for","missing.text":"The definition may have been removed in a newer layer , or the address is misspelled","missing.suggest":"Did you mean","missing.home":"Back to overview","footer.made":"Made by","search.placeholder":"Search the schema...","search.label":"Search the schema","search.all":"All","search.results":"{n} results","search.recent":"Recently opened","search.suggestions":"Try one of these","search.empty":"No results for","search.hint":"Try a method name , a constructor id like #fef48f62 or a word of the description","search.loading":"Loading the search index...","search.failed":"The search index could not be loaded","search.navigate":"to navigate","search.open":"to open","search.complete":"to complete","search.dismiss":"to close","search.clear":"Clear","search.more":"Show all {n}","search.layer":"Layer {n}","search.changes":"{n} changes"},"fa":{"site.title":"مرجع اسکیمای TL تلگرام","site.description":"همه متود ها , سازنده ها و نوع های خام اسکیمای TL تلگرام , با جستجو و ارجاع متقابل","site.slogan":"بساز. متصل کن. گسترش بده.","nav.home":"نگاه کلی","nav.methods":"متود ها","nav.types":"نوع ها","nav.constructors":"سازنده ها","nav.layers":"لایه ها","nav.core":"نوع های پایه","nav.schema":"فایل های اسکیما","nav.browse":"مرور","nav.spaces":"فضاهای نام","nav.docs":"مستندات لایو پروتو","nav.menu":"باز کردن فهرست","nav.close":"بستن","nav.main":"فهرست اصلی","nav.sidebar":"فهرست اسکیما","nav.language":"تغییر زبان","nav.theme":"جابجایی بین پوسته تیره و روشن","nav.github":"بوت استرپر در گیت هاب","nav.skip":"رفتن به محتوا","nav.breadcrumbs":"مسیر صفحه","nav.top":"بازگشت به بالا","nav.members":"نمایش تعریف های این فضای نام","kind.method":"متود","kind.constructor":"سازنده","kind.type":"نوع","kind.namespace":"فضای نام","kind.layer":"لایه","schema.api":"API","schema.mtproto":"MTProto","schema.secret":"گفتگوی محرمانه","count.methods":"{n} متود","count.types":"{n} نوع","count.constructors":"{n} سازنده","list.methods":"{n} متود قابل فراخوانی , دسته بندی شده بر اساس فضای نام","list.types":"{n} نوع , دسته بندی شده بر اساس فضای نام و خانواده","list.constructors":"{n} سازنده , دسته بندی شده بر اساس فضای نام و خانواده نوع آن ها","list.filter":"فیلتر کردن این صفحه","list.empty":"هیچ موردی در این صفحه با فیلتر جور نیست","list.other":"سایر","list.shown":"{n} مورد","space.description":"متود ها , نوع ها و سازنده های فضای نام {name}","doc.toc":"در این صفحه","doc.signature":"امضا","doc.parameters":"پارامتر ها","doc.result":"خروجی","doc.type":"نوع","doc.errors":"خطاهای احتمالی","doc.constructors":"سازنده ها","doc.versions":"نسخه های قبلی","doc.usage":"موارد استفاده","doc.returned":"خروجی این متود ها","doc.accepted":"ورودی این متود ها","doc.contained":"به کار رفته در","doc.related":"مرتبط","doc.history":"تاریخچه لایه ها","doc.since":"از لایه {n}","doc.possible":"سازنده هایی که ممکن است برگردانده شوند","doc.siblings":"سازنده های دیگر این نوع","doc.nodescription":"هنوز توضیحی برای این تعریف در دسترس نیست","doc.showall":"نمایش هر {n} مورد","doc.id":"شناسه","doc.name":"نام","doc.official":"مستندات تلگرام","doc.previous":"قبلی","doc.next":"بعدی","param.name":"نام","param.type":"نوع","param.presence":"وضعیت","param.description":"توضیح","param.required":"الزامی","param.optional":"اختیاری","param.switch":"پرچم","param.flags":"میدان بیتی","error.code":"کد","error.name":"خطا","labels.copy":"کپی","labels.copied":"کپی شد","labels.layout":"جابجایی بین نمایش تک خطی و هر پارامتر در یک خط","home.eyebrow":"اسکیمای TL تلگرام","home.title":"همه تعریف های خام TL. با یک جستجو.","home.lead":"متود ها , سازنده ها و نوع های اسکیمای API تلگرام , MTProto و گفتگوی محرمانه , که مستقیم از فایل های اسکیما ساخته می شوند","home.search":"جستجو در {n} تعریف","home.layer":"لایه","home.latest":"آخرین لایه","home.methods":"تابع هایی که می توانید روی API فراخوانی کنید","home.types":"نوع ها و سازنده های پشت آن ها","home.constructors":"هر شیئی که API می فرستد یا می پذیرد","home.core":"نوع های درونی و شیوه سریالایز شدن آن ها","home.layers":"هر لایه نسبت به لایه قبل چه تغییری کرده است","home.schema":"دریافت فایل های اصلی tl. و JSON","core.lead":"نوع های درونی زبان TL که همه تعریف های دیگر از آن ها ساخته می شوند","core.types":"نوع های درونی","core.builtins":"تعریف های درونی","core.declared":"تعریف هایی از فایل های اسکیما که خود نوع های درونی را توصیف می کنند","core.uses":"دفعات استفاده","core.flags":"میدان ۳۲ بیتی , هر پارامتر شرطی نام بیتی را می آورد که وجود آن را مشخص می کند","core.int":"عدد صحیح علامت دار ۳۲ بیتی , little endian","core.long":"عدد صحیح علامت دار ۶۴ بیتی , little endian","core.double":"عدد اعشاری ۶۴ بیتی , IEEE 754","core.int128":"عدد ۱۲۸ بیتی , ۱۶ بایت خام","core.int256":"عدد ۲۵۶ بیتی , ۳۲ بایت خام","core.int512":"عدد ۵۱۲ بیتی , ۶۴ بایت خام","core.string":"متن , همراه با طول آن در ابتدا و پر شده تا مضربی از ۴ بایت","core.bytes":"بایت های خام , درست مانند string سریالایز می شود","core.true":"مقداری بدون هیچ بایت , فقط به شکل یک بیت در میدان بیتی وجود دارد","core.vector":"فهرستی از مقدارها : شناسه vector , تعداد اعضا به شکل int و سپس خود اعضا","core.Object":"هر مقدار دارای شناسه , شناسه سازنده مشخص می کند کدام است","files.lead":"فایل های اصلی اسکیما که این وب سایت از روی آن ها ساخته می شود , بایت به بایت","files.file":"فایل","files.schema":"اسکیما","files.declarations":"تعریف ها","files.bytes":"بایت","files.json":"همین تعریف ها به شکل JSON , در قالب اسکیمای رسمی TL","layers.title":"تغییرات لایه ها","layers.lead":"آنچه در هر لایه از اسکیمای TL تلگرام اضافه شده , تغییر کرده و حذف شده است","layers.description":"متود ها , سازنده ها و نوع هایی که در لایه {n} اضافه شده , تغییر کرده و حذف شده اند","layers.archived":"{n} لایه بایگانی شده","layers.none":"بایگانی لایه ها هنوز ساخته نشده است , به محض ساخته شدن تغییرات در اینجا نمایش داده می شود","layers.missing":"این لایه ها در هیچ منبع رسمی در دسترس نیستند :","layers.same":"بدون تغییر در اسکیما","layers.client":"لایه قبلی از یک کلاینت رسمی دیگر بایگانی شده است , پس بخشی از این تفاوت ها به کلاینت مربوط است و نه به لایه :","layers.since":"در مقایسه با لایه {n}","layers.added":"اضافه شده","layers.changed":"تغییر کرده","layers.removed":"حذف شده","layers.date":"تاریخ","layers.source":"منبع","layers.files":"فایل ها","missing.title":"این صفحه ای نیست که دنبالش هستید","missing.text":"شاید این تعریف در لایه ای جدیدتر حذف شده باشد , یا نشانی اشتباه نوشته شده باشد","missing.suggest":"شاید منظورتان این بود","missing.home":"بازگشت به نگاه کلی","footer.made":"ساخته شده توسط","search.placeholder":"جستجو در اسکیما ...","search.label":"جستجو در اسکیما","search.all":"همه","search.results":"{n} نتیجه","search.recent":"به تازگی باز شده","search.suggestions":"یکی از این ها را امتحان کنید","search.empty":"نتیجه ای پیدا نشد برای","search.hint":"نام یک متود , شناسه یک سازنده مانند fef48f62# یا واژه ای از توضیح را امتحان کنید","search.loading":"در حال بارگذاری فهرست جستجو ...","search.failed":"فهرست جستجو بارگذاری نشد","search.navigate":"جابجایی","search.open":"باز کردن","search.complete":"کامل کردن","search.dismiss":"بستن","search.clear":"پاک کردن","search.more":"نمایش هر {n} مورد","search.layer":"لایه {n}","search.changes":"{n} تغییر"}},"kinds":["method","constructor","type","namespace","layer"],"tail":"<footer class=\"site-footer\">\n<div class=\"footer-inner\">\n<div class=\"footer-bar\">\n<a class=\"footer-repo\" href=\"https://github.com/TakNone/Bootstrapper\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\"><svg class=\"icon icon-brand-github\" aria-hidden=\"true\"><use href=\"/assets/icons.svg#brand-github\"/></svg><span>TakNone/Bootstrapper</span></a>\n<p class=\"footer-slogan\"><span data-t=\"site.slogan\">Build. Integrate. Scale.</span></p>\n<p class=\"footer-made\"><svg class=\"icon icon-heart\" aria-hidden=\"true\"><use href=\"/assets/icons.svg#heart\"/></svg><span><span data-t=\"footer.made\">Made by</span> <a href=\"https://TakNone.t.me\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">TakNone</a></span></p>\n</div>\n</div>\n</footer><button class=\"to-top\" type=\"button\" data-top aria-label=\"Back to top\" data-t-label=\"nav.top\" hidden><svg class=\"icon icon-arrow-up\" aria-hidden=\"true\"><use href=\"/assets/icons.svg#arrow-up\"/></svg></button>"};
+const site = {"locales":{"en":{"site.title":"Telegram TL schema reference","site.description":"Every raw method , constructor and type of the Telegram TL schema , searchable and cross referenced","site.slogan":"Build. Integrate. Scale.","nav.home":"Overview","nav.methods":"Methods","nav.types":"Types","nav.constructors":"Constructors","nav.layers":"Layers","nav.core":"Core types","nav.schema":"Schema files","nav.browse":"Browse","nav.spaces":"Namespaces","nav.docs":"LiveProto Docs","nav.menu":"Open navigation","nav.close":"Close","nav.main":"Main navigation","nav.sidebar":"Schema navigation","nav.language":"Change language","nav.theme":"Switch between dark and light theme","nav.github":"Bootstrapper on GitHub","nav.skip":"Skip to content","nav.breadcrumbs":"Breadcrumbs","nav.top":"Back to top","nav.members":"Show the definitions of this namespace","kind.method":"Method","kind.constructor":"Constructor","kind.type":"Type","kind.namespace":"Namespace","kind.compare":"Comparison","kind.layer":"Layer","schema.api":"API","schema.mtproto":"MTProto","schema.secret":"Secret chats","count.methods":"{n} methods","count.types":"{n} types","count.constructors":"{n} constructors","list.methods":"{n} methods that can be invoked , grouped by namespace","list.types":"{n} boxed types , grouped by namespace and family","list.constructors":"{n} constructors , grouped by namespace and the family of their type","list.filter":"Filter this page","list.empty":"Nothing on this page matches the filter","list.other":"Other","list.shown":"{n} shown","space.description":"Methods , types and constructors of the {name} namespace","doc.toc":"On this page","doc.signature":"Signature","doc.parameters":"Parameters","doc.result":"Result","doc.type":"Type","doc.errors":"Possible errors","doc.constructors":"Constructors","doc.versions":"Earlier versions","doc.usage":"Used by","doc.returned":"Returned by","doc.accepted":"Accepted by","doc.contained":"Contained in","doc.related":"Related","doc.history":"Layer history","doc.since":"Since layer {n}","doc.possible":"Constructors that can be returned","doc.siblings":"Other constructors of this type","doc.nodescription":"No description is available for this definition yet","doc.showall":"Show all {n}","doc.id":"ID","doc.name":"Name","doc.official":"Telegram docs","doc.previous":"Previous","doc.next":"Next","access.title":"Who can use the method","access.users":"Accounts only","access.bots":"Bots only","access.both":"Accounts and bots","access.business":"Business connection","access.filter.all":"All","access.filter.users":"Accounts","access.filter.bots":"Bots","param.name":"Name","param.type":"Type","param.presence":"Presence","param.description":"Description","param.required":"Required","param.optional":"Optional","param.switch":"Flag","param.flags":"Bit field","error.code":"Code","error.name":"Error","labels.copy":"Copy","labels.copied":"Copied","labels.layout":"Switch between one line and one parameter per line","home.eyebrow":"Telegram TL schema","home.title":"Every raw TL definition. One search away.","home.lead":"Methods , constructors and types of the Telegram API , MTProto and secret chats schemas , generated straight from the schema files","home.search":"Search {n} definitions","home.layer":"Layer","home.latest":"Latest layer","home.methods":"Functions you can invoke on the API","home.types":"Boxed types and the constructors behind them","home.constructors":"Every object the API sends or accepts","home.core":"Builtin types and how they are serialized","home.layers":"What changed from one layer to the next","home.schema":"Download the original .tl and JSON files","core.lead":"Builtin types of the TL language that every other definition is made of","core.types":"Builtin types","core.builtins":"Builtin declarations","core.declared":"Declarations of the schema files that describe the builtin types themselves","core.uses":"Uses","core.flags":"32 bit field , every conditional parameter names the bit that tells if it is present","core.int":"32 bit signed integer , little endian","core.long":"64 bit signed integer , little endian","core.double":"64 bit floating point number , IEEE 754","core.int128":"128 bit number , 16 raw bytes","core.int256":"256 bit number , 32 raw bytes","core.int512":"512 bit number , 64 raw bytes","core.string":"Text , prefixed with its length and padded to a multiple of 4 bytes","core.bytes":"Raw bytes , serialized exactly like string","core.true":"A value without any bytes , it only exists as a bit of a bit field","core.vector":"List of values : the vector id , the number of items as int and then the items","core.Object":"Any boxed value , its constructor id tells which one it is","files.lead":"The original schema files this website is generated from , byte for byte","files.file":"File","files.schema":"Schema","files.declarations":"Declarations","files.bytes":"Bytes","files.json":"The same definitions as JSON , in the format of the official TL schema","layers.title":"Layer changelog","layers.lead":"What was added , changed and removed in every layer of the Telegram TL schema","layers.description":"Methods , constructors and types that were added , changed and removed in layer {n}","layers.archived":"{n} archived layers","layers.none":"The layer archive has not been generated yet , the changelog appears here as soon as it exists","layers.missing":"These layers are not available from any official source :","layers.same":"No schema changes","layers.client":"The previous layer was archived from another official client , so a few of these differences belong to the client and not to the layer :","layers.since":"Compared with layer {n}","layers.added":"Added","layers.changed":"Changed","layers.removed":"Removed","layers.date":"Date","layers.source":"Source","layers.files":"Files","compare.title":"Compare layers","compare.lead":"Pick any two layers and see every method , constructor and type that was added , changed or removed between them","compare.from":"From","compare.to":"To","compare.go":"Compare","compare.other":"Compare with another layer","compare.loading":"Loading the layers ...","compare.failed":"The layers could not be loaded , check your connection and try again","compare.pick":"Pick two different layers","compare.same":"These two layers have the same schema","compare.script":"The comparison needs JavaScript","missing.title":"This is not the page you are looking for","missing.text":"The definition may have been removed in a newer layer , or the address is misspelled","missing.suggest":"Did you mean","missing.home":"Back to overview","footer.made":"Made by","search.placeholder":"Search the schema...","search.label":"Search the schema","search.all":"All","search.results":"{n} results","search.recent":"Recently opened","search.suggestions":"Try one of these","search.empty":"No results for","search.hint":"Try a method name , a constructor id like #fef48f62 or a word of the description","search.loading":"Loading the search index...","search.failed":"The search index could not be loaded","search.navigate":"to navigate","search.open":"to open","search.complete":"to complete","search.dismiss":"to close","search.clear":"Clear","search.more":"Show all {n}","search.layer":"Layer {n}","search.changes":"{n} changes"},"fa":{"site.title":"مرجع اسکیمای TL تلگرام","site.description":"همه متود ها , سازنده ها و نوع های خام اسکیمای TL تلگرام , با جستجو و ارجاع متقابل","site.slogan":"بساز. متصل کن. گسترش بده.","nav.home":"نگاه کلی","nav.methods":"متود ها","nav.types":"نوع ها","nav.constructors":"سازنده ها","nav.layers":"لایه ها","nav.core":"نوع های پایه","nav.schema":"فایل های اسکیما","nav.browse":"مرور","nav.spaces":"فضاهای نام","nav.docs":"مستندات لایو پروتو","nav.menu":"باز کردن فهرست","nav.close":"بستن","nav.main":"فهرست اصلی","nav.sidebar":"فهرست اسکیما","nav.language":"تغییر زبان","nav.theme":"جابجایی بین پوسته تیره و روشن","nav.github":"بوت استرپر در گیت هاب","nav.skip":"رفتن به محتوا","nav.breadcrumbs":"مسیر صفحه","nav.top":"بازگشت به بالا","nav.members":"نمایش تعریف های این فضای نام","kind.method":"متود","kind.constructor":"سازنده","kind.type":"نوع","kind.namespace":"فضای نام","kind.compare":"مقایسه","kind.layer":"لایه","schema.api":"API","schema.mtproto":"MTProto","schema.secret":"گفتگوی محرمانه","count.methods":"{n} متود","count.types":"{n} نوع","count.constructors":"{n} سازنده","list.methods":"{n} متود قابل فراخوانی , دسته بندی شده بر اساس فضای نام","list.types":"{n} نوع , دسته بندی شده بر اساس فضای نام و خانواده","list.constructors":"{n} سازنده , دسته بندی شده بر اساس فضای نام و خانواده نوع آن ها","list.filter":"فیلتر کردن این صفحه","list.empty":"هیچ موردی در این صفحه با فیلتر جور نیست","list.other":"سایر","list.shown":"{n} مورد","space.description":"متود ها , نوع ها و سازنده های فضای نام {name}","doc.toc":"در این صفحه","doc.signature":"امضا","doc.parameters":"پارامتر ها","doc.result":"خروجی","doc.type":"نوع","doc.errors":"خطاهای احتمالی","doc.constructors":"سازنده ها","doc.versions":"نسخه های قبلی","doc.usage":"موارد استفاده","doc.returned":"خروجی این متود ها","doc.accepted":"ورودی این متود ها","doc.contained":"به کار رفته در","doc.related":"مرتبط","doc.history":"تاریخچه لایه ها","doc.since":"از لایه {n}","doc.possible":"سازنده هایی که ممکن است برگردانده شوند","doc.siblings":"سازنده های دیگر این نوع","doc.nodescription":"هنوز توضیحی برای این تعریف در دسترس نیست","doc.showall":"نمایش هر {n} مورد","doc.id":"شناسه","doc.name":"نام","doc.official":"مستندات تلگرام","doc.previous":"قبلی","doc.next":"بعدی","access.title":"چه کسی می تواند از متود استفاده کند","access.users":"فقط حساب های کاربری","access.bots":"فقط ربات ها","access.both":"حساب های کاربری و ربات ها","access.business":"اتصال بیزینس","access.filter.all":"همه","access.filter.users":"حساب ها","access.filter.bots":"ربات ها","param.name":"نام","param.type":"نوع","param.presence":"وضعیت","param.description":"توضیح","param.required":"الزامی","param.optional":"اختیاری","param.switch":"پرچم","param.flags":"میدان بیتی","error.code":"کد","error.name":"خطا","labels.copy":"کپی","labels.copied":"کپی شد","labels.layout":"جابجایی بین نمایش تک خطی و هر پارامتر در یک خط","home.eyebrow":"اسکیمای TL تلگرام","home.title":"همه تعریف های خام TL. با یک جستجو.","home.lead":"متود ها , سازنده ها و نوع های اسکیمای API تلگرام , MTProto و گفتگوی محرمانه , که مستقیم از فایل های اسکیما ساخته می شوند","home.search":"جستجو در {n} تعریف","home.layer":"لایه","home.latest":"آخرین لایه","home.methods":"تابع هایی که می توانید روی API فراخوانی کنید","home.types":"نوع ها و سازنده های پشت آن ها","home.constructors":"هر شیئی که API می فرستد یا می پذیرد","home.core":"نوع های درونی و شیوه سریالایز شدن آن ها","home.layers":"هر لایه نسبت به لایه قبل چه تغییری کرده است","home.schema":"دریافت فایل های اصلی tl. و JSON","core.lead":"نوع های درونی زبان TL که همه تعریف های دیگر از آن ها ساخته می شوند","core.types":"نوع های درونی","core.builtins":"تعریف های درونی","core.declared":"تعریف هایی از فایل های اسکیما که خود نوع های درونی را توصیف می کنند","core.uses":"دفعات استفاده","core.flags":"میدان ۳۲ بیتی , هر پارامتر شرطی نام بیتی را می آورد که وجود آن را مشخص می کند","core.int":"عدد صحیح علامت دار ۳۲ بیتی , little endian","core.long":"عدد صحیح علامت دار ۶۴ بیتی , little endian","core.double":"عدد اعشاری ۶۴ بیتی , IEEE 754","core.int128":"عدد ۱۲۸ بیتی , ۱۶ بایت خام","core.int256":"عدد ۲۵۶ بیتی , ۳۲ بایت خام","core.int512":"عدد ۵۱۲ بیتی , ۶۴ بایت خام","core.string":"متن , همراه با طول آن در ابتدا و پر شده تا مضربی از ۴ بایت","core.bytes":"بایت های خام , درست مانند string سریالایز می شود","core.true":"مقداری بدون هیچ بایت , فقط به شکل یک بیت در میدان بیتی وجود دارد","core.vector":"فهرستی از مقدارها : شناسه vector , تعداد اعضا به شکل int و سپس خود اعضا","core.Object":"هر مقدار دارای شناسه , شناسه سازنده مشخص می کند کدام است","files.lead":"فایل های اصلی اسکیما که این وب سایت از روی آن ها ساخته می شود , بایت به بایت","files.file":"فایل","files.schema":"اسکیما","files.declarations":"تعریف ها","files.bytes":"بایت","files.json":"همین تعریف ها به شکل JSON , در قالب اسکیمای رسمی TL","layers.title":"تغییرات لایه ها","layers.lead":"آنچه در هر لایه از اسکیمای TL تلگرام اضافه شده , تغییر کرده و حذف شده است","layers.description":"متود ها , سازنده ها و نوع هایی که در لایه {n} اضافه شده , تغییر کرده و حذف شده اند","layers.archived":"{n} لایه بایگانی شده","layers.none":"بایگانی لایه ها هنوز ساخته نشده است , به محض ساخته شدن تغییرات در اینجا نمایش داده می شود","layers.missing":"این لایه ها در هیچ منبع رسمی در دسترس نیستند :","layers.same":"بدون تغییر در اسکیما","layers.client":"لایه قبلی از یک کلاینت رسمی دیگر بایگانی شده است , پس بخشی از این تفاوت ها به کلاینت مربوط است و نه به لایه :","layers.since":"در مقایسه با لایه {n}","layers.added":"اضافه شده","layers.changed":"تغییر کرده","layers.removed":"حذف شده","layers.date":"تاریخ","layers.source":"منبع","layers.files":"فایل ها","compare.title":"مقایسه لایه ها","compare.lead":"دو لایه دلخواه را انتخاب کنید و هر متود , سازنده و نوعی که بین آن ها اضافه شده , تغییر کرده یا حذف شده را ببینید","compare.from":"از","compare.to":"تا","compare.go":"مقایسه","compare.other":"مقایسه با یک لایه دیگر","compare.loading":"در حال بارگذاری لایه ها ...","compare.failed":"لایه ها بارگذاری نشدند , اتصال خود را بررسی کنید و دوباره تلاش کنید","compare.pick":"دو لایه متفاوت انتخاب کنید","compare.same":"اسکیمای این دو لایه یکسان است","compare.script":"مقایسه به جاوااسکریپت نیاز دارد","missing.title":"این صفحه ای نیست که دنبالش هستید","missing.text":"شاید این تعریف در لایه ای جدیدتر حذف شده باشد , یا نشانی اشتباه نوشته شده باشد","missing.suggest":"شاید منظورتان این بود","missing.home":"بازگشت به نگاه کلی","footer.made":"ساخته شده توسط","search.placeholder":"جستجو در اسکیما ...","search.label":"جستجو در اسکیما","search.all":"همه","search.results":"{n} نتیجه","search.recent":"به تازگی باز شده","search.suggestions":"یکی از این ها را امتحان کنید","search.empty":"نتیجه ای پیدا نشد برای","search.hint":"نام یک متود , شناسه یک سازنده مانند fef48f62# یا واژه ای از توضیح را امتحان کنید","search.loading":"در حال بارگذاری فهرست جستجو ...","search.failed":"فهرست جستجو بارگذاری نشد","search.navigate":"جابجایی","search.open":"باز کردن","search.complete":"کامل کردن","search.dismiss":"بستن","search.clear":"پاک کردن","search.more":"نمایش هر {n} مورد","search.layer":"لایه {n}","search.changes":"{n} تغییر"}},"languages":{"en":{"label":"EN","name":"English","direction":"ltr"},"fa":{"label":"FA","name":"فارسی","direction":"rtl"}},"kinds":["method","constructor","type","namespace","layer"],"starters":[[0,"messages.sendMedia"],[0,"messages.sendMessage"],[0,"messages.forwardMessages"],[2,"InputPeer"],[2,"InputUser"],[2,"InputChannel"]],"tail":"<footer class=\"site-footer\">\n<div class=\"footer-inner\">\n<div class=\"footer-bar\">\n<a class=\"footer-repo\" href=\"https://github.com/TakNone/Bootstrapper\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\"><svg class=\"icon icon-brand-github\" aria-hidden=\"true\"><use href=\"/assets/icons.svg#brand-github\"/></svg><span>TakNone/Bootstrapper</span></a>\n<p class=\"footer-slogan\"><span data-t=\"site.slogan\">Build. Integrate. Scale.</span></p>\n<p class=\"footer-made\"><svg class=\"icon icon-heart\" aria-hidden=\"true\"><use href=\"/assets/icons.svg#heart\"/></svg><span><span data-t=\"footer.made\">Made by</span> <a href=\"https://TakNone.t.me\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">TakNone</a></span></p>\n</div>\n</div>\n</footer><button class=\"to-top\" type=\"button\" data-top aria-label=\"Back to top\" data-t-label=\"nav.top\" hidden><svg class=\"icon icon-arrow-up\" aria-hidden=\"true\"><use href=\"/assets/icons.svg#arrow-up\"/></svg></button>"};
 const root = document.documentElement;
 const base = document.body.getAttribute('data-base') || '/';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-let language = root.lang === 'fa' ? 'fa' : 'en';
+const fallback = Object.keys(site.languages)[0];
+let language = site.languages.hasOwnProperty(root.lang) ? root.lang : fallback;
 
 function store(area,key,value){
 	try {
@@ -27,7 +28,7 @@ function icon(name,className){
 }
 
 function text(key,number){
-	const value = site.locales[language][key] || site.locales.en[key] || key;
+	const value = site.locales[language][key] || site.locales[fallback][key] || key;
 	return number === undefined || number === null ? value : value.replace('{n}',Number(number).toLocaleString('en-US'));
 }
 
@@ -361,7 +362,6 @@ function remember(entry){
 
 function finder(){
 	const glyphs = ['braces','shapes','box','package','history'];
-	const starters = [[0,'messages.sendMessage'],[2,'InputPeer'],[0,'updates.getDifference'],[1,'message'],[2,'Update'],[0,'auth.sendCode']];
 	let panel = null;
 	let input = null;
 	let body = null;
@@ -388,7 +388,14 @@ function finder(){
 		return escape(entry.text);
 	};
 	const meta = (entry) => entry.kind === 0 ? entry.type : (entry.kind === 1 ? '#' + entry.ids[0] : (entry.kind === 2 ? String(entry.params.trim().split(' ').length) : ''));
-	const row = (entry,terms) => '<a class="search-item search-kind-' + site.kinds[entry.kind] + '" role="option" aria-selected="false" href="' + escape(link(entry)) + '" data-name="' + escape(entry.name) + '" data-kind="' + entry.kind + '"><span class="search-icon">' + icon(glyphs[entry.kind]) + '</span><span class="search-copy"><span class="search-title">' + title(entry,terms) + '</span><span class="search-text">' + detail(entry,terms) + '</span></span><span class="search-meta">' + escape(meta(entry)) + '</span><span class="search-enter">' + icon('corner-down-left') + '</span></a>';
+	const row = (entry,terms) => [
+		'<a class="search-item search-kind-' + site.kinds[entry.kind] + '" role="option" aria-selected="false" href="' + escape(link(entry)) + '" data-name="' + escape(entry.name) + '" data-kind="' + entry.kind + '">',
+		'<span class="search-icon">' + icon(glyphs[entry.kind]) + '</span>',
+		'<span class="search-copy"><span class="search-title">' + title(entry,terms) + '</span><span class="search-text">' + detail(entry,terms) + '</span></span>',
+		'<span class="search-meta">' + escape(meta(entry)) + '</span>',
+		'<span class="search-enter">' + icon('corner-down-left') + '</span>',
+		'</a>'
+	].join('');
 	const heading = (label,count,action) => '<div class="search-heading"><span>' + escape(label) + (count === null ? '' : ' <span class="search-count">' + Number(count).toLocaleString('en-US') + '</span>') + '</span>' + (action || '') + '</div>';
 	const select = (position,scroll) => {
 		options.forEach((option,index) => {
@@ -418,7 +425,7 @@ function finder(){
 		}
 		const lookup = (pairs) => pairs.map((pair) => catalog.index.find((entry) => entry.kind === pair[0] && entry.name === pair[1])).filter((entry) => entry !== undefined && (kind === null || entry.kind === kind));
 		const seen = lookup(recent);
-		const offered = lookup(starters).filter((entry) => seen.indexOf(entry) === -1);
+		const offered = lookup(site.starters).filter((entry) => seen.indexOf(entry) === -1);
 		let html = '';
 		if(seen.length > 0){
 			html += heading(text('search.recent'),null,'<button type="button" data-search-clear>' + escape(text('search.clear')) + '</button>') + seen.map((entry) => row(entry,[])).join('');
@@ -479,7 +486,25 @@ function finder(){
 		panel.hidden = true;
 		panel.setAttribute('role','dialog');
 		panel.setAttribute('aria-modal','true');
-		panel.innerHTML = '<div class="search-backdrop" data-search-close></div><div class="search-panel"><div class="search-field">' + icon('search') + '<input id="search-input" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" dir="ltr" data-t-placeholder="search.placeholder" data-t-label="search.label"><span class="search-ghost" aria-hidden="true"></span><button class="search-esc" type="button" data-search-close data-t-label="nav.close"><kbd dir="ltr">Esc</kbd></button></div><div class="search-filters" role="toolbar"></div><div class="search-body" id="search-results" role="listbox"></div><div class="search-foot" aria-hidden="true"><span><kbd>' + icon('arrow-up') + '</kbd><kbd>' + icon('arrow-down') + '</kbd><span data-t="search.navigate"></span></span><span><kbd>' + icon('corner-down-left') + '</kbd><span data-t="search.open"></span></span><span><kbd dir="ltr">Tab</kbd><span data-t="search.complete"></span></span><span><kbd dir="ltr">esc</kbd><span data-t="search.dismiss"></span></span></div></div>';
+		panel.innerHTML = [
+			'<div class="search-backdrop" data-search-close></div>',
+			'<div class="search-panel">',
+			'<div class="search-field">',
+			icon('search'),
+			'<input id="search-input" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" dir="ltr" data-t-placeholder="search.placeholder" data-t-label="search.label">',
+			'<span class="search-ghost" aria-hidden="true"></span>',
+			'<button class="search-esc" type="button" data-search-close data-t-label="nav.close"><kbd dir="ltr">Esc</kbd></button>',
+			'</div>',
+			'<div class="search-filters" role="toolbar"></div>',
+			'<div class="search-body" id="search-results" role="listbox"></div>',
+			'<div class="search-foot" aria-hidden="true">',
+			'<span><kbd>' + icon('arrow-up') + '</kbd><kbd>' + icon('arrow-down') + '</kbd><span data-t="search.navigate"></span></span>',
+			'<span><kbd>' + icon('corner-down-left') + '</kbd><span data-t="search.open"></span></span>',
+			'<span><kbd dir="ltr">Tab</kbd><span data-t="search.complete"></span></span>',
+			'<span><kbd dir="ltr">esc</kbd><span data-t="search.dismiss"></span></span>',
+			'</div>',
+			'</div>'
+		].join('');
 		document.body.appendChild(panel);
 		translate(panel);
 		panel.setAttribute('aria-label',text('search.label'));
@@ -613,6 +638,221 @@ function finder(){
 	return { open,close };
 }
 
+const archive = { loading: null };
+
+function changes(){
+	if(archive.loading === null){
+		archive.loading = fetch(base + 'layers/changes.json').then((response) => {
+			if(response.ok === false){
+				throw new Error('layer changes');
+			}
+			return response.json();
+		}).then((payload) => payload.layers).catch((error) => {
+			archive.loading = null;
+			throw error;
+		});
+	}
+	return archive.loading;
+}
+
+function tokens(value){
+	return value.trim().split(/\s+/).filter((token) => token !== '');
+}
+
+function difference(before,after){
+	const rows = before.length;
+	const columns = after.length;
+	const table = [];
+	for(let row = 0;row <= rows;row++){
+		table.push(new Array(columns + 1).fill(0));
+	}
+	for(let row = rows - 1;row >= 0;row--){
+		for(let column = columns - 1;column >= 0;column--){
+			table[row][column] = before[row] === after[column] ? table[row + 1][column + 1] + 1 : Math.max(table[row + 1][column],table[row][column + 1]);
+		}
+	}
+	const removed = new Set();
+	const added = new Set();
+	let row = 0;
+	let column = 0;
+	while(row < rows && column < columns){
+		if(before[row] === after[column]){
+			row++;
+			column++;
+		} else if(table[row + 1][column] >= table[row][column + 1]){
+			removed.add(row++);
+		} else {
+			added.add(column++);
+		}
+	}
+	while(row < rows){
+		removed.add(row++);
+	}
+	while(column < columns){
+		added.add(column++);
+	}
+	return [removed,added];
+}
+
+function plain(value,marks,tag,head){
+	let result = false;
+	return tokens(value).map((token,index) => {
+		const marked = marks !== undefined && marks.has(index);
+		const wrap = (html) => marked ? '<' + tag + '>' + html + '</' + tag + '>' : html;
+		const first = index === 0 ? /^([A-Za-z0-9_.]+)(#[0-9a-fA-F]+)?$/.exec(token) : null;
+		if(first !== null){
+			const id = first[2] === undefined ? '' : '<span class="tl-id">' + escape(first[2]) + '</span>';
+			if(marked && head === true && id !== ''){
+				return '<span class="tl-name">' + escape(first[1]) + '</span><' + tag + '>' + id + '</' + tag + '>';
+			}
+			return wrap('<span class="tl-name">' + escape(first[1]) + '</span>' + id);
+		}
+		if(token === '='){
+			result = true;
+			return wrap('<span class="tl-op">=</span>');
+		}
+		const pair = result ? null : /^([A-Za-z0-9_]+):(.+)$/.exec(token);
+		if(pair !== null){
+			return wrap('<span class="tl-param">' + escape(pair[1]) + '</span><span class="tl-op">:</span><span class="tl-var">' + escape(pair[2]) + '</span>');
+		}
+		return wrap('<span class="tl-var">' + escape(token) + '</span>');
+	}).join(' ');
+}
+
+function label(value){
+	return value.split(/[#\s]/)[0];
+}
+
+function between(layers,from,to){
+	const maps = { methods: new Map(),constructors: new Map(),types: new Map() };
+	const put = (map,name,before,after) => {
+		const entry = map.get(name);
+		if(entry === undefined){
+			map.set(name,{ name,before,after });
+		} else {
+			entry.after = after;
+		}
+	};
+	for(const layer of layers){
+		if(layer.layer <= from || layer.layer > to){
+			continue;
+		}
+		for(const section of ['methods','constructors']){
+			layer[section].added.forEach((value) => put(maps[section],label(value),null,value));
+			layer[section].removed.forEach((value) => put(maps[section],label(value),value,null));
+			layer[section].changed.forEach((pair) => put(maps[section],label(pair[1]),pair[0],pair[1]));
+		}
+		layer.types.added.forEach((name) => put(maps.types,name,null,name));
+		layer.types.removed.forEach((name) => put(maps.types,name,name,null));
+	}
+	const result = {};
+	for(const section of Object.keys(maps)){
+		const entries = Array.from(maps[section].values()).sort((first,second) => first.name.toLowerCase() < second.name.toLowerCase() ? -1 : 1);
+		result[section] = {
+			added: entries.filter((entry) => entry.before === null && entry.after !== null),
+			changed: entries.filter((entry) => entry.before !== null && entry.after !== null && entry.before !== entry.after),
+			removed: entries.filter((entry) => entry.before !== null && entry.after === null)
+		};
+	}
+	return result;
+}
+
+function compare(){
+	const holder = document.querySelector('#content [data-compare]');
+	if(holder === null){
+		return;
+	}
+	const form = document.querySelector('#content [data-compare-form]');
+	const from = form.elements.from;
+	const to = form.elements.to;
+	const signs = { added: '+',changed: '~',removed: '−' };
+	const icons = { added: 'plus',changed: 'pen-line',removed: 'minus' };
+	const kinds = { methods: 0,constructors: 1,types: 2 };
+	const notice = (key) => {
+		holder.innerHTML = '<p class="notice">' + icon('info') + '<span data-t="' + key + '">' + escape(text(key)) + '</span></p>';
+	};
+	const item = (section,change,entry,links) => {
+		const slug = links.get(kinds[section] + ' ' + entry.name);
+		const name = slug === undefined ? '<span class="change-name" dir="ltr">' + qualified(entry.name) + '</span>' : '<a class="change-name" href="' + escape(address(site.kinds[kinds[section]],slug)) + '" dir="ltr">' + qualified(entry.name) + '</a>';
+		if(section === 'types'){
+			return '<li class="change">' + name + '</li>';
+		}
+		if(change !== 'changed'){
+			return '<li class="change">' + name + '<pre class="change-code" dir="ltr"><code><span class="line">' + plain(entry.before === null ? entry.after : entry.before) + '</span></code></pre></li>';
+		}
+		const before = tokens(entry.before);
+		const after = tokens(entry.after);
+		const [removed,added] = difference(before,after);
+		const head = removed.has(0) && added.has(0) && label(entry.before) === label(entry.after);
+		return '<li class="change">' + name + '<pre class="change-code" dir="ltr"><code><span class="line line-removed">' + plain(entry.before,removed,'del',head) + '</span><span class="line line-added">' + plain(entry.after,added,'ins',head) + '</span></code></pre></li>';
+	};
+	const show = (layers,links) => {
+		const numbers = [Number(from.value),Number(to.value)].sort((first,second) => first - second);
+		if(numbers[0] === numbers[1]){
+			notice('compare.pick');
+			return;
+		}
+		from.value = String(numbers[0]);
+		to.value = String(numbers[1]);
+		const result = between(layers,numbers[0],numbers[1]);
+		let summary = '';
+		let body = '';
+		for(const section of Object.keys(result)){
+			let chips = '';
+			let blocks = '';
+			for(const change of Object.keys(signs)){
+				const entries = result[section][change];
+				if(entries.length === 0){
+					continue;
+				}
+				chips += '<b class="delta delta-' + change + '" dir="ltr">' + signs[change] + entries.length.toLocaleString('en-US') + '</b>';
+				blocks += [
+					'<h3 class="change-title change-' + change + '">' + icon(icons[change]) + '<span data-t="layers.' + change + '">' + escape(text('layers.' + change)) + '</span><span class="count" dir="ltr">' + entries.length.toLocaleString('en-US') + '</span></h3>',
+					'<ul class="changes' + (section === 'types' ? ' changes-types' : '') + ' changes-' + change + '">' + entries.map((entry) => item(section,change,entry,links)).join('') + '</ul>'
+				].join('');
+			}
+			if(blocks !== ''){
+				summary += '<a class="layer-count" href="#' + section + '"><span data-t="nav.' + section + '">' + escape(text('nav.' + section)) + '</span>' + chips + '</a>';
+				body += '<section id="' + section + '"><h2><span data-t="nav.' + section + '">' + escape(text('nav.' + section)) + '</span></h2>' + blocks + '</section>';
+			}
+		}
+		if(body === ''){
+			notice('compare.same');
+		} else {
+			holder.innerHTML = '<p class="compare-summary"><span class="pill pill-soft" dir="ltr">Layer ' + numbers[0] + '</span>' + icon('arrow-right','flip') + '<span class="pill pill-version" dir="ltr">Layer ' + numbers[1] + '</span><span class="layer-counts">' + summary + '</span></p>' + body;
+		}
+		const url = base + 'compare/?from=' + numbers[0] + '&to=' + numbers[1];
+		if(location.pathname === base + 'compare/' && location.pathname + location.search !== url){
+			history.replaceState(history.state,'',url + location.hash);
+		}
+	};
+	const run = () => {
+		Promise.all([changes(),library().catch(() => [])]).then(([layers,index]) => {
+			const links = new Map();
+			for(const entry of index){
+				if(entry.kind < 3){
+					links.set(entry.kind + ' ' + entry.name,entry.slug);
+				}
+			}
+			show(layers,links);
+		}).catch(() => notice('compare.failed'));
+	};
+	const query = new URLSearchParams(location.search);
+	for(const field of [from,to]){
+		const value = query.get(field.name);
+		if(value !== null && Array.from(field.options).some((option) => option.value === value)){
+			field.value = value;
+		}
+	}
+	form.addEventListener('submit',(event) => {
+		event.preventDefault();
+		run();
+	});
+	from.addEventListener('change',run);
+	to.addEventListener('change',run);
+	run();
+}
+
 function theme(){
 	const meta = document.querySelector('meta[name="theme-color"]');
 	const paint = () => {
@@ -644,10 +884,10 @@ function languages(){
 	const apply = (code) => {
 		language = code;
 		root.lang = code;
-		root.dir = code === 'fa' ? 'rtl' : 'ltr';
+		root.dir = site.languages[code].direction;
 		translate(document);
 		document.querySelectorAll('[data-lang-short]').forEach((node) => {
-			node.textContent = code.toUpperCase();
+			node.textContent = site.languages[code].label;
 		});
 		document.querySelectorAll('[data-lang]').forEach((button) => {
 			button.classList.toggle('is-active',button.getAttribute('data-lang') === code);
@@ -664,7 +904,7 @@ function languages(){
 		}
 	});
 	window.addEventListener('storage',(event) => {
-		if(event.key === 'lp-lang' && (event.newValue === 'fa' || event.newValue === 'en') && event.newValue !== language){
+		if(event.key === 'lp-lang' && site.languages.hasOwnProperty(event.newValue) && event.newValue !== language){
 			apply(event.newValue);
 		}
 	});
@@ -879,24 +1119,35 @@ function sieve(){
 	const rows = Array.from(document.querySelectorAll('#content .def-list > li, #content [data-filter-list] > li')).map((row) => ({ row,value: row.textContent.toLowerCase() }));
 	const sections = Array.from(document.querySelectorAll('#content [data-filter-group]'));
 	const extras = Array.from(document.querySelectorAll('#content .jumps'));
+	const choices = Array.from(document.querySelectorAll('#content [data-filter-access]'));
+	let access = 'all';
 	let timer = 0;
 	const apply = () => {
 		const terms = input.value.toLowerCase().split(/\s+/).filter((term) => term !== '');
+		const active = terms.length > 0 || access !== 'all';
 		let shown = 0;
 		for(const item of rows){
-			const visible = terms.every((term) => item.value.indexOf(term) !== -1);
+			const usable = item.row.getAttribute('data-access');
+			const visible = terms.every((term) => item.value.indexOf(term) !== -1) && (access === 'all' || usable === 'both' || usable === access);
 			item.row.hidden = visible === false;
 			shown += visible ? 1 : 0;
 		}
 		for(const section of sections){
-			section.hidden = terms.length > 0 && section.querySelector('.def-list > li:not([hidden])') === null;
+			section.hidden = active && section.querySelector('.def-list > li:not([hidden])') === null;
 		}
 		extras.forEach((extra) => {
-			extra.hidden = terms.length > 0;
+			extra.hidden = active;
 		});
-		counter.textContent = terms.length > 0 ? text('list.shown',shown) : '';
-		empty.hidden = terms.length === 0 || shown > 0;
+		counter.textContent = active ? text('list.shown',shown) : '';
+		empty.hidden = active === false || shown > 0;
 	};
+	choices.forEach((choice) => {
+		choice.addEventListener('click',() => {
+			access = choice.getAttribute('data-filter-access');
+			choices.forEach((other) => other.setAttribute('aria-pressed',String(other === choice)));
+			apply();
+		});
+	});
 	input.addEventListener('input',() => {
 		clearTimeout(timer);
 		timer = setTimeout(apply,rows.length > 800 ? 90 : 0);
@@ -1055,6 +1306,7 @@ function router(panels){
 		marks();
 		release = contents();
 		sieve();
+		compare();
 		members();
 		suggest();
 	};

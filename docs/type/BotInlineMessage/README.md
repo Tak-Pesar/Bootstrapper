@@ -1,0 +1,47 @@
+[Overview](../../README.md) / [Types](../../types.md) / [global](../../types.md#global) / BotInlineMessage
+
+# BotInlineMessage
+
+Inline message
+
+* Schema : API
+* LiveProto TL : [tl.liveproto.dev/type/BotInlineMessage/](https://tl.liveproto.dev/type/BotInlineMessage/)
+* Telegram docs : [core.telegram.org/type/BotInlineMessage](https://core.telegram.org/type/BotInlineMessage)
+
+## Constructors
+
+| Constructor | ID | Description |
+| --- | --- | --- |
+| [`botInlineMessageMediaAuto`](../../constructor/botInlineMessageMediaAuto/README.md) | `#764cf810` | Send whatever media is attached to the botInlineMediaResult |
+| [`botInlineMessageText`](../../constructor/botInlineMessageText/README.md) | `#8c7f65e2` | Send a simple text message |
+| [`botInlineMessageMediaGeo`](../../constructor/botInlineMessageMediaGeo/README.md) | `#051846fd` | Send a geolocation |
+| [`botInlineMessageMediaVenue`](../../constructor/botInlineMessageMediaVenue/README.md) | `#8a86659c` | Send a venue |
+| [`botInlineMessageMediaContact`](../../constructor/botInlineMessageMediaContact/README.md) | `#18d1cdc2` | Send a contact |
+| [`botInlineMessageMediaInvoice`](../../constructor/botInlineMessageMediaInvoice/README.md) | `#354a9b09` | Send an invoice |
+| [`botInlineMessageMediaWebPage`](../../constructor/botInlineMessageMediaWebPage/README.md) | `#809ad9a6` | Specifies options that must be used to generate the link preview for the message, or even a standalone link preview without an attached message |
+| [`botInlineMessageRichMessage`](../../constructor/botInlineMessageRichMessage/README.md) | `#0a617e7b` |  |
+| [`botInlineMessageWidget`](../../constructor/botInlineMessageWidget/README.md) | `#baa17834` |  |
+
+## Signature
+
+```tl
+botInlineMessageMediaAuto#764cf810 flags:# invert_media:flags.3?true message:string entities:flags.1?Vector<MessageEntity> reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
+botInlineMessageText#8c7f65e2 flags:# no_webpage:flags.0?true invert_media:flags.3?true message:string entities:flags.1?Vector<MessageEntity> reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
+botInlineMessageMediaGeo#51846fd flags:# geo:GeoPoint heading:flags.0?int period:flags.1?int proximity_notification_radius:flags.3?int reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
+botInlineMessageMediaVenue#8a86659c flags:# geo:GeoPoint title:string address:string provider:string venue_id:string venue_type:string reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
+botInlineMessageMediaContact#18d1cdc2 flags:# phone_number:string first_name:string last_name:string vcard:string reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
+botInlineMessageMediaInvoice#354a9b09 flags:# shipping_address_requested:flags.1?true test:flags.3?true title:string description:string photo:flags.0?WebDocument currency:string total_amount:long reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
+botInlineMessageMediaWebPage#809ad9a6 flags:# invert_media:flags.3?true force_large_media:flags.4?true force_small_media:flags.5?true manual:flags.7?true safe:flags.8?true message:string entities:flags.1?Vector<MessageEntity> url:string reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
+botInlineMessageRichMessage#a617e7b flags:# reply_markup:flags.2?ReplyMarkup rich_message:RichMessage = BotInlineMessage;
+botInlineMessageWidget#baa17834 flags:# invert_media:flags.5?true width:int height:int payload:bytes public_data:flags.0?string public_data_hash:flags.0?long chat_data:flags.1?string reply_markup:flags.2?ReplyMarkup widget_id:flags.3?long message:string entities:flags.4?Vector<MessageEntity> = BotInlineMessage;
+```
+
+## Used by
+
+### Contained in 2
+
+[`botInlineMediaResult`](../../constructor/botInlineMediaResult/README.md) , [`botInlineResult`](../../constructor/botInlineResult/README.md)
+
+## Layer history
+
+* [Layer 45](../../layer/45/README.md) : Added
