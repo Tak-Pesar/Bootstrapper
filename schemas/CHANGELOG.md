@@ -4,11 +4,12 @@ Every layer of the Telegram API schema that is preserved in [`schemas/layers`](l
 
 This file is generated from the archived schema files by `php tools/run.php changelog` , the complete declarations of every change are in [`changelog.json`](changelog.json)
 
-* Archived layers : 207 , from layer 14 to layer 237
+* Archived layers : 208 , from layer 14 to layer 238
 * Layers without an official source : 1 - 13 , 16 - 17 , 21 , 23 - 24 , 26 , 30 , 35 , 39 , 60 , 63 - 64 , 69 , 94 , 141 , 153 , 157
 
 | Layer | Date | Source | Constructors | Methods | Types |
 |---|---|---|---|---|---|
+| [Layer 238](#layer-238) | 2026-12-09 | tdlib/td | -2 ~3 | -6 | -2 |
 | [Layer 237](#layer-237) | 2026-12-07 | telegramdesktop/tdesktop | +13 ~3 | +14 ~1 | +10 |
 | [Layer 236](#layer-236) | 2026-12-03 | telegramdesktop/tdesktop | +6 ~1 | +4 | +3 |
 | [Layer 235](#layer-235) | 2026-12-03 | telegramdesktop/tdesktop | +17 ~5 | +17 ~1 | +9 |
@@ -51,8 +52,8 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 198](#layer-198) | 2025-02-12 | telegramdesktop/tdesktop | +7 -3 ~14 | +5 -2 ~5 | +4 -2 |
 | [Layer 197](#layer-197) | 2025-01-22 | telegramdesktop/tdesktop | +4 ~1 | +1 ~2 | +2 |
 | [Layer 196](#layer-196) | 2024-12-31 | telegramdesktop/tdesktop | +14 ~23 | +8 ~5 | +5 |
-| [Layer 195](#layer-195) | 2024-12-04 | telegramdesktop/tdesktop | +14 -3 ~5 | +11 -4 ~1 | +9 -1 |
-| [Layer 194](#layer-194) | 2024-11-17 | tdlib/td | +3 -8 ~2 | +4 -3 ~1 | +1 -3 |
+| [Layer 195](#layer-195) | 2024-12-04 | telegramdesktop/tdesktop | +8 ~5 | +8 ~1 | +7 |
+| [Layer 194](#layer-194) | 2024-11-17 | tdlib/td | -2 ~2 | ~1 | -1 |
 | [Layer 193](#layer-193) | 2024-11-17 | telegramdesktop/tdesktop | +10 ~7 | +6 ~4 | +3 |
 | [Layer 192](#layer-192) | 2024-10-31 | telegramdesktop/tdesktop | +1 ~4 | +4 -4 ~8 | 0 |
 | [Layer 191](#layer-191) | 2024-10-26 | telegramdesktop/tdesktop | ~1 | 0 | 0 |
@@ -88,16 +89,16 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 161](#layer-161) | 2023-08-14 | telegramdesktop/tdesktop | +7 ~8 | +3 ~6 | +3 |
 | [Layer 160](#layer-160) | 2023-07-20 | telegramdesktop/tdesktop | +24 ~8 | +20 ~8 | +11 |
 | [Layer 159](#layer-159) | 2023-07-20 | telegramdesktop/tdesktop | +6 -3 ~6 | +2 -1 ~1 | +2 -1 |
-| [Layer 158](#layer-158) | 2023-04-11 | telegramdesktop/tdesktop | +19 -3 ~7 | +17 -2 ~5 | +10 -1 |
-| [Layer 156](#layer-156) | 2023-03-18 | tdlib/td | +3 -7 ~1 | +2 -3 | +1 -3 |
+| [Layer 158](#layer-158) | 2023-04-11 | telegramdesktop/tdesktop | +13 ~7 | +14 -1 ~5 | +8 |
+| [Layer 156](#layer-156) | 2023-03-18 | tdlib/td | -1 ~1 | +1 | -1 |
 | [Layer 155](#layer-155) | 2023-03-12 | telegramdesktop/tdesktop | +1 ~1 | 0 | 0 |
 | [Layer 154](#layer-154) | 2023-03-07 | telegramdesktop/tdesktop | +10 -1 ~5 | +7 ~6 | +7 |
 | [Layer 152](#layer-152) | 2023-02-02 | telegramdesktop/tdesktop | +20 -2 ~9 | +12 ~4 | +8 |
 | [Layer 151](#layer-151) | 2022-12-26 | telegramdesktop/tdesktop | +4 -1 ~14 | +2 ~3 | 0 |
 | [Layer 150](#layer-150) | 2022-12-04 | telegramdesktop/tdesktop | +5 ~5 | +7 ~3 | +2 |
 | [Layer 149](#layer-149) | 2022-11-22 | telegramdesktop/tdesktop | +1 ~3 | +1 | 0 |
-| [Layer 148](#layer-148) | 2022-11-01 | telegramdesktop/tdesktop | +24 -3 ~12 | +15 -1 ~15 | +6 -1 |
-| [Layer 147](#layer-147) | 2022-09-26 | tdlib/td | +4 -7 ~2 | +1 -3 | +2 -3 |
+| [Layer 148](#layer-148) | 2022-11-01 | telegramdesktop/tdesktop | +18 ~12 | +12 ~15 | +4 |
+| [Layer 147](#layer-147) | 2022-09-26 | tdlib/td | +1 -1 ~2 | 0 | +1 -1 |
 | [Layer 146](#layer-146) | 2022-09-12 | telegramdesktop/tdesktop | +3 ~2 | +1 | +1 |
 | [Layer 145](#layer-145) | 2022-09-02 | telegramdesktop/tdesktop | +31 ~11 | +8 -1 ~12 | +10 |
 | [Layer 144](#layer-144) | 2022-08-03 | telegramdesktop/tdesktop | +13 ~5 | +3 -1 ~6 | +3 |
@@ -115,8 +116,8 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 131](#layer-131) | 2021-07-13 | telegramdesktop/tdesktop | +4 ~3 | +3 ~1 | +1 |
 | [Layer 130](#layer-130) | 2021-07-05 | telegramdesktop/tdesktop | +8 ~2 | +4 ~2 | +2 |
 | [Layer 129](#layer-129) | 2021-06-09 | telegramdesktop/tdesktop | +3 ~7 | +2 ~3 | +2 |
-| [Layer 128](#layer-128) | 2021-05-24 | telegramdesktop/tdesktop | +4 -2 ~9 | +1 -1 ~2 | +2 -2 |
-| [Layer 127](#layer-127) | 2021-03-26 | tdlib/td | +4 -4 ~9 | +4 -1 ~5 | +1 -2 |
+| [Layer 128](#layer-128) | 2021-05-24 | telegramdesktop/tdesktop | +1 -1 ~9 | ~2 | +1 -1 |
+| [Layer 127](#layer-127) | 2021-03-26 | tdlib/td | +3 -1 ~9 | +3 ~5 | -1 |
 | [Layer 126](#layer-126) | 2021-03-20 | telegramdesktop/tdesktop | ~4 | ~2 | 0 |
 | [Layer 125](#layer-125) | 2021-03-17 | telegramdesktop/tdesktop | +4 ~11 | +7 -1 ~5 | +3 |
 | [Layer 124](#layer-124) | 2021-02-22 | telegramdesktop/tdesktop | +17 ~12 | +9 ~4 | +6 |
@@ -132,8 +133,8 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 114](#layer-114) | 2020-06-01 | telegramdesktop/tdesktop | +2 ~1 | +1 | +1 |
 | [Layer 113](#layer-113) | 2020-04-30 | telegramdesktop/tdesktop | +2 -2 ~1 | +2 -1 ~1 | +1 -1 |
 | [Layer 112](#layer-112) | 2020-04-21 | telegramdesktop/tdesktop | ~8 | +3 ~3 | 0 |
-| [Layer 111](#layer-111) | 2020-03-27 | telegramdesktop/tdesktop | +20 -1 ~4 | +7 -1 | +10 -1 |
-| [Layer 110](#layer-110) | 2020-02-13 | tdlib/td | +5 -4 | +3 -1 ~1 | +3 -2 |
+| [Layer 111](#layer-111) | 2020-03-27 | telegramdesktop/tdesktop | +17 ~4 | +6 | +9 |
+| [Layer 110](#layer-110) | 2020-02-13 | tdlib/td | +4 -1 | +2 ~1 | +2 -1 |
 | [Layer 109](#layer-109) | 2020-01-23 | telegramdesktop/tdesktop | +6 -3 ~4 | +1 -2 ~1 | +2 -2 |
 | [Layer 108](#layer-108) | 2019-12-29 | telegramdesktop/tdesktop | +1 ~1 | 0 | +1 |
 | [Layer 107](#layer-107) | 2019-12-29 | telegramdesktop/tdesktop | +18 ~3 | +7 ~2 | +7 |
@@ -141,8 +142,8 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 105](#layer-105) | 2019-09-05 | telegramdesktop/tdesktop | +12 ~7 | +11 ~6 | +4 |
 | [Layer 104](#layer-104) | 2019-08-09 | telegramdesktop/tdesktop | +4 -2 ~7 | +1 -1 ~3 | -1 |
 | [Layer 103](#layer-103) | 2019-07-15 | telegramdesktop/tdesktop | ~1 | ~1 | 0 |
-| [Layer 102](#layer-102) | 2019-06-21 | telegramdesktop/tdesktop | +12 -9 ~5 | +8 -5 ~4 | +5 -6 |
-| [Layer 101](#layer-101) | 2019-09-19 | tdlib/td | +7 -5 ~3 | +3 -3 | +4 -3 |
+| [Layer 102](#layer-102) | 2019-06-21 | telegramdesktop/tdesktop | +12 -7 ~5 | +8 -4 ~4 | +5 -4 |
+| [Layer 101](#layer-101) | 2019-09-19 | tdlib/td | +5 -5 ~3 | +2 -3 | +2 -3 |
 | [Layer 100](#layer-100) | 2019-05-27 | telegramdesktop/tdesktop | +19 -1 ~6 | +6 ~2 | +2 |
 | [Layer 99](#layer-99) | 2019-04-25 | telegramdesktop/tdesktop | +7 ~12 | +2 ~3 | +3 |
 | [Layer 98](#layer-98) | 2019-03-29 | telegramdesktop/tdesktop | +5 -2 ~13 | +1 ~2 | +1 |
@@ -216,6 +217,30 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 18](#layer-18) | 2014-10-22 | telegramdesktop/tdesktop | +12 -16 ~11 | +7 ~2 | +1 -4 |
 | [Layer 15](#layer-15) | 2014-07-04 | telegramdesktop/tdesktop | +1 | 0 | 0 |
 | [Layer 14](#layer-14) | 2014-05-30 | telegramdesktop/tdesktop | +298 | +100 | +123 |
+
+## Layer 238
+
+2026-12-09 , [tdlib/td@48b4c4b1](https://raw.githubusercontent.com/tdlib/td/48b4c4b1aaa24244f6a1795a39c9d33c2e73b06b/td/generate/scheme/telegram_api.tl) , compared with layer 237
+
+The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 2 | 3 |
+| Methods | 0 | 6 | 0 |
+| Types | 0 | 2 |  |
+
+**Removed constructors** : `account.simBindChallenge` , `null`
+
+**Changed constructors**
+
+* `authorization` : removed `sim_bind_primary:flags.6?true`
+* `updateChannelTooLong` : id `0f4e4e5a` → `97926e24` , added `last_message:flags.2?Message`
+* `walletStakingInfo` : id `77f36bf3` → `d90a0d4a` , added `daily_profit:flags.2?long` , added `monthly_profit:flags.3?long` , added `earned_total:flags.4?long`
+
+**Removed methods** : `account.confirmSimBind` , `account.confirmSimBindOutbound` , `account.getSimBindState` , `account.reportSimState` , `account.requestSimBind` , `account.requestSimBindOutbound`
+
+**Removed types** : `Null` , `account.SimBindChallenge`
 
 ## Layer 237
 
@@ -1542,17 +1567,15 @@ No declaration changed
 
 2024-12-04 , [telegramdesktop/tdesktop@51ddfbc3](https://raw.githubusercontent.com/telegramdesktop/tdesktop/51ddfbc340b5006362653bf1b2b5484be2ee06af/Telegram/SourceFiles/mtproto/scheme/api.tl) , compared with layer 194
 
-The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 14 | 3 | 5 |
-| Methods | 11 | 4 | 1 |
-| Types | 9 | 1 |  |
+| Constructors | 8 | 0 | 5 |
+| Methods | 8 | 0 | 1 |
+| Types | 7 | 0 |  |
 
-**Added constructors** : `connectedBotStarRef` , `destroy_session_none` , `destroy_session_ok` , `http_wait` , `messages.foundStickers` , `messages.foundStickersNotModified` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `payments.connectedStarRefBots` , `payments.suggestedStarRefBots` , `server_DH_params_fail` , `starRefProgram` , `starsAmount`
-
-**Removed constructors** : `gzip_packed` , `inputPeerPhotoFileLocationLegacy` , `inputStickerSetThumbLegacy`
+**Added constructors** : `connectedBotStarRef` , `messages.foundStickers` , `messages.foundStickersNotModified` , `null` , `payments.connectedStarRefBots` , `payments.suggestedStarRefBots` , `starRefProgram` , `starsAmount`
 
 **Changed constructors**
 
@@ -1562,50 +1585,38 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `updateStarsBalance` : id `0fb85198` → `4e80a379` , `balance` from `long` to `StarsAmount`
 * `userFull` : id `1f58e369` → `979d2376` , added `starref_program:flags2.11?StarRefProgram`
 
-**Added methods** : `bots.getAdminedBots` , `bots.updateStarRefProgram` , `destroy_session` , `messages.searchStickers` , `payments.connectStarRefBot` , `payments.editConnectedStarRefBot` , `payments.getConnectedStarRefBot` , `payments.getConnectedStarRefBots` , `payments.getSuggestedStarRefBots` , `ping` , `req_pq`
-
-**Removed methods** : `http_wait` , `invokeWithApnsSecretPrefix` , `invokeWithBusinessConnectionPrefix` , `invokeWithGooglePlayIntegrityPrefix`
+**Added methods** : `bots.getAdminedBots` , `bots.updateStarRefProgram` , `messages.searchStickers` , `payments.connectStarRefBot` , `payments.editConnectedStarRefBot` , `payments.getConnectedStarRefBot` , `payments.getConnectedStarRefBots` , `payments.getSuggestedStarRefBots`
 
 **Changed methods**
 
 * `contacts.resolveUsername` : id `f93ccba3` → `725afbbc` , added `flags:#` , added `referer:flags.0?string`
 
-**Added types** : `ConnectedBotStarRef` , `DestroySessionRes` , `HttpWait` , `Null` , `StarRefProgram` , `StarsAmount` , `messages.FoundStickers` , `payments.ConnectedStarRefBots` , `payments.SuggestedStarRefBots`
-
-**Removed types** : `GzipPacked`
+**Added types** : `ConnectedBotStarRef` , `Null` , `StarRefProgram` , `StarsAmount` , `messages.FoundStickers` , `payments.ConnectedStarRefBots` , `payments.SuggestedStarRefBots`
 
 ## Layer 194
 
 2024-11-17 , [tdlib/td@679c7f95](https://raw.githubusercontent.com/tdlib/td/679c7f95258ff0729b1be652edff01673c512508/td/generate/scheme/telegram_api.tl) , compared with layer 193
 
-The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 3 | 8 | 2 |
-| Methods | 4 | 3 | 1 |
-| Types | 1 | 3 |  |
+| Constructors | 0 | 2 | 2 |
+| Methods | 0 | 0 | 1 |
+| Types | 0 | 1 |  |
 
-**Added constructors** : `gzip_packed` , `inputPeerPhotoFileLocationLegacy` , `inputStickerSetThumbLegacy`
-
-**Removed constructors** : `destroy_session_none` , `destroy_session_ok` , `http_wait` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `server_DH_params_fail` , `updateBotSubscriptionExpire`
+**Removed constructors** : `null` , `updateBotSubscriptionExpire`
 
 **Changed constructors**
 
 * `messageActionPaymentSent` : id `96163f56` → `c624b16e` , added `subscription_until_date:flags.4?int`
 * `messageActionPaymentSentMe` : id `8f31b327` → `ffa00ccc` , added `subscription_until_date:flags.4?int`
 
-**Added methods** : `http_wait` , `invokeWithApnsSecretPrefix` , `invokeWithBusinessConnectionPrefix` , `invokeWithGooglePlayIntegrityPrefix`
-
-**Removed methods** : `destroy_session` , `ping` , `req_pq`
-
 **Changed methods**
 
 * `payments.botCancelStarsSubscription` : id `57f9ece6` → `6dfa0622` , removed `invoice_slug:flags.1?string` , `charge_id` from `flags.2?string` to `string`
 
-**Added types** : `GzipPacked`
-
-**Removed types** : `DestroySessionRes` , `HttpWait` , `Null`
+**Removed types** : `Null`
 
 ## Layer 193
 
@@ -2635,17 +2646,15 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 2023-04-11 , [telegramdesktop/tdesktop@c3f20c59](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c3f20c59b59a27c89b06338e1aeacd357e1b9c1f/Telegram/Resources/tl/api.tl) , compared with layer 156 ( 157 not archived )
 
-The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 19 | 3 | 7 |
-| Methods | 17 | 2 | 5 |
-| Types | 10 | 1 |  |
+| Constructors | 13 | 0 | 7 |
+| Methods | 14 | 1 | 5 |
+| Types | 8 | 0 |  |
 
-**Added constructors** : `bots.botInfo` , `chatlists.chatlistInvite` , `chatlists.chatlistInviteAlready` , `chatlists.chatlistUpdates` , `chatlists.exportedChatlistInvite` , `chatlists.exportedInvites` , `destroy_session_none` , `destroy_session_ok` , `dialogFilterChatlist` , `exportedChatlistInvite` , `http_wait` , `inlineQueryPeerTypeBotPM` , `inputChatlistDialogFilter` , `messageActionSetChatWallPaper` , `messageActionSetSameChatWallPaper` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `server_DH_params_fail`
-
-**Removed constructors** : `gzip_packed` , `inputPeerPhotoFileLocationLegacy` , `inputStickerSetThumbLegacy`
+**Added constructors** : `bots.botInfo` , `chatlists.chatlistInvite` , `chatlists.chatlistInviteAlready` , `chatlists.chatlistUpdates` , `chatlists.exportedChatlistInvite` , `chatlists.exportedInvites` , `dialogFilterChatlist` , `exportedChatlistInvite` , `inlineQueryPeerTypeBotPM` , `inputChatlistDialogFilter` , `messageActionSetChatWallPaper` , `messageActionSetSameChatWallPaper` , `null`
 
 **Changed constructors**
 
@@ -2657,9 +2666,9 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `user` : added `bot_can_edit:flags2.1?true`
 * `userFull` : id `f8d32aed` → `93eadb53` , added `wallpaper:flags.24?WallPaper`
 
-**Added methods** : `bots.reorderUsernames` , `bots.toggleUsername` , `chatlists.checkChatlistInvite` , `chatlists.deleteExportedInvite` , `chatlists.editExportedInvite` , `chatlists.exportChatlistInvite` , `chatlists.getChatlistUpdates` , `chatlists.getExportedInvites` , `chatlists.getLeaveChatlistSuggestions` , `chatlists.hideChatlistUpdates` , `chatlists.joinChatlistInvite` , `chatlists.joinChatlistUpdates` , `chatlists.leaveChatlist` , `destroy_session` , `messages.setChatWallPaper` , `ping` , `req_pq`
+**Added methods** : `bots.reorderUsernames` , `bots.toggleUsername` , `chatlists.checkChatlistInvite` , `chatlists.deleteExportedInvite` , `chatlists.editExportedInvite` , `chatlists.exportChatlistInvite` , `chatlists.getChatlistUpdates` , `chatlists.getExportedInvites` , `chatlists.getLeaveChatlistSuggestions` , `chatlists.hideChatlistUpdates` , `chatlists.joinChatlistInvite` , `chatlists.joinChatlistUpdates` , `chatlists.leaveChatlist` , `messages.setChatWallPaper`
 
-**Removed methods** : `folders.deleteFolder` , `http_wait`
+**Removed methods** : `folders.deleteFolder`
 
 **Changed methods**
 
@@ -2669,37 +2678,29 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `photos.updateProfilePhoto` : id `1c3d5956` → `09e82039` , added `bot:flags.1?InputUser`
 * `photos.uploadProfilePhoto` : id `093c9a51` → `0388a3b5` , added `bot:flags.5?InputUser`
 
-**Added types** : `DestroySessionRes` , `ExportedChatlistInvite` , `HttpWait` , `InputChatlist` , `Null` , `bots.BotInfo` , `chatlists.ChatlistInvite` , `chatlists.ChatlistUpdates` , `chatlists.ExportedChatlistInvite` , `chatlists.ExportedInvites`
-
-**Removed types** : `GzipPacked`
+**Added types** : `ExportedChatlistInvite` , `InputChatlist` , `Null` , `bots.BotInfo` , `chatlists.ChatlistInvite` , `chatlists.ChatlistUpdates` , `chatlists.ExportedChatlistInvite` , `chatlists.ExportedInvites`
 
 ## Layer 156
 
 2023-03-18 , [tdlib/td@200b334f](https://raw.githubusercontent.com/tdlib/td/200b334f49ce8452707f92818de2c30a2b30a975/td/generate/scheme/telegram_api.tl) , compared with layer 155
 
-The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 3 | 7 | 1 |
-| Methods | 2 | 3 | 0 |
-| Types | 1 | 3 |  |
+| Constructors | 0 | 1 | 1 |
+| Methods | 1 | 0 | 0 |
+| Types | 0 | 1 |  |
 
-**Added constructors** : `gzip_packed` , `inputPeerPhotoFileLocationLegacy` , `inputStickerSetThumbLegacy`
-
-**Removed constructors** : `destroy_session_none` , `destroy_session_ok` , `http_wait` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `server_DH_params_fail`
+**Removed constructors** : `null`
 
 **Changed constructors**
 
 * `auth.sentCodeTypeEmailCode` : id `5a159841` → `f450f59b` , added `reset_available_period:flags.3?int` , added `reset_pending_date:flags.4?int` , removed `next_phone_login_date:flags.2?int`
 
-**Added methods** : `auth.resetLoginEmail` , `http_wait`
+**Added methods** : `auth.resetLoginEmail`
 
-**Removed methods** : `destroy_session` , `ping` , `req_pq`
-
-**Added types** : `GzipPacked`
-
-**Removed types** : `DestroySessionRes` , `HttpWait` , `Null`
+**Removed types** : `Null`
 
 ## Layer 155
 
@@ -2882,17 +2883,15 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 2022-11-01 , [telegramdesktop/tdesktop@6d215d37](https://raw.githubusercontent.com/telegramdesktop/tdesktop/6d215d3729f0eb968d994951ae939c25f3f03393/Telegram/Resources/tl/api.tl) , compared with layer 147
 
-The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 24 | 3 | 12 |
-| Methods | 15 | 1 | 15 |
-| Types | 6 | 1 |  |
+| Constructors | 18 | 0 | 12 |
+| Methods | 12 | 0 | 15 |
+| Types | 4 | 0 |  |
 
-**Added constructors** : `channelAdminLogEventActionChangeUsernames` , `channelAdminLogEventActionCreateTopic` , `channelAdminLogEventActionDeleteTopic` , `channelAdminLogEventActionEditTopic` , `channelAdminLogEventActionPinTopic` , `channelAdminLogEventActionToggleForum` , `destroy_session_none` , `destroy_session_ok` , `forumTopic` , `forumTopicDeleted` , `http_wait` , `inputNotifyForumTopic` , `inputStickerSetEmojiDefaultTopicIcons` , `messageActionTopicCreate` , `messageActionTopicEdit` , `messages.forumTopics` , `messages.sponsoredMessagesEmpty` , `notifyForumTopic` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `server_DH_params_fail` , `updateChannelPinnedTopic` , `username`
-
-**Removed constructors** : `gzip_packed` , `inputPeerPhotoFileLocationLegacy` , `inputStickerSetThumbLegacy`
+**Added constructors** : `channelAdminLogEventActionChangeUsernames` , `channelAdminLogEventActionCreateTopic` , `channelAdminLogEventActionDeleteTopic` , `channelAdminLogEventActionEditTopic` , `channelAdminLogEventActionPinTopic` , `channelAdminLogEventActionToggleForum` , `forumTopic` , `forumTopicDeleted` , `inputNotifyForumTopic` , `inputStickerSetEmojiDefaultTopicIcons` , `messageActionTopicCreate` , `messageActionTopicEdit` , `messages.forumTopics` , `messages.sponsoredMessagesEmpty` , `notifyForumTopic` , `null` , `updateChannelPinnedTopic` , `username`
 
 **Changed constructors**
 
@@ -2909,9 +2908,7 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `updateUserName` : id `c3f202e0` → `a7848924` , added `usernames:Vector<Username>` , removed `username:string`
 * `user` : id `5d99adee` → `8f97c628` , added `flags2:#` , added `usernames:flags2.0?Vector<Username>`
 
-**Added methods** : `account.reorderUsernames` , `account.toggleUsername` , `channels.createForumTopic` , `channels.deactivateAllUsernames` , `channels.deleteTopicHistory` , `channels.editForumTopic` , `channels.getForumTopics` , `channels.getForumTopicsByID` , `channels.reorderUsernames` , `channels.toggleForum` , `channels.toggleUsername` , `channels.updatePinnedForumTopic` , `destroy_session` , `ping` , `req_pq`
-
-**Removed methods** : `http_wait`
+**Added methods** : `account.reorderUsernames` , `account.toggleUsername` , `channels.createForumTopic` , `channels.deactivateAllUsernames` , `channels.deleteTopicHistory` , `channels.editForumTopic` , `channels.getForumTopics` , `channels.getForumTopicsByID` , `channels.reorderUsernames` , `channels.toggleForum` , `channels.toggleUsername` , `channels.updatePinnedForumTopic`
 
 **Changed methods**
 
@@ -2931,38 +2928,32 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `messages.sendMultiMedia` : id `f803138f` → `b6f11a1c` , added `top_msg_id:flags.9?int`
 * `messages.unpinAllMessages` : id `f025bc8b` → `ee22b9a8` , added `flags:#` , added `top_msg_id:flags.0?int`
 
-**Added types** : `DestroySessionRes` , `ForumTopic` , `HttpWait` , `Null` , `Username` , `messages.ForumTopics`
-
-**Removed types** : `GzipPacked`
+**Added types** : `ForumTopic` , `Null` , `Username` , `messages.ForumTopics`
 
 ## Layer 147
 
 2022-09-26 , [tdlib/td@7ccaaf3b](https://raw.githubusercontent.com/tdlib/td/7ccaaf3b706b03fbafb7daec0d1cb5d595c0aa1b/td/generate/scheme/telegram_api.tl) , compared with layer 146
 
-The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 4 | 7 | 2 |
-| Methods | 1 | 3 | 0 |
-| Types | 2 | 3 |  |
+| Constructors | 1 | 1 | 2 |
+| Methods | 0 | 0 | 0 |
+| Types | 1 | 1 |  |
 
-**Added constructors** : `gzip_packed` , `inputPeerPhotoFileLocationLegacy` , `inputStickerSetThumbLegacy` , `stickerKeyword`
+**Added constructors** : `stickerKeyword`
 
-**Removed constructors** : `destroy_session_none` , `destroy_session_ok` , `http_wait` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `server_DH_params_fail`
+**Removed constructors** : `null`
 
 **Changed constructors**
 
 * `messages.stickerSet` : id `b60a24a6` → `6e153f16` , added `keywords:Vector<StickerKeyword>`
 * `stickerSetFullCovered` : id `1aed5ee5` → `40d13c0e` , added `keywords:Vector<StickerKeyword>`
 
-**Added methods** : `http_wait`
+**Added types** : `StickerKeyword`
 
-**Removed methods** : `destroy_session` , `ping` , `req_pq`
-
-**Added types** : `GzipPacked` , `StickerKeyword`
-
-**Removed types** : `DestroySessionRes` , `HttpWait` , `Null`
+**Removed types** : `Null`
 
 ## Layer 146
 
@@ -3675,17 +3666,17 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 2021-05-24 , [telegramdesktop/tdesktop@b7f6fc9a](https://raw.githubusercontent.com/telegramdesktop/tdesktop/b7f6fc9a2da200780a337b8a0ddcf76ef5ea7409/Telegram/Resources/tl/api.tl) , compared with layer 127
 
-The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 4 | 2 | 9 |
-| Methods | 1 | 1 | 2 |
-| Types | 2 | 2 |  |
+| Constructors | 1 | 1 | 9 |
+| Methods | 0 | 0 | 2 |
+| Types | 1 | 1 |  |
 
-**Added constructors** : `http_wait` , `null` , `p_q_inner_data` , `p_q_inner_data_temp`
+**Added constructors** : `null`
 
-**Removed constructors** : `fileLocationToBeDeprecated` , `gzip_packed`
+**Removed constructors** : `fileLocationToBeDeprecated`
 
 **Changed constructors**
 
@@ -3699,34 +3690,30 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `userProfilePhoto` : id `cc656077` → `82d1f706` , removed `photo_small:FileLocation` , removed `photo_big:FileLocation`
 * `videoSize` : id `e831c556` → `de33b094` , removed `location:FileLocation`
 
-**Added methods** : `req_pq`
-
-**Removed methods** : `http_wait`
-
 **Changed methods**
 
 * `phone.editGroupCallParticipant` : id `d975eb80` → `aec610e4` , added `video_muted:flags.3?Bool` , `muted` from `flags.0?true` to `flags.0?Bool` , parameters reordered
 * `phone.joinGroupCall` : added `video_muted:flags.2?true`
 
-**Added types** : `HttpWait` , `Null`
+**Added types** : `Null`
 
-**Removed types** : `FileLocation` , `GzipPacked`
+**Removed types** : `FileLocation`
 
 ## Layer 127
 
 2021-03-26 , [tdlib/td@26dc0ad9](https://raw.githubusercontent.com/tdlib/td/26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c/td/generate/scheme/telegram_api.tl) , compared with layer 126
 
-The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 4 | 4 | 9 |
-| Methods | 4 | 1 | 5 |
-| Types | 1 | 2 |  |
+| Constructors | 3 | 1 | 9 |
+| Methods | 3 | 0 | 5 |
+| Types | 0 | 1 |  |
 
-**Added constructors** : `botInlineMessageMediaInvoice` , `gzip_packed` , `inputBotInlineMessageMediaInvoice` , `messageActionGroupCallScheduled`
+**Added constructors** : `botInlineMessageMediaInvoice` , `inputBotInlineMessageMediaInvoice` , `messageActionGroupCallScheduled`
 
-**Removed constructors** : `http_wait` , `null` , `p_q_inner_data` , `p_q_inner_data_temp`
+**Removed constructors** : `null`
 
 **Changed constructors**
 
@@ -3740,9 +3727,7 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 * `stickerSet` : id `40e237a8` → `d7df217a` , added `thumb_version:flags.4?int`
 * `userProfilePhoto` : id `69d3ab26` → `cc656077` , added `stripped_thumb:flags.1?bytes`
 
-**Added methods** : `http_wait` , `phone.saveDefaultGroupCallJoinAs` , `phone.startScheduledGroupCall` , `phone.toggleGroupCallStartSubscription`
-
-**Removed methods** : `req_pq`
+**Added methods** : `phone.saveDefaultGroupCallJoinAs` , `phone.startScheduledGroupCall` , `phone.toggleGroupCallStartSubscription`
 
 **Changed methods**
 
@@ -3752,9 +3737,7 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 * `payments.validateRequestedInfo` : id `770a8e74` → `db103170` , added `peer:InputPeer`
 * `phone.createGroupCall` : id `bd3dabe0` → `48cdc6d8` , added `flags:#` , added `title:flags.0?string` , added `schedule_date:flags.1?int`
 
-**Added types** : `GzipPacked`
-
-**Removed types** : `HttpWait` , `Null`
+**Removed types** : `Null`
 
 ## Layer 126
 
@@ -4203,17 +4186,15 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 2020-03-27 , [telegramdesktop/tdesktop@ed715fb8](https://raw.githubusercontent.com/telegramdesktop/tdesktop/ed715fb8100f84ac328e9e022a43869a47da8b8e/Telegram/Resources/tl/api.tl) , compared with layer 110
 
-The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 20 | 1 | 4 |
-| Methods | 7 | 1 | 0 |
-| Types | 10 | 1 |  |
+| Constructors | 17 | 0 | 4 |
+| Methods | 6 | 0 | 0 |
+| Types | 9 | 0 |  |
 
-**Added constructors** : `dialogFilter` , `dialogFilterSuggested` , `http_wait` , `inputMediaDice` , `inputStickerSetDice` , `messageInteractionCounters` , `messageMediaDice` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `stats.broadcastStats` , `statsAbsValueAndPrev` , `statsDateRangeDays` , `statsGraph` , `statsGraphAsync` , `statsGraphError` , `statsPercentValue` , `updateDialogFilter` , `updateDialogFilterOrder` , `updateDialogFilters`
-
-**Removed constructors** : `gzip_packed`
+**Added constructors** : `dialogFilter` , `dialogFilterSuggested` , `inputMediaDice` , `inputStickerSetDice` , `messageInteractionCounters` , `messageMediaDice` , `null` , `stats.broadcastStats` , `statsAbsValueAndPrev` , `statsDateRangeDays` , `statsGraph` , `statsGraphAsync` , `statsGraphError` , `statsPercentValue` , `updateDialogFilter` , `updateDialogFilterOrder` , `updateDialogFilters`
 
 **Changed constructors**
 
@@ -4222,41 +4203,35 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `phoneCallProtocol` : id `a2bb35cb` → `fc878fc8` , added `library_versions:Vector<string>`
 * `webPageNotModified` : id `85849473` → `7311ca11` , added `flags:#` , added `cached_page_views:flags.0?int`
 
-**Added methods** : `messages.getDialogFilters` , `messages.getSuggestedDialogFilters` , `messages.updateDialogFilter` , `messages.updateDialogFiltersOrder` , `req_pq` , `stats.getBroadcastStats` , `stats.loadAsyncGraph`
+**Added methods** : `messages.getDialogFilters` , `messages.getSuggestedDialogFilters` , `messages.updateDialogFilter` , `messages.updateDialogFiltersOrder` , `stats.getBroadcastStats` , `stats.loadAsyncGraph`
 
-**Removed methods** : `http_wait`
-
-**Added types** : `DialogFilter` , `DialogFilterSuggested` , `HttpWait` , `MessageInteractionCounters` , `Null` , `StatsAbsValueAndPrev` , `StatsDateRangeDays` , `StatsGraph` , `StatsPercentValue` , `stats.BroadcastStats`
-
-**Removed types** : `GzipPacked`
+**Added types** : `DialogFilter` , `DialogFilterSuggested` , `MessageInteractionCounters` , `Null` , `StatsAbsValueAndPrev` , `StatsDateRangeDays` , `StatsGraph` , `StatsPercentValue` , `stats.BroadcastStats`
 
 ## Layer 110
 
 2020-02-13 , [tdlib/td@30eaa49f](https://raw.githubusercontent.com/tdlib/td/30eaa49ffdbe03c1d0a788cbb7ecdd991d04b50f/td/generate/scheme/telegram_api.tl) , compared with layer 109
 
-The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 5 | 4 | 0 |
-| Methods | 3 | 1 | 1 |
-| Types | 3 | 2 |  |
+| Constructors | 4 | 1 | 0 |
+| Methods | 2 | 0 | 1 |
+| Types | 2 | 1 |  |
 
-**Added constructors** : `bankCardOpenUrl` , `gzip_packed` , `messageEntityBankCard` , `payments.bankCardData` , `peerSelfLocated`
+**Added constructors** : `bankCardOpenUrl` , `messageEntityBankCard` , `payments.bankCardData` , `peerSelfLocated`
 
-**Removed constructors** : `http_wait` , `null` , `p_q_inner_data` , `p_q_inner_data_temp`
+**Removed constructors** : `null`
 
-**Added methods** : `http_wait` , `messages.toggleStickerSets` , `payments.getBankCardData`
-
-**Removed methods** : `req_pq`
+**Added methods** : `messages.toggleStickerSets` , `payments.getBankCardData`
 
 **Changed methods**
 
 * `contacts.getLocated` : id `0a356056` → `d348bc44` , added `flags:#` , added `background:flags.1?true` , added `self_expires:flags.0?int`
 
-**Added types** : `BankCardOpenUrl` , `GzipPacked` , `payments.BankCardData`
+**Added types** : `BankCardOpenUrl` , `payments.BankCardData`
 
-**Removed types** : `HttpWait` , `Null`
+**Removed types** : `Null`
 
 ## Layer 109
 
@@ -4445,17 +4420,17 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 2019-06-21 , [telegramdesktop/tdesktop@14b82698](https://raw.githubusercontent.com/telegramdesktop/tdesktop/14b82698f8b17ae7ca2ae8c87c618cf06791fbdf/Telegram/Resources/scheme.tl) , compared with layer 101
 
-The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 12 | 9 | 5 |
-| Methods | 8 | 5 | 4 |
-| Types | 5 | 6 |  |
+| Constructors | 12 | 7 | 5 |
+| Methods | 8 | 4 | 4 |
+| Types | 5 | 4 |  |
 
 **Added constructors** : `auth.checkedPhone` , `channelAdminLogEventActionChangeLocation` , `channelLocation` , `channelLocationEmpty` , `http_wait` , `inputReportReasonGeoIrrelevant` , `null` , `p_q_inner_data` , `p_q_inner_data_temp` , `peerLocated` , `updatePeerLocated` , `updatePeerSettings`
 
-**Removed constructors** : `bind_auth_key_inner` , `contactLinkContact` , `contactLinkNone` , `contactLinkUnknown` , `contacts.link` , `gzip_packed` , `updateContactLink` , `wallet.liteResponse` , `wallet.secretSalt`
+**Removed constructors** : `contactLinkContact` , `contactLinkNone` , `contactLinkUnknown` , `contacts.link` , `updateContactLink` , `wallet.liteResponse` , `wallet.secretSalt`
 
 **Changed constructors**
 
@@ -4467,7 +4442,7 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 
 **Added methods** : `channels.editCreator` , `channels.editLocation` , `contacts.acceptContact` , `contacts.addContact` , `contacts.getLocated` , `contest.saveDeveloperInfo` , `messages.hidePeerSettingsBar` , `req_pq`
 
-**Removed methods** : `contacts.deleteContact` , `http_wait` , `messages.hideReportSpam` , `wallet.getKeySecretSalt` , `wallet.sendLiteRequest`
+**Removed methods** : `contacts.deleteContact` , `messages.hideReportSpam` , `wallet.getKeySecretSalt` , `wallet.sendLiteRequest`
 
 **Changed methods**
 
@@ -4478,21 +4453,21 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 
 **Added types** : `ChannelLocation` , `HttpWait` , `Null` , `PeerLocated` , `auth.CheckedPhone`
 
-**Removed types** : `BindAuthKeyInner` , `ContactLink` , `GzipPacked` , `contacts.Link` , `wallet.KeySecretSalt` , `wallet.LiteResponse`
+**Removed types** : `ContactLink` , `contacts.Link` , `wallet.KeySecretSalt` , `wallet.LiteResponse`
 
 ## Layer 101
 
 2019-09-19 , [tdlib/td@87d875ca](https://raw.githubusercontent.com/tdlib/td/87d875ca81078313888dbe2854bfb486e0d0301e/td/generate/scheme/telegram_api.tl) , compared with layer 100
 
-The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , a few of the differences are specific to the client and not to the layer
+The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/td ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 7 | 5 | 3 |
-| Methods | 3 | 3 | 0 |
-| Types | 4 | 3 |  |
+| Constructors | 5 | 5 | 3 |
+| Methods | 2 | 3 | 0 |
+| Types | 2 | 3 |  |
 
-**Added constructors** : `bind_auth_key_inner` , `gzip_packed` , `messageEntityBlockquote` , `messageEntityStrike` , `messageEntityUnderline` , `wallet.liteResponse` , `wallet.secretSalt`
+**Added constructors** : `messageEntityBlockquote` , `messageEntityStrike` , `messageEntityUnderline` , `wallet.liteResponse` , `wallet.secretSalt`
 
 **Removed constructors** : `auth.checkedPhone` , `http_wait` , `null` , `p_q_inner_data` , `p_q_inner_data_temp`
 
@@ -4502,11 +4477,11 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 * `message` : removed `from_scheduled:flags.18?true`
 * `stickerSet` : added `animated:flags.5?true`
 
-**Added methods** : `http_wait` , `wallet.getKeySecretSalt` , `wallet.sendLiteRequest`
+**Added methods** : `wallet.getKeySecretSalt` , `wallet.sendLiteRequest`
 
 **Removed methods** : `channels.getBroadcastsForDiscussion` , `contest.saveDeveloperInfo` , `req_pq`
 
-**Added types** : `BindAuthKeyInner` , `GzipPacked` , `wallet.KeySecretSalt` , `wallet.LiteResponse`
+**Added types** : `wallet.KeySecretSalt` , `wallet.LiteResponse`
 
 **Removed types** : `HttpWait` , `Null` , `auth.CheckedPhone`
 

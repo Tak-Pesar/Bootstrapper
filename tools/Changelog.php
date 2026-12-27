@@ -68,6 +68,7 @@ final class Changelog {
 		foreach($this->archive->layers() as $layer => $snapshot):
 			$after = self::declarations($snapshot->contents());
 			$main = $snapshot->metadata['files'][0];
+			$mixed = (is_null($previous) === false and $previous->repository !== $snapshot->repository);
 			$entries []= array(
 				'layer'=>$layer,
 				'previous'=>$previous?->layer,
@@ -76,7 +77,7 @@ final class Changelog {
 				'path'=>$snapshot->path,
 				'source'=>array('repository'=>$snapshot->repository,'path'=>$main['path'],'commit'=>$main['commit'],'url'=>$main['url']),
 				'files'=>$snapshot->names(),
-				'changes'=>self::compare($before,$after)
+				'changes'=>$mixed ? self::compare(self::scope($previous,$before,$snapshot),self::scope($snapshot,$after,$previous)) : self::compare($before,$after)
 			);
 			$previous = $snapshot;
 			$before = $after;
@@ -115,6 +116,20 @@ final class Changelog {
 	public function current() : bool {
 		$data = $this->build();
 		return @file_get_contents($this->archive->root.DIRECTORY_SEPARATOR.'changelog.json') === Archive::encode($data) and @file_get_contents($this->archive->root.DIRECTORY_SEPARATOR.'CHANGELOG.md') === $this->markdown($data);
+	}
+	static private function api(Snapshot $snapshot) : array {
+		$content = $snapshot->main();
+		$primary = Origin::all()[$snapshot->repository]->primary;
+		$position = $primary ? false : strrpos($content,'---types---');
+		return self::declarations(array(current($snapshot->names())=>$position === false ? $content : substr($content,$position)));
+	}
+	static private function scope(Snapshot $snapshot,array $all,Snapshot $other) : array {
+		$own = self::api($snapshot);
+		$wanted = self::api($other);
+		foreach(array_keys(self::KINDS) as $kind):
+			$own[$kind] += array_intersect_key($all[$kind],$wanted[$kind]);
+		endforeach;
+		return $own;
 	}
 	static private function normal(string $text) : string {
 		return trim(preg_replace('~\s+~',chr(32),$text));
@@ -190,7 +205,7 @@ final class Changelog {
 		endif;
 		$lines []= $line;
 		if(is_null($previous) === false and $previous['source']['repository'] !== $entry['source']['repository']):
-			array_push($lines,strval(null),'The two layers come from different sources ( '.$previous['source']['repository'].' and '.$entry['source']['repository'].' ) , a few of the differences are specific to the client and not to the layer');
+			array_push($lines,strval(null),'The two layers come from different sources ( '.$previous['source']['repository'].' and '.$entry['source']['repository'].' ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer');
 		endif;
 		return $lines;
 	}

@@ -4,6 +4,8 @@ declare(strict_types = 1);
 
 namespace Tak\Liveproto\Tests;
 
+use Tak\Liveproto\Compiler\Parser;
+
 use Tak\Liveproto\Compiler\SyntaxError;
 
 use Tak\Liveproto\Tools\Archive;
@@ -17,10 +19,6 @@ use Tak\Liveproto\Tools\Release;
 use Tak\Liveproto\Tools\Snapshot;
 
 use Tak\Liveproto\Tools\Sync;
-
-foreach(array('Git','Origin','Miner','Snapshot','Archive','Changelog','Release','Sync') as $class):
-	require_once dirname(__DIR__).DIRECTORY_SEPARATOR.'tools'.DIRECTORY_SEPARATOR.$class.'.php';
-endforeach;
 
 function snapshot(int $layer,array $contents,string $repository = 'telegramdesktop/tdesktop') : array {
 	$files = array();
@@ -182,6 +180,39 @@ test('release : only a newer layer that passes the compiler is installed',functi
 	same($layer + 1,new Release(new Archive($root.DIRECTORY_SEPARATOR.'none'),$root)->layer());
 });
 
+test('release : a layer of TDLib is installed after the core types of the installed schema',function() : void {
+	$root = Suite::folder().DIRECTORY_SEPARATOR.'derived';
+	$target = $root.DIRECTORY_SEPARATOR.'src'.DIRECTORY_SEPARATOR.'Tl'.DIRECTORY_SEPARATOR.'api.tl';
+	mkdir(dirname($target),0777,true);
+	$installed = file_get_contents(dirname(__DIR__).DIRECTORY_SEPARATOR.'src'.DIRECTORY_SEPARATOR.'Tl'.DIRECTORY_SEPARATOR.'api.tl');
+	file_put_contents($target,$installed);
+	$layer = Parser::fromString($installed,'api.tl')->layer;
+	$real = new Archive()->layers()[194];
+	same('tdlib/td',$real->repository);
+	$old = new Release(new Archive(),$root)->content($real,$installed);
+	truthy(str_starts_with($old,Release::header().'boolFalse#bc799737 = Bool;') and str_ends_with($old,chr(10).chr(10).'// LAYER 194'.chr(10)));
+	same(array(194,false,false),array(Parser::fromString($old,'api.tl')->layer,str_contains($old,'ipPort#'),str_contains($old,'test.useConfigSimple')));
+	$first = strtok(Release::body($real->main(),194),chr(10));
+	$position = strpos($installed,chr(10).$first.chr(10)) + 1;
+	$core = substr($installed,0,$position);
+	$rest = trim(preg_replace('~^// LAYER \d+\s*$~m',strval(null),substr($installed,$position)));
+	$body = substr_replace($rest,chr(10).'fresh#0badc0de value:int = Fresh;'.chr(10),strpos($rest,chr(10).'---functions---'),0);
+	$library = 'int ? = Int;'.chr(10).'ipPort#d433ad73 ipv4:int port:int = IpPort;'.chr(10).chr(10).'---functions---'.chr(10).chr(10).'test.useConfigSimple = help.ConfigSimple;'.chr(10).chr(10).'---types---'.chr(10).chr(10);
+	$attempt = function(string $content) use($root,$layer) : array {
+		$archive = new Archive($root.DIRECTORY_SEPARATOR.bin2hex(random_bytes(3)).DIRECTORY_SEPARATOR.'schemas');
+		$archive->store(...snapshot($layer + 1,array('telegram_api.tl'=>$content),'tdlib/td'));
+		return new Release($archive,$root)->apply();
+	};
+	throws(\RuntimeException::class,fn() : array => $attempt('boolFalse#bc799737 = Bool;'.chr(10)),'no types section');
+	throws(\RuntimeException::class,fn() : array => $attempt($library.'unknown#00000001 = Unknown;'.chr(10)),'does not continue the core types');
+	throws(\Exception::class,fn() : array => $attempt($library.str_replace('fresh#0badc0de value:int','fresh#0badc0de value:Missing',$body).chr(10)),'Missing');
+	same($installed,file_get_contents($target));
+	$result = $attempt($library.$body.chr(10));
+	same(array(true,$layer + 1,$layer),array($result['changed'],$result['layer'],$result['from']));
+	same($core.$body.chr(10).chr(10).'// LAYER '.($layer + 1).chr(10),file_get_contents($target));
+	same(false,$attempt($library.$body.chr(10))['changed']);
+});
+
 test('release : the notes walk through every layer between two schemas',function() : void {
 	$archive = new Archive();
 	$release = new Release($archive);
@@ -195,7 +226,7 @@ test('release : the notes walk through every layer between two schemas',function
 	same('## '.$last->label().chr(10),substr($release->notes(Release::prepare($last->main()),Release::prepare($last->main())),0,strlen($last->label()) + 4));
 });
 
-test('sync : new layers , revisions and gaps are archived exactly once',function() : void {
+test('sync : new layers , revisions , gaps and layers that TDLib has first are archived exactly once',function() : void {
 	$api = 'Telegram/SourceFiles/mtproto/scheme/api.tl';
 	$mtproto = 'Telegram/SourceFiles/mtproto/scheme/mtproto.tl';
 	$schema = fn(int $layer,string ...$lines) : string => implode(chr(10),array('boolFalse#bc799737 = Bool;',...$lines)).chr(10).chr(10).'// LAYER '.$layer.chr(10);
@@ -223,10 +254,22 @@ test('sync : new layers , revisions and gaps are archived exactly once',function
 	same(array(),$sync());
 	same(false,array_key_exists(302,$archive->layers()));
 	push($library,array('td/telegram/Version.h'=>'constexpr int32 MTPROTO_LAYER = 304;','td/generate/scheme/telegram_api.tl'=>'boolFalse#bc799737 = Bool;'.chr(10).'five#00000005 = Five;'.chr(10)),'layer 304');
-	same(array('schemas/layers/302'),$sync());
+	same(array('schemas/layers/302','schemas/layers/304'),$sync());
 	same(array(),$sync());
 	same(array('tdlib/td','MTPROTO_LAYER = 302',array('telegram_api.tl')),array($archive->layers()[302]->repository,$archive->layers()[302]->metadata['evidence']['match'],$archive->layers()[302]->names()));
-	same(array(300,301,302,303),array_keys($archive->layers()));
+	same(array(304,'tdlib/td'),array($archive->latest()->layer,$archive->latest()->repository));
+	same(303,$archive->latest('telegramdesktop/tdesktop')->layer);
+	push($library,array('td/generate/scheme/telegram_api.tl'=>'boolFalse#bc799737 = Bool;'.chr(10).'five#00000005 = Five;'.chr(10).'six#00000006 = Six;'.chr(10)),'on layer 304');
+	same(array('schemas/layers/304/revisions/2'),$sync());
+	same(array(),$sync());
+	push($desktop,array($api=>$schema(304,'five#00000005 = Five;')),'layer 304');
+	same(array('schemas/layers/304/revisions/3'),$sync());
+	same(array(),$sync());
+	same(array('telegramdesktop/tdesktop',3,$schema(304,'five#00000005 = Five;')),array($archive->latest()->repository,$archive->latest()->revision,$archive->latest()->main()));
+	same(array('tdlib/td','tdlib/td','telegramdesktop/tdesktop'),array_map(fn(Snapshot $snapshot) : string => $snapshot->repository,$archive->history(304)));
+	push($library,array('td/generate/scheme/telegram_api.tl'=>'boolFalse#bc799737 = Bool;'.chr(10).'seven#00000007 = Seven;'.chr(10)),'on layer 304');
+	same(array(),$sync());
+	same(array(300,301,302,303,304),array_keys($archive->layers()));
 	push($desktop,array($api=>'broken#zz = ;'.chr(10).'// LAYER 305'.chr(10)),'layer 305');
 	$broken = new Sync($archive,array('telegramdesktop/tdesktop'=>$desktop->folder,'tdlib/td'=>$library->folder));
 	same(array(),$broken->run());
@@ -235,10 +278,10 @@ test('sync : new layers , revisions and gaps are archived exactly once',function
 	push($desktop,array($api=>$schema(305,'six#00000006 = Six;')),'on layer 305');
 	same(array('schemas/layers/305'),$sync());
 	same(array(),$sync());
-	same(array(300,301,302,303,305),array_keys($archive->layers()));
+	same(array(300,301,302,303,304,305),array_keys($archive->layers()));
 	same(305,$archive->latest('telegramdesktop/tdesktop')->layer);
 	same(array(),$archive->verify());
-	same(6,count($archive->index()['layers']));
+	same(9,count($archive->index()['layers']));
 });
 
 ?>

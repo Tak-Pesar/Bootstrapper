@@ -1,7 +1,7 @@
 {
 	"version": 1,
-	"latest": 237,
-	"count": 207,
+	"latest": 238,
+	"count": 208,
 	"missing": [
 		1,
 		2,
@@ -2442,6 +2442,18 @@
 			"files": {
 				"api.tl": "8d4e3e6ff6ab3c1ff76673d61b8c8d7070d99b62400c0d72a3954a742cdcdf63",
 				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 238,
+			"revision": 1,
+			"path": "schemas/layers/238",
+			"repository": "tdlib/td",
+			"commit": "48b4c4b1aaa24244f6a1795a39c9d33c2e73b06b",
+			"date": "2026-12-09T15:51:35+03:00",
+			"files": {
+				"telegram_api.tl": "77499b25fdd2ea849641e3fa208ec14077357353a4d0076692b6717ae6aed34c",
+				"mtproto_api.tl": "bde4942be06dc112dfc655e2a8aa5163a4e3aa0d859d7840cfc76ec3a00654c4"
 			}
 		}
 	]

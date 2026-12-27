@@ -25,6 +25,11 @@ final class Release {
 	static public function prepare(string $content) : string {
 		return preg_match('~^\s*---types---~',$content) === 1 ? $content : self::header().$content;
 	}
+	static public function body(string $content,int $layer) : string {
+		$position = strrpos($content,trim(self::header()));
+		$position === false and throw new \RuntimeException('Layer '.$layer.' has no types section');
+		return trim(substr($content,$position + strlen(trim(self::header())))).str_repeat(chr(10),2).'// LAYER '.$layer.chr(10);
+	}
 	static public function versions(array $tags) : array {
 		$versions = array();
 		foreach($tags as $tag):
@@ -45,10 +50,19 @@ final class Release {
 	public function layer() : ? int {
 		return Parser::fromString(strval(file_get_contents($this->target())),'api.tl')->layer;
 	}
+	public function content(Snapshot $snapshot,string $current) : string {
+		if($snapshot->repository === $this->origin->repository):
+			return self::prepare($snapshot->main());
+		endif;
+		$body = self::body($snapshot->main(),$snapshot->layer);
+		$position = strpos($current,chr(10).strtok($body,chr(10)).chr(10));
+		$position === false and throw new \RuntimeException($snapshot->label().' of '.$snapshot->repository.' does not continue the core types of the installed schema');
+		return substr($current,0,$position + 1).$body;
+	}
 	public function apply() : array {
-		$snapshot = $this->archive->latest($this->origin->repository) ?? throw new \RuntimeException('The archive has no layer of '.$this->origin->repository);
-		$content = self::prepare($snapshot->main());
+		$snapshot = $this->archive->latest() ?? throw new \RuntimeException('The archive has no layer');
 		$current = is_file($this->target()) ? strval(file_get_contents($this->target())) : strval(null);
+		$content = $this->content($snapshot,$current);
 		$before = strlen($current) > 0 ? Parser::fromString($current,'api.tl')->layer : null;
 		if($content === $current):
 			return array('changed'=>false,'layer'=>$snapshot->layer,'from'=>$before,'snapshot'=>$snapshot);
@@ -122,7 +136,7 @@ final class Release {
 	}
 	private function find(string $content) : ? Snapshot {
 		$hash = hash('sha256',str_starts_with($content,self::header()) ? substr($content,strlen(self::header())) : $content);
-		return array_find(array_reverse($this->archive->snapshots()),fn(Snapshot $snapshot) : bool => $snapshot->metadata['files'][0]['sha256'] === $hash);
+		return array_find(array_reverse($this->archive->snapshots()),fn(Snapshot $snapshot) : bool => $snapshot->repository === $this->origin->repository ? $snapshot->metadata['files'][0]['sha256'] === $hash : (str_contains($snapshot->main(),trim(self::header())) and str_ends_with($content,chr(10).self::body($snapshot->main(),$snapshot->layer))));
 	}
 }
 

@@ -45,6 +45,9 @@ jobs:
           extensions: mbstring, gmp
           coverage: none
 
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
       - name: Verify archive
         run: php tools/run.php verify --base=origin/${{ github.base_ref }}
 
@@ -74,6 +77,9 @@ jobs:
           php-version: ${{ env.PHP_VERSION }}
           extensions: mbstring, gmp
           coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
 
       - name: Check official sources
         id: sync
@@ -115,11 +121,9 @@ jobs:
       - name: Build documentation
         if: steps.changes.outputs.changed == 'true'
         run: |
-          if [ -f docs/composer.json ]; then
-            composer install --prefer-dist --no-progress --working-dir=docs
-          fi
+          php docs/fetch.php --quiet || echo "::warning::The descriptions were not refreshed"
           php docs/render.php
-          rm -rf docs/vendor docs/composer.lock tests/vendor tests/composer.lock
+          rm -rf tests/vendor tests/composer.lock
 
       - name: Verify result
         if: steps.changes.outputs.changed == 'true'
@@ -200,6 +204,7 @@ jobs:
           REJECTED: ${{ steps.sync.outputs.rejected }}
           INSTALLED: ${{ steps.apply.outputs.changed }}
           LABEL: ${{ steps.apply.outputs.label }}
+          SOURCE: ${{ steps.apply.outputs.source }}
           PENDING: ${{ steps.plan.outputs.pending }}
           VERSION: ${{ steps.plan.outputs.version }}
         run: |
@@ -208,7 +213,7 @@ jobs:
             echo "|---|---|"
             echo "| Archived | ${ADDED:-nothing} |"
             echo "| Rejected | ${REJECTED:-nothing} |"
-            echo "| Installed | ${LABEL:-unknown} ( changed : ${INSTALLED:-unknown} ) |"
+            echo "| Installed | ${LABEL:-unknown} of ${SOURCE:-unknown} ( changed : ${INSTALLED:-unknown} ) |"
             echo "| Version | ${VERSION:-unknown} ( new : ${PENDING:-unknown} ) |"
             echo "| Published | $PUBLISH |"
           } >> "$GITHUB_STEP_SUMMARY"
