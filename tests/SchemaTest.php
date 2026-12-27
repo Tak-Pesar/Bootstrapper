@@ -141,6 +141,7 @@ test('schema : shares the fields of every descriptor',function() : void {
 });
 
 test('schema : drops the descriptors that were not used between two sweeps',function() : void {
+	runtime();
 	Suite::schema();
 	same(0,Schema::loaded());
 	$peer = Schema::id(0xdde8a54c);
@@ -168,6 +169,7 @@ test('schema : drops the descriptors that were not used between two sweeps',func
 });
 
 test('schema : descriptors outlive a reload of their schema',function() : void {
+	runtime();
 	Suite::schema();
 	$send = Schema::method('messages.sendMessage');
 	$peer = Schema::create('inputPeerUser',array('user_id'=>5,'access_hash'=>6));
@@ -184,6 +186,7 @@ test('schema : descriptors outlive a reload of their schema',function() : void {
 });
 
 test('schema : creates generic objects',function() : void {
+	runtime();
 	Suite::schema();
 	$peer = Schema::create('inputPeerUser',array('user_id'=>5,'access_hash'=>6));
 	truthy($peer instanceof TLObject);

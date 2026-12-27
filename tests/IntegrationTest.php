@@ -29,6 +29,7 @@ function message() : Instance {
 }
 
 test('integration : the binary reader returns generic objects',function() : void {
+	runtime();
 	Suite::schema();
 	$message = message();
 	$peer = Schema::create('inputPeerUser',array('user_id'=>5,'access_hash'=>-6));
@@ -48,6 +49,7 @@ test('integration : the binary reader returns generic objects',function() : void
 });
 
 test('integration : constructors resolve through the schema',function() : void {
+	runtime();
 	Suite::schema();
 	same(array('inputPeerUser','messages.sendMessage'),array(Schema::id(0xdde8a54c)->create()->getClass(),Schema::id(0xfef48f62)->create()->getClass()));
 	$message = message();
@@ -67,6 +69,7 @@ test('integration : constructors resolve through the schema',function() : void {
 });
 
 test('integration : requests resolve their constructors by name',function() : void {
+	runtime();
 	Suite::schema();
 	$names = array('messages.sendMessage'=>'messages.sendMessage','functions.auth.bindTempAuthKey'=>'auth.bindTempAuthKey','functions.getFutureSalts'=>'getFutureSalts','types.msgsAck'=>'msgsAck','Functions.Messages.GetMessages'=>'messages.getMessages','ping'=>'ping','inputPeerSelf'=>'inputPeerSelf','types.updates.state'=>'updates.state','functions.updates.getState'=>'updates.getState');
 	foreach($names as $name => $expected):
@@ -89,6 +92,7 @@ test('integration : requests resolve their constructors by name',function() : vo
 });
 
 test('integration : the memory cleanup releases cycles and unused descriptors',function() : void {
+	runtime();
 	Suite::schema();
 	iterator_to_array(Schema::all(),false);
 	Memory::cleanup(true);

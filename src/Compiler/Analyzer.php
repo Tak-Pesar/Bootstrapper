@@ -16,8 +16,10 @@ use Tak\Liveproto\Tl\Opcode;
 
 final class Analyzer {
 	private array $problems = array();
+	private array $notices = array();
 	private array $types = array();
 	private array $constructors = array();
+	private array $aliases = array();
 	private array $natives = array();
 
 	static public function check(Document ...$documents) : Program {
@@ -29,20 +31,18 @@ final class Analyzer {
 			$signature .= chr(32).$name.chr(58).self::canonical($type);
 		endforeach;
 		foreach($declaration->parameters as $parameter):
-			if($parameter->isPlain()):
-				if(is_null($parameter->flag)):
-					$signature .= chr(32).$parameter->name.chr(58).self::canonical($parameter->type);
-				elseif($parameter->type->name !== 'true'):
-					$signature .= chr(32).$parameter->name.chr(58).$parameter->flag.chr(46).$parameter->bit.chr(63).self::canonical($parameter->type);
-				endif;
-			else:
-				$signature .= chr(32).$parameter->text;
+			if($parameter->isPlain() === false):
+				$signature .= chr(32).$parameter->format();
+			elseif(is_null($parameter->flag)):
+				$signature .= chr(32).$parameter->name.chr(58).self::canonical($parameter->type,true);
+			elseif($parameter->type->name !== 'true'):
+				$signature .= chr(32).$parameter->name.chr(58).$parameter->flag.chr(46).$parameter->bit.chr(63).self::canonical($parameter->type,true);
 			endif;
 		endforeach;
 		return crc32($signature.' = '.self::canonical($declaration->result));
 	}
-	static private function canonical(Type $type) : string {
-		$text = ($type->bang ? chr(33) : strval(null)).($type->bare ? chr(37) : strval(null)).($type->name === 'bytes' ? 'string' : $type->name);
+	static private function canonical(Type $type,bool $direct = false) : string {
+		$text = ($type->bang ? chr(33) : strval(null)).($type->bare ? chr(37) : strval(null)).(($direct and $type->name === 'bytes') ? 'string' : $type->name);
 		foreach($type->arguments as $argument):
 			$text .= chr(32).self::canonical($argument);
 		endforeach;
@@ -52,6 +52,11 @@ final class Analyzer {
 		$combinators = array();
 		$sources = array();
 		foreach($documents as $document):
+			if(in_array($document->source,array_column($sources,0),true)):
+				$this->problem('Duplicate source '.$this->quote($document->source),$document->source,1,1);
+			elseif(intval($document->layer) > 0xffffffff):
+				$this->problem('Layer '.$document->layer.' is out of range',$document->source,1,1);
+			endif;
 			$sources []= array($document->source,intval($document->layer));
 			$seen = array();
 			foreach($document->declarations as $declaration):
@@ -68,18 +73,22 @@ final class Analyzer {
 		if(empty($this->problems) === false):
 			throw new SemanticError($this->problems);
 		endif;
-		return new Program($combinators,$sources);
+		return new Program($combinators,$sources,$this->notices);
 	}
 	private function declare(Document $document,Declaration $declaration,array & $seen) : Combinator {
 		$kind = $declaration->function ? 'function' : 'constructor';
 		$alias = Combinator::alias($declaration->name,$declaration->function);
 		$id = $declaration->id ?? self::crc($declaration);
-		$combinator = new Combinator($id,$alias,$declaration->name,$declaration->result->text,$declaration->function,intval($declaration->layer),$document->source,$declaration);
+		$combinator = new Combinator($id,$alias,$declaration->name,$declaration->result->format(),$declaration->function,intval($declaration->layer),$document->source,$declaration);
 		foreach($declaration->variables as $name => $type):
+			$combinator->variables[$name] = true;
 			if($type->name !== 'Type' or empty($type->arguments) === false):
 				$this->problem('Type variable '.$this->quote($name).' of '.$this->quote($declaration->name).' must be declared as '.$this->quote($name.':Type'),$document->source,$type->line,$type->column);
 			endif;
 		endforeach;
+		if($combinator->layer > 0xffff):
+			$this->problem('Layer '.$combinator->layer.' of '.$this->quote($declaration->name).' is out of range , expected 0 to 65535',$document->source,$declaration->line,$declaration->column);
+		endif;
 		$key = $kind.chr(32).$combinator->layer.chr(32).strtolower($alias);
 		if(array_key_exists($key,$seen)):
 			$this->problem('Duplicate '.$kind.chr(32).$this->quote($declaration->name).' , first declared on line '.$seen[$key]->declaration->line,$document->source,$declaration->line,$declaration->column);
@@ -93,27 +102,41 @@ final class Analyzer {
 		endif;
 		if($declaration->function === false):
 			$result = $declaration->result;
-			if(array_key_exists($result->name,$declaration->variables) or $result->isBare() or empty($result->arguments) === false):
+			if(array_key_exists($result->name,$combinator->variables) or $result->isBare() or empty($result->arguments) === false):
 				$this->problem('Constructor '.$this->quote($declaration->name).' must result in a boxed type , '.$this->quote($result->text).' given',$document->source,$result->line,$result->column);
 			else:
 				$this->types[$document->source][$result->name] []= $combinator;
 				$this->constructors[$document->source][$declaration->name] = $combinator;
+				$this->aliases[$document->source][strtolower($alias)] = $combinator;
 			endif;
 		endif;
 		return $combinator;
 	}
 	private function native(Document $document,Declaration $declaration) : void {
-		if(array_all($declaration->parameters,fn(Parameter $parameter) : bool => is_null($parameter->name))):
+		$repetition = array_find($declaration->parameters,fn(Parameter $parameter) : bool => is_null($parameter->name) === false and is_null($parameter->group) === false);
+		$nameless = array_find($declaration->parameters,fn(Parameter $parameter) : bool => is_null($parameter->name) and is_null($parameter->type) === false and $parameter->type->isNat() === false);
+		if(is_null($repetition) === false):
+			$this->problem('Malformed declaration '.$this->quote($declaration->name).' , the repetition '.$this->quote($repetition->name).' is only supported in builtin declarations',$document->source,$repetition->line,$repetition->column);
+		elseif(array_any($declaration->parameters,fn(Parameter $parameter) : bool => is_null($parameter->name) === false)):
+			$this->problem('Malformed declaration '.$this->quote($declaration->name).' , named and anonymous parameters can not be mixed',$document->source,$declaration->line,$declaration->column);
+		elseif(is_null($nameless) === false):
+			$this->problem('Malformed declaration '.$this->quote($declaration->name).' , the parameter '.$this->quote($nameless->format()).' has no name',$document->source,$nameless->line,$nameless->column);
+		else:
 			$this->natives[$declaration->name] = true;
 			$this->natives[$declaration->result->name] = true;
-		else:
-			$this->problem('Malformed declaration '.$this->quote($declaration->name).' , named and anonymous parameters can not be mixed',$document->source,$declaration->line,$declaration->column);
 		endif;
 	}
 	private function resolve(Combinator $combinator) : void {
 		$declaration = $combinator->declaration;
 		$slots = array();
 		$names = array();
+		foreach($declaration->parameters as $parameter):
+			$type = $parameter->type;
+			if($type->bang and empty($type->arguments) and array_key_exists($type->name,$combinator->variables) === false and $this->known($type->name,$combinator) === false):
+				$combinator->variables[$type->name] = true;
+				$this->notice('Type variable '.$this->quote($type->name).' of '.$this->quote($declaration->name).' is not declared , '.$this->quote(chr(123).$type->name.':Type'.chr(125)).' is assumed',$combinator->source,$type->line,$type->column);
+			endif;
+		endforeach;
 		foreach($declaration->parameters as $parameter):
 			if(array_key_exists($parameter->name,$names)):
 				$this->problem('Duplicate parameter '.$this->quote($parameter->name).' in '.$this->quote($declaration->name),$combinator->source,$parameter->line,$parameter->column);
@@ -125,7 +148,7 @@ final class Analyzer {
 					$this->problem('Flags field '.$this->quote($parameter->name).' of '.$this->quote($declaration->name).' can not be conditional',$combinator->source,$parameter->line,$parameter->column);
 				endif;
 				$slots[$parameter->name] = count($slots);
-				$combinator->fields []= new Field($parameter->name,$parameter->text,array(Opcode::FLAGS,$slots[$parameter->name]));
+				$combinator->fields []= new Field($parameter->name,$parameter->format(false),array(Opcode::FLAGS,$slots[$parameter->name]));
 				continue;
 			endif;
 			$slot = null;
@@ -145,7 +168,7 @@ final class Analyzer {
 			if($code[false] === Opcode::TRUE and is_null($slot)):
 				$this->problem('Parameter '.$this->quote($parameter->name).' of '.$this->quote($declaration->name).' has type '.$this->quote('true').' which must be conditional',$combinator->source,$parameter->line,$parameter->column);
 			endif;
-			$combinator->fields []= new Field($parameter->name,$parameter->text,$code,$slot,$parameter->bit);
+			$combinator->fields []= new Field($parameter->name,$parameter->format(false),$code,$slot,$parameter->bit);
 		endforeach;
 		if($declaration->function):
 			$combinator->result = $this->type($declaration->result,$combinator);
@@ -159,7 +182,7 @@ final class Analyzer {
 		$name = $type->name;
 		if($type->isNat()):
 			$this->problem('Type '.$this->quote($name).' can only be used as a parameter type',$combinator->source,$type->line,$type->column);
-		elseif(array_key_exists($name,$declaration->variables)):
+		elseif(array_key_exists($name,$combinator->variables)):
 			if(empty($type->arguments) === false):
 				$this->problem('Type variable '.$this->quote($name).' does not accept arguments',$combinator->source,$type->line,$type->column);
 			endif;
@@ -187,14 +210,23 @@ final class Analyzer {
 			endif;
 		elseif($found = $this->lookup($this->constructors,$name,$combinator)):
 			return array(Opcode::BARE,$found->id);
+		elseif($found = $this->lookup($this->aliases,$name,$combinator,true)):
+			$this->notice('Bare type '.$this->quote($type->text).' in '.$this->quote($declaration->name).' is resolved to the constructor '.$this->quote($found->predicate),$combinator->source,$type->line,$type->column);
+			return array(Opcode::BARE,$found->id);
 		else:
 			$this->problem((array_key_exists($name,$this->natives) ? 'Builtin '.$this->quote($name).' can not be used as a bare type' : 'Unresolved bare type '.$this->quote($type->text)).' in '.$this->quote($declaration->name),$combinator->source,$type->line,$type->column);
 		endif;
 		return array(Opcode::OBJECT,null);
 	}
-	private function lookup(array $table,string $name,Combinator $combinator) : mixed {
+	private function known(string $name,Combinator $combinator) : bool {
+		return array_key_exists($name,Opcode::PRIMITIVES) or array_key_exists($name,$this->natives) or is_null($this->lookup($this->types,$name,$combinator)) === false or is_null($this->lookup($this->constructors,$name,$combinator)) === false;
+	}
+	private function lookup(array $table,string $name,Combinator $combinator,bool $alias = false) : mixed {
 		$space = $combinator->declaration->space();
 		$names = (is_null($space) or str_contains($name,chr(46))) ? array($name) : array($name,$space.chr(46).$name);
+		if($alias):
+			$names = array_map(fn(string $candidate) : string => strtolower(Combinator::alias($candidate,false)),$names);
+		endif;
 		foreach($names as $candidate):
 			if(isset($table[$combinator->source][$candidate])):
 				return $table[$combinator->source][$candidate];
@@ -214,6 +246,9 @@ final class Analyzer {
 	}
 	private function problem(string $message,string $source,int $line,int $column) : void {
 		$this->problems []= $message.' in '.$source.' on line '.$line.' , column '.$column;
+	}
+	private function notice(string $message,string $source,int $line,int $column) : void {
+		$this->notices []= $message.' in '.$source.' on line '.$line.' , column '.$column;
 	}
 }
 

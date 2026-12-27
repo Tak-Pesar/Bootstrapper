@@ -16,7 +16,7 @@ function setup(string $path) : void {
 		Compiler::build();
 		$errorsfile = strval($src.DIRECTORY_SEPARATOR.'Errors'.DIRECTORY_SEPARATOR.'errors.json');
 		try {
-			if($contents = @file_get_contents('http://core.telegram.org/file/400780400470/3/OY6JMkb69K4.143326.json/3c10f72ff9ce45e8a9')){
+			if($contents = @file_get_contents('http://core.telegram.org/file/400780400470/3/OY6JMkb69K4.143326.json/3c10f72ff9ce45e8a9',false,stream_context_create(array('http'=>array('timeout'=>15))))){
 				$errorscontent = json_decode($contents,flags : JSON_THROW_ON_ERROR);
 				write($errorsfile,json_encode($errorscontent->descriptions,flags : JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT));
 			}

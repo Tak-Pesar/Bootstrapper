@@ -15,11 +15,15 @@ set_error_handler(fn(int $level,string $message,string $file,int $line) : bool =
 $autoload = array_filter(array(getenv('TLAUTOLOAD') ?: null,dirname(__DIR__).'/vendor/autoload.php',dirname(__DIR__,3).'/autoload.php'),fn(? string $path) : bool => is_null($path) === false and is_file($path));
 
 if(empty($autoload)):
-	fwrite(STDERR,'The composer autoloader was not found , install the dependencies or set TLAUTOLOAD'.PHP_EOL);
-	exit(2);
+	spl_autoload_register(function(string $class) : void {
+		$file = dirname(__DIR__).DIRECTORY_SEPARATOR.'src'.DIRECTORY_SEPARATOR.str_replace(chr(92),DIRECTORY_SEPARATOR,substr($class,strlen('Tak\\Liveproto\\'))).'.php';
+		if(str_starts_with($class,'Tak\\Liveproto\\') and is_file($file)):
+			require $file;
+		endif;
+	});
+else:
+	require current($autoload);
 endif;
-
-require current($autoload);
 
 require __DIR__.DIRECTORY_SEPARATOR.'Support.php';
 
