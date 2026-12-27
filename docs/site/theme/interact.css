@@ -1,0 +1,145 @@
+:where(a, button, summary, input, .card, .search-field, .filter-field) {
+	transition: color var(--fast), background-color var(--fast), border-color var(--fast), opacity var(--fast), filter var(--fast), text-decoration-color var(--fast), box-shadow var(--normal) var(--ease), transform var(--normal) var(--ease);
+}
+
+:where(a, button, summary, input, label) {
+	touch-action: manipulation;
+}
+
+:where(button, summary, nav a, .button, .pill, .brand, .badge, .item, .search-filter, .footer-repo, .jumps .ref) {
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+:where(a, img) {
+	-webkit-user-drag: none;
+}
+
+@media (hover: hover) {
+	:where(.icon-button, .lang-button, .code-source, .search-esc, .group-toggle, a.item, .member, .tabs a, .lang-menu button, .toc-list a, .toc-mobile a, .toc-mobile summary, .more summary, .search-trigger, .search-item, .search-filter, .search-more, .search-heading button, .def, .layer-row):hover {
+		background-color: var(--hover);
+		color: var(--text);
+	}
+
+	:where(.card, .pager, .stat, .space):hover {
+		border-color: var(--accent-line);
+		box-shadow: var(--shadow);
+		transform: translateY(-2px);
+	}
+
+	:where(.button-primary, a.pill-version):hover {
+		filter: brightness(1.07);
+		box-shadow: var(--accent-edge), 0 14px 34px -10px var(--accent-shadow);
+	}
+
+	:where(.button-ghost, .code-copy, .to-top, .ref, .fact:is(a, button), a.badge, .hero-search):hover {
+		border-color: var(--accent-line);
+		background-color: var(--accent-soft);
+		color: var(--text);
+	}
+
+	:where(.breadcrumbs a, .sidebar-link, .footer-made a, .footer-repo, .file, a.change-name):hover {
+		color: var(--link);
+	}
+
+	.def:hover .def-name {
+		color: var(--link);
+	}
+}
+
+:where(.icon-button, .lang-button, .code-source, .search-esc, .group-toggle, a.item, .member, .tabs a, .lang-menu button, .toc-list a, .toc-mobile a, .toc-mobile summary, .more summary, .search-trigger, .search-item, .search-filter, .search-more, .search-heading button, .def, .layer-row):active {
+	background-color: var(--press);
+	color: var(--text);
+}
+
+:where(.icon-button, .lang-button, .code-source, .search-esc, .group-toggle):active {
+	transform: scale(.92);
+}
+
+:where(.button, .code-copy, .to-top, a.pill, .ref, .fact:is(a, button), a.badge, .search-filter):active {
+	transform: scale(.97);
+}
+
+:where(.card, .pager, .stat, .space, .hero-search):active {
+	border-color: var(--accent-line);
+	box-shadow: none;
+	transform: scale(.985);
+}
+
+:where(.breadcrumbs a, .sidebar-link, .footer-made a, .footer-repo, .brand, .ref-inline, .tl-type, .file):active {
+	opacity: .64;
+}
+
+:where(a.item, .member, .tabs a, .lang-menu button, .toc-list a, .toc-mobile a, .toc-mobile summary, .search-item, .code pre, .group-toggle, .def, .layer-row):focus-visible {
+	outline-offset: -2px;
+}
+
+.ripples {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.ripple {
+	position: absolute;
+	border-radius: 50%;
+	background: currentColor;
+	opacity: var(--ripple);
+	transform: scale(0);
+	animation: ripple var(--slow) var(--ease) forwards;
+	transition: opacity .28s linear;
+}
+
+.ripple.is-leaving {
+	opacity: 0;
+}
+
+@keyframes ripple {
+	to {
+		transform: scale(1);
+	}
+}
+
+@media (pointer: coarse) {
+	a.item {
+		padding-block: 10px;
+	}
+
+	.group-spaces .item {
+		padding-block: 8px;
+	}
+
+	.member {
+		padding-block: 7px;
+	}
+
+	.toc-mobile a {
+		padding-block: 8px;
+	}
+
+	.lang-menu button {
+		padding-block: 10px;
+	}
+
+	.code-copy,
+	.code-source {
+		height: var(--control-sm);
+	}
+
+	.ref {
+		padding-block: 6px;
+	}
+
+	.def {
+		padding-block: 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ripples {
+		display: none;
+	}
+}
