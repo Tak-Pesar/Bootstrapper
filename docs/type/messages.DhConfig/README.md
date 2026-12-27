@@ -30,4 +30,4 @@ messages.dhConfig#2c221edd g:int p:bytes version:int random:bytes = messages.DhC
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

@@ -10,7 +10,7 @@ auth.logOut#3e72ba19 = auth.LoggedOut;
 
 * ID : `#3e72ba19`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.logOut/](https://tl.liveproto.dev/method/auth.logOut/)
 * Telegram docs : [core.telegram.org/method/auth.logOut](https://core.telegram.org/method/auth.logOut)
 
@@ -23,4 +23,4 @@ Constructors that can be returned : [`auth.loggedOut`](../../constructor/auth.lo
 ## Layer history
 
 * [Layer 135](../../layer/135/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

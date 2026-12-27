@@ -10,7 +10,7 @@ messages.dialogs#15ba6c40 dialogs:Vector<Dialog> messages:Vector<Message> chats:
 
 * ID : `#15ba6c40`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.dialogs/](https://tl.liveproto.dev/constructor/messages.dialogs/)
 * Telegram docs : [core.telegram.org/constructor/messages.dialogs](https://core.telegram.org/constructor/messages.dialogs)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`messages.dialogsSlice`](../../constructor/me
 ## Layer history
 
 * [Layer 234](../../layer/234/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

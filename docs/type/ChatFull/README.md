@@ -32,4 +32,4 @@ communityFull#cbb7a507 flags:# id:long about:string chat_photo:Photo linked_peer
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

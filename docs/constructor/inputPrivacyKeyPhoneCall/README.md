@@ -10,7 +10,7 @@ inputPrivacyKeyPhoneCall#fabadc5f = InputPrivacyKey;
 
 * ID : `#fabadc5f`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 60](../../layer/60/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPrivacyKeyPhoneCall/](https://tl.liveproto.dev/constructor/inputPrivacyKeyPhoneCall/)
 * Telegram docs : [core.telegram.org/constructor/inputPrivacyKeyPhoneCall](https://core.telegram.org/constructor/inputPrivacyKeyPhoneCall)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputPrivacyKeyStatusTimestamp`](../../const
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 60](../../layer/60/README.md) : Added

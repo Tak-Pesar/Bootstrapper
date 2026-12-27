@@ -10,7 +10,7 @@ account.saveWallPaper#6c5a5b37 wallpaper:InputWallPaper unsave:Bool settings:Wal
 
 * ID : `#6c5a5b37`
 * Schema : API , Layer 233
-* Added : [Layer 93](../../layer/93/README.md)
+* Added : [Layer 95](../../layer/95/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.saveWallPaper/](https://tl.liveproto.dev/method/account.saveWallPaper/)
 * Telegram docs : [core.telegram.org/method/account.saveWallPaper](https://core.telegram.org/method/account.saveWallPaper)
 
@@ -40,5 +40,5 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 95](../../layer/95/README.md) : Changed
+* [Layer 95](../../layer/95/README.md) : Added
 * [Layer 93](../../layer/93/README.md) : Added

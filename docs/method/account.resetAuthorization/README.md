@@ -10,7 +10,7 @@ account.resetAuthorization#df77f3bc hash:long = Bool;
 
 * ID : `#df77f3bc`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.resetAuthorization/](https://tl.liveproto.dev/method/account.resetAuthorization/)
 * Telegram docs : [core.telegram.org/method/account.resetAuthorization](https://core.telegram.org/method/account.resetAuthorization)
 
@@ -39,4 +39,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

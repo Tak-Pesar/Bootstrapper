@@ -42,5 +42,4 @@ Other constructors of this type : [`updatesTooLong`](../../constructor/updatesTo
 
 * [Layer 124](../../layer/124/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 36](../../layer/36/README.md) : Added

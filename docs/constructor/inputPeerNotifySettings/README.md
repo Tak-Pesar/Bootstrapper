@@ -10,7 +10,7 @@ inputPeerNotifySettings#cacb6ae2 flags:# show_previews:flags.0?Bool silent:flags
 
 * ID : `#cacb6ae2`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPeerNotifySettings/](https://tl.liveproto.dev/constructor/inputPeerNotifySettings/)
 * Telegram docs : [core.telegram.org/constructor/inputPeerNotifySettings](https://core.telegram.org/constructor/inputPeerNotifySettings)
 
@@ -41,4 +41,5 @@ inputPeerNotifySettings#cacb6ae2 flags:# show_previews:flags.0?Bool silent:flags
 * [Layer 140](../../layer/140/README.md) : Changed
 * [Layer 79](../../layer/79/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 2](../../layer/2/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

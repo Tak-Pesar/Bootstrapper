@@ -10,7 +10,7 @@ phone.acceptCall#3bd2b4a0 peer:InputPhoneCall g_b:bytes protocol:PhoneCallProtoc
 
 * ID : `#3bd2b4a0`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/phone.acceptCall/](https://tl.liveproto.dev/method/phone.acceptCall/)
 * Telegram docs : [core.telegram.org/method/phone.acceptCall](https://core.telegram.org/method/phone.acceptCall)
 
@@ -46,5 +46,4 @@ Constructors that can be returned : [`phone.phoneCall`](../../constructor/phone.
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

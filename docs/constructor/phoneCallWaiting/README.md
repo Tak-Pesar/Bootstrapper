@@ -10,7 +10,7 @@ phoneCallWaiting#c5226f17 flags:# video:flags.6?true id:long access_hash:long da
 
 * ID : `#c5226f17`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/phoneCallWaiting/](https://tl.liveproto.dev/constructor/phoneCallWaiting/)
 * Telegram docs : [core.telegram.org/constructor/phoneCallWaiting](https://core.telegram.org/constructor/phoneCallWaiting)
 
@@ -45,4 +45,4 @@ Other constructors of this type : [`phoneCallEmpty`](../../constructor/phoneCall
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 117](../../layer/117/README.md) : Changed
 * [Layer 98](../../layer/98/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

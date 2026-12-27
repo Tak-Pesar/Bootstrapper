@@ -10,7 +10,7 @@ messages.dhConfigNotModified#c0e24635 random:bytes = messages.DhConfig;
 
 * ID : `#c0e24635`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.dhConfigNotModified/](https://tl.liveproto.dev/constructor/messages.dhConfigNotModified/)
 * Telegram docs : [core.telegram.org/constructor/messages.dhConfigNotModified](https://core.telegram.org/constructor/messages.dhConfigNotModified)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`messages.dhConfig`](../../constructor/messag
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

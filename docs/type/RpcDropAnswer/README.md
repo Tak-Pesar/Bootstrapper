@@ -26,7 +26,3 @@ rpc_answer_dropped#a43ad8b7 msg_id:long seq_no:int bytes:int = RpcDropAnswer;
 ### Returned by 1
 
 [`rpc_drop_answer`](../../method/rpc_drop_answer/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

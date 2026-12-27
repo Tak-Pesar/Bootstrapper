@@ -10,7 +10,7 @@ messages.sentEncryptedFile#9493ff32 date:int file:EncryptedFile = messages.SentE
 
 * ID : `#9493ff32`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.sentEncryptedFile/](https://tl.liveproto.dev/constructor/messages.sentEncryptedFile/)
 * Telegram docs : [core.telegram.org/constructor/messages.sentEncryptedFile](https://core.telegram.org/constructor/messages.sentEncryptedFile)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`messages.sentEncryptedMessage`](../../constr
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

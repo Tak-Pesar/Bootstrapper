@@ -10,7 +10,7 @@ help.inviteText#18cb9f78 message:string = help.InviteText;
 
 * ID : `#18cb9f78`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/help.inviteText/](https://tl.liveproto.dev/constructor/help.inviteText/)
 * Telegram docs : [core.telegram.org/constructor/help.inviteText](https://core.telegram.org/constructor/help.inviteText)
 
@@ -26,4 +26,4 @@ help.inviteText#18cb9f78 message:string = help.InviteText;
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

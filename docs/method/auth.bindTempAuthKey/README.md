@@ -10,7 +10,7 @@ auth.bindTempAuthKey#cdd42a05 perm_auth_key_id:long nonce:long expires_at:int en
 
 * ID : `#cdd42a05`
 * Schema : API , Layer 233
-* Added : [Layer 18](../../layer/18/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.bindTempAuthKey/](https://tl.liveproto.dev/method/auth.bindTempAuthKey/)
 * Telegram docs : [core.telegram.org/method/auth.bindTempAuthKey](https://core.telegram.org/method/auth.bindTempAuthKey)
 
@@ -44,4 +44,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

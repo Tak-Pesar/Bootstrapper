@@ -10,7 +10,7 @@ postAddress#1e8caaeb street_line1:string street_line2:string city:string state:s
 
 * ID : `#1e8caaeb`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/postAddress/](https://tl.liveproto.dev/constructor/postAddress/)
 * Telegram docs : [core.telegram.org/constructor/postAddress](https://core.telegram.org/constructor/postAddress)
 
@@ -35,4 +35,4 @@ postAddress#1e8caaeb street_line1:string street_line2:string city:string state:s
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

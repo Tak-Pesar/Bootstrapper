@@ -10,7 +10,7 @@ inputGeoPointEmpty#e4c123d6 = InputGeoPoint;
 
 * ID : `#e4c123d6`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputGeoPointEmpty/](https://tl.liveproto.dev/constructor/inputGeoPointEmpty/)
 * Telegram docs : [core.telegram.org/constructor/inputGeoPointEmpty](https://core.telegram.org/constructor/inputGeoPointEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputGeoPoint`](../../constructor/inputGeoPo
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

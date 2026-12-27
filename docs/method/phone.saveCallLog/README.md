@@ -10,7 +10,6 @@ phone.saveCallLog#41248786 peer:InputPhoneCall file:InputFile = Bool;
 
 * ID : `#41248786`
 * Schema : API , Layer 233
-* Added : [Layer 142](../../layer/142/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/phone.saveCallLog/](https://tl.liveproto.dev/method/phone.saveCallLog/)
 * Telegram docs : [core.telegram.org/method/phone.saveCallLog](https://core.telegram.org/method/phone.saveCallLog)
 
@@ -36,7 +35,3 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 ## Related
 
 [`phone.saveCallDebug`](../../method/phone.saveCallDebug/README.md) , [`phone.acceptCall`](../../method/phone.acceptCall/README.md) , [`phone.confirmCall`](../../method/phone.confirmCall/README.md) , [`phone.discardCall`](../../method/phone.discardCall/README.md) , [`phone.receivedCall`](../../method/phone.receivedCall/README.md) , [`phone.requestCall`](../../method/phone.requestCall/README.md) , [`phone.saveDefaultGroupCallJoinAs`](../../method/phone.saveDefaultGroupCallJoinAs/README.md) , [`phone.checkGroupCall`](../../method/phone.checkGroupCall/README.md)
-
-## Layer history
-
-* [Layer 142](../../layer/142/README.md) : Added

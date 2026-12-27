@@ -10,7 +10,7 @@ account.tmpPassword#db64fd34 tmp_password:bytes valid_until:int = account.TmpPas
 
 * ID : `#db64fd34`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/account.tmpPassword/](https://tl.liveproto.dev/constructor/account.tmpPassword/)
 * Telegram docs : [core.telegram.org/constructor/account.tmpPassword](https://core.telegram.org/constructor/account.tmpPassword)
 
@@ -31,4 +31,4 @@ account.tmpPassword#db64fd34 tmp_password:bytes valid_until:int = account.TmpPas
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

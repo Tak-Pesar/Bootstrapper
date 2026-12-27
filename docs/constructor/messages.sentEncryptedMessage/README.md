@@ -10,7 +10,7 @@ messages.sentEncryptedMessage#560f8935 date:int = messages.SentEncryptedMessage;
 
 * ID : `#560f8935`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.sentEncryptedMessage/](https://tl.liveproto.dev/constructor/messages.sentEncryptedMessage/)
 * Telegram docs : [core.telegram.org/constructor/messages.sentEncryptedMessage](https://core.telegram.org/constructor/messages.sentEncryptedMessage)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`messages.sentEncryptedFile`](../../construct
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

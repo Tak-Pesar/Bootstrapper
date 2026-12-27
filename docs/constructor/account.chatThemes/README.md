@@ -10,7 +10,7 @@ account.chatThemes#be098173 flags:# hash:long themes:Vector<ChatTheme> chats:Vec
 
 * ID : `#be098173`
 * Schema : API , Layer 233
-* Added : [Layer 132](../../layer/132/README.md)
+* Added : [Layer 214](../../layer/214/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/account.chatThemes/](https://tl.liveproto.dev/constructor/account.chatThemes/)
 * Telegram docs : [core.telegram.org/constructor/account.chatThemes](https://core.telegram.org/constructor/account.chatThemes)
 

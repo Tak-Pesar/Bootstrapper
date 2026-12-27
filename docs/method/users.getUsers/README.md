@@ -10,7 +10,7 @@ users.getUsers#d91a548 id:Vector<InputUser> = Vector<User>;
 
 * ID : `#0d91a548`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/users.getUsers/](https://tl.liveproto.dev/method/users.getUsers/)
 * Telegram docs : [core.telegram.org/method/users.getUsers](https://core.telegram.org/method/users.getUsers)
 
@@ -44,4 +44,4 @@ Constructors that can be returned : [`userEmpty`](../../constructor/userEmpty/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

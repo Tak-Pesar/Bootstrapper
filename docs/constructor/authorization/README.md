@@ -10,7 +10,7 @@ authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true pa
 
 * ID : `#ad01d61d`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/authorization/](https://tl.liveproto.dev/constructor/authorization/)
 * Telegram docs : [core.telegram.org/constructor/authorization](https://core.telegram.org/constructor/authorization)
 
@@ -53,4 +53,4 @@ authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true pa
 * [Layer 163](../../layer/163/README.md) : Changed
 * [Layer 135](../../layer/135/README.md) : Changed
 * [Layer 88](../../layer/88/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

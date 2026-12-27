@@ -10,7 +10,7 @@ auth.signUp#aac7b717 flags:# no_joined_notifications:flags.0?true phone_number:s
 
 * ID : `#aac7b717`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.signUp/](https://tl.liveproto.dev/method/auth.signUp/)
 * Telegram docs : [core.telegram.org/method/auth.signUp](https://core.telegram.org/method/auth.signUp)
 
@@ -52,4 +52,4 @@ Constructors that can be returned : [`auth.authorization`](../../constructor/aut
 
 * [Layer 173](../../layer/173/README.md) : Changed
 * [Layer 104](../../layer/104/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

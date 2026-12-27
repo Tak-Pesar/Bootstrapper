@@ -10,7 +10,7 @@ messages.getChats#49e9528f id:Vector<long> = messages.Chats;
 
 * ID : `#49e9528f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getChats/](https://tl.liveproto.dev/method/messages.getChats/)
 * Telegram docs : [core.telegram.org/method/messages.getChats](https://core.telegram.org/method/messages.getChats)
 
@@ -40,4 +40,4 @@ Constructors that can be returned : [`messages.chats`](../../constructor/message
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

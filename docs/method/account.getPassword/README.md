@@ -10,7 +10,7 @@ account.getPassword#548a30f5 = account.Password;
 
 * ID : `#548a30f5`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
+* Added : [Layer 27](../../layer/27/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.getPassword/](https://tl.liveproto.dev/method/account.getPassword/)
 * Telegram docs : [core.telegram.org/method/account.getPassword](https://core.telegram.org/method/account.getPassword)
 
@@ -26,4 +26,4 @@ Constructors that can be returned : [`account.password`](../../constructor/accou
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 27](../../layer/27/README.md) : Added

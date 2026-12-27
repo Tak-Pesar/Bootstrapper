@@ -10,7 +10,7 @@ photoSize#75c78e60 type:string w:int h:int size:int = PhotoSize;
 
 * ID : `#75c78e60`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/photoSize/](https://tl.liveproto.dev/constructor/photoSize/)
 * Telegram docs : [core.telegram.org/constructor/photoSize](https://core.telegram.org/constructor/photoSize)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`photoSizeEmpty`](../../constructor/photoSize
 ## Layer history
 
 * [Layer 128](../../layer/128/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

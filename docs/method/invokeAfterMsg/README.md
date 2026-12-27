@@ -10,7 +10,7 @@ invokeAfterMsg#cb9f372d {X:Type} msg_id:long query:!X = X;
 
 * ID : `#cb9f372d`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/invokeAfterMsg/](https://tl.liveproto.dev/method/invokeAfterMsg/)
 * Telegram docs : [core.telegram.org/method/invokeAfterMsg](https://core.telegram.org/method/invokeAfterMsg)
 
@@ -31,5 +31,4 @@ invokeAfterMsg#cb9f372d {X:Type} msg_id:long query:!X = X;
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

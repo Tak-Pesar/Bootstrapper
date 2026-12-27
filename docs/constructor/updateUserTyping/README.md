@@ -10,7 +10,7 @@ updateUserTyping#2a17bf5c flags:# user_id:long top_msg_id:flags.0?int action:Sen
 
 * ID : `#2a17bf5c`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateUserTyping/](https://tl.liveproto.dev/constructor/updateUserTyping/)
 * Telegram docs : [core.telegram.org/constructor/updateUserTyping](https://core.telegram.org/constructor/updateUserTyping)
 
@@ -37,5 +37,5 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 * [Layer 216](../../layer/216/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

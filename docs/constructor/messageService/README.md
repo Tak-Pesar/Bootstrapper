@@ -10,7 +10,7 @@ messageService#7a800e0a flags:# out:flags.1?true mentioned:flags.4?true media_un
 
 * ID : `#7a800e0a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageService/](https://tl.liveproto.dev/constructor/messageService/)
 * Telegram docs : [core.telegram.org/constructor/messageService](https://core.telegram.org/constructor/messageService)
 
@@ -56,7 +56,6 @@ Other constructors of this type : [`messageEmpty`](../../constructor/messageEmpt
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 49](../../layer/49/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

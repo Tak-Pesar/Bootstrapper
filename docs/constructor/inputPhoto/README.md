@@ -10,7 +10,7 @@ inputPhoto#3bb3b94a id:long access_hash:long file_reference:bytes = InputPhoto;
 
 * ID : `#3bb3b94a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPhoto/](https://tl.liveproto.dev/constructor/inputPhoto/)
 * Telegram docs : [core.telegram.org/constructor/inputPhoto](https://core.telegram.org/constructor/inputPhoto)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`inputPhotoEmpty`](../../constructor/inputPho
 ## Layer history
 
 * [Layer 85](../../layer/85/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ auth.signIn#8d52a951 flags:# phone_number:string phone_code_hash:string phone_co
 
 * ID : `#8d52a951`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.signIn/](https://tl.liveproto.dev/method/auth.signIn/)
 * Telegram docs : [core.telegram.org/method/auth.signIn](https://core.telegram.org/method/auth.signIn)
 
@@ -50,4 +50,4 @@ Constructors that can be returned : [`auth.authorization`](../../constructor/aut
 ## Layer history
 
 * [Layer 145](../../layer/145/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

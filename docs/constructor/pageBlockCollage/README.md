@@ -10,7 +10,6 @@ pageBlockCollage#65a0fa4d items:Vector<PageBlock> caption:PageCaption = PageBloc
 
 * ID : `#65a0fa4d`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/pageBlockCollage/](https://tl.liveproto.dev/constructor/pageBlockCollage/)
 * Telegram docs : [core.telegram.org/constructor/pageBlockCollage](https://core.telegram.org/constructor/pageBlockCollage)
 
@@ -34,4 +33,3 @@ Other constructors of this type : [`pageBlockUnsupported`](../../constructor/pag
 ## Layer history
 
 * [Layer 88](../../layer/88/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Added

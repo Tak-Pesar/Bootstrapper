@@ -10,7 +10,7 @@ account.getNotifySettings#12b3ad31 peer:InputNotifyPeer = PeerNotifySettings;
 
 * ID : `#12b3ad31`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.getNotifySettings/](https://tl.liveproto.dev/method/account.getNotifySettings/)
 * Telegram docs : [core.telegram.org/method/account.getNotifySettings](https://core.telegram.org/method/account.getNotifySettings)
 
@@ -40,4 +40,4 @@ Constructors that can be returned : [`peerNotifySettings`](../../constructor/pee
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

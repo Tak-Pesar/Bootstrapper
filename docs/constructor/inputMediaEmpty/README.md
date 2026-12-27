@@ -10,7 +10,7 @@ inputMediaEmpty#9664f57f = InputMedia;
 
 * ID : `#9664f57f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMediaEmpty/](https://tl.liveproto.dev/constructor/inputMediaEmpty/)
 * Telegram docs : [core.telegram.org/constructor/inputMediaEmpty](https://core.telegram.org/constructor/inputMediaEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputMediaUploadedPhoto`](../../constructor/
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

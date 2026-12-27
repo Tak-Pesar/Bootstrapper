@@ -10,7 +10,7 @@ stickers.renameStickerSet#124b1c00 stickerset:InputStickerSet title:string = mes
 
 * ID : `#124b1c00`
 * Schema : API , Layer 233
-* Added : [Layer 154](../../layer/154/README.md)
+* Added : [Layer 153](../../layer/153/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/stickers.renameStickerSet/](https://tl.liveproto.dev/method/stickers.renameStickerSet/)
 * Telegram docs : [core.telegram.org/method/stickers.renameStickerSet](https://core.telegram.org/method/stickers.renameStickerSet)
 
@@ -39,4 +39,4 @@ Constructors that can be returned : [`messages.stickerSet`](../../constructor/me
 
 ## Layer history
 
-* [Layer 154](../../layer/154/README.md) : Added
+* [Layer 153](../../layer/153/README.md) : Added

@@ -10,7 +10,7 @@ inputEncryptedFileBigUploaded#2dc173c8 id:long parts:int key_fingerprint:int = I
 
 * ID : `#2dc173c8`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 9](../../layer/9/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputEncryptedFileBigUploaded/](https://tl.liveproto.dev/constructor/inputEncryptedFileBigUploaded/)
 * Telegram docs : [core.telegram.org/constructor/inputEncryptedFileBigUploaded](https://core.telegram.org/constructor/inputEncryptedFileBigUploaded)
 
@@ -34,4 +34,4 @@ Other constructors of this type : [`inputEncryptedFileEmpty`](../../constructor/
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 9](../../layer/9/README.md) : Added

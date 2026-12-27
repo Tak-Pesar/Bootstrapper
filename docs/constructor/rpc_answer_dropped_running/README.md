@@ -19,7 +19,3 @@ Other constructors of this type : [`rpc_answer_unknown`](../../constructor/rpc_a
 ## Related
 
 [`rpc_answer_dropped`](../../constructor/rpc_answer_dropped/README.md) , [`rpc_answer_unknown`](../../constructor/rpc_answer_unknown/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

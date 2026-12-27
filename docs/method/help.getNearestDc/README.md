@@ -10,7 +10,7 @@ help.getNearestDc#1fb33026 = NearestDc;
 
 * ID : `#1fb33026`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/help.getNearestDc/](https://tl.liveproto.dev/method/help.getNearestDc/)
 * Telegram docs : [core.telegram.org/method/help.getNearestDc](https://core.telegram.org/method/help.getNearestDc)
 
@@ -22,4 +22,4 @@ Constructors that can be returned : [`nearestDc`](../../constructor/nearestDc/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

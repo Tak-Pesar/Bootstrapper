@@ -10,7 +10,7 @@ inputMessagesFilterEmpty#57e2f66c = MessagesFilter;
 
 * ID : `#57e2f66c`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMessagesFilterEmpty/](https://tl.liveproto.dev/constructor/inputMessagesFilterEmpty/)
 * Telegram docs : [core.telegram.org/constructor/inputMessagesFilterEmpty](https://core.telegram.org/constructor/inputMessagesFilterEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputMessagesFilterPhotos`](../../constructo
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

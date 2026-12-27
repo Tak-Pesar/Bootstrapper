@@ -10,7 +10,7 @@ updateNewEncryptedMessage#12bcbd9a message:EncryptedMessage qts:int = Update;
 
 * ID : `#12bcbd9a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateNewEncryptedMessage/](https://tl.liveproto.dev/constructor/updateNewEncryptedMessage/)
 * Telegram docs : [core.telegram.org/constructor/updateNewEncryptedMessage](https://core.telegram.org/constructor/updateNewEncryptedMessage)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

@@ -10,7 +10,7 @@ messages.search#29ee847a flags:# peer:InputPeer q:string from_id:flags.0?InputPe
 
 * ID : `#29ee847a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.search/](https://tl.liveproto.dev/method/messages.search/)
 * Telegram docs : [core.telegram.org/method/messages.search](https://core.telegram.org/method/messages.search)
 
@@ -70,6 +70,5 @@ Constructors that can be returned : [`messages.messages`](../../constructor/mess
 * [Layer 71](../../layer/71/README.md) : Changed
 * [Layer 68](../../layer/68/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -26,7 +26,3 @@ client_DH_inner_data#6643b654 nonce:int128 server_nonce:int128 retry_id:long g_b
 ## Related
 
 [`server_DH_inner_data`](../../constructor/server_DH_inner_data/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_dc`](../../constructor/p_q_inner_data_dc/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md) , [`p_q_inner_data_temp_dc`](../../constructor/p_q_inner_data_temp_dc/README.md) , [`dh_gen_fail`](../../constructor/dh_gen_fail/README.md) , [`dh_gen_ok`](../../constructor/dh_gen_ok/README.md) , [`dh_gen_retry`](../../constructor/dh_gen_retry/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

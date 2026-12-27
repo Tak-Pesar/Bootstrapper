@@ -10,7 +10,7 @@ invokeAfterMsgs#3dc4b4f0 {X:Type} msg_ids:Vector<long> query:!X = X;
 
 * ID : `#3dc4b4f0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/invokeAfterMsgs/](https://tl.liveproto.dev/method/invokeAfterMsgs/)
 * Telegram docs : [core.telegram.org/method/invokeAfterMsgs](https://core.telegram.org/method/invokeAfterMsgs)
 
@@ -31,5 +31,4 @@ invokeAfterMsgs#3dc4b4f0 {X:Type} msg_ids:Vector<long> query:!X = X;
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ invoice#49ee584 flags:# test:flags.0?true name_requested:flags.1?true phone_requ
 
 * ID : `#049ee584`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/invoice/](https://tl.liveproto.dev/constructor/invoice/)
 * Telegram docs : [core.telegram.org/constructor/invoice](https://core.telegram.org/constructor/invoice)
 
@@ -50,4 +50,4 @@ invoice#49ee584 flags:# test:flags.0?true name_requested:flags.1?true phone_requ
 * [Layer 143](../../layer/143/README.md) : Changed
 * [Layer 127](../../layer/127/README.md) : Changed
 * [Layer 73](../../layer/73/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

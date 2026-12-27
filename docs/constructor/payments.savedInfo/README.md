@@ -10,7 +10,7 @@ payments.savedInfo#fb8fe43c flags:# has_saved_credentials:flags.1?true saved_inf
 
 * ID : `#fb8fe43c`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/payments.savedInfo/](https://tl.liveproto.dev/constructor/payments.savedInfo/)
 * Telegram docs : [core.telegram.org/constructor/payments.savedInfo](https://core.telegram.org/constructor/payments.savedInfo)
 
@@ -32,4 +32,4 @@ payments.savedInfo#fb8fe43c flags:# has_saved_credentials:flags.1?true saved_inf
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

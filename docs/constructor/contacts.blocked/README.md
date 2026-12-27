@@ -10,7 +10,7 @@ contacts.blocked#ade1591 blocked:Vector<PeerBlocked> chats:Vector<Chat> users:Ve
 
 * ID : `#0ade1591`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/contacts.blocked/](https://tl.liveproto.dev/constructor/contacts.blocked/)
 * Telegram docs : [core.telegram.org/constructor/contacts.blocked](https://core.telegram.org/constructor/contacts.blocked)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`contacts.blockedSlice`](../../constructor/co
 ## Layer history
 
 * [Layer 119](../../layer/119/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

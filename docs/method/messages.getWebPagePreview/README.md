@@ -10,7 +10,7 @@ messages.getWebPagePreview#570d6f6f flags:# message:string entities:flags.3?Vect
 
 * ID : `#570d6f6f`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getWebPagePreview/](https://tl.liveproto.dev/method/messages.getWebPagePreview/)
 * Telegram docs : [core.telegram.org/method/messages.getWebPagePreview](https://core.telegram.org/method/messages.getWebPagePreview)
 
@@ -43,4 +43,4 @@ Constructors that can be returned : [`messages.webPagePreview`](../../constructo
 
 * [Layer 197](../../layer/197/README.md) : Changed
 * [Layer 76](../../layer/76/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

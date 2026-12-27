@@ -10,7 +10,7 @@ messages.setEncryptedTyping#791451ed peer:InputEncryptedChat typing:Bool = Bool;
 
 * ID : `#791451ed`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.setEncryptedTyping/](https://tl.liveproto.dev/method/messages.setEncryptedTyping/)
 * Telegram docs : [core.telegram.org/method/messages.setEncryptedTyping](https://core.telegram.org/method/messages.setEncryptedTyping)
 
@@ -39,4 +39,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

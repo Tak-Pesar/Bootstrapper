@@ -28,4 +28,4 @@ config#cc1a241e flags:# default_p2p_contacts:flags.3?true preload_featured_stick
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

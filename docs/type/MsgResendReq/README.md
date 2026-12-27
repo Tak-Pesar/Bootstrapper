@@ -16,7 +16,3 @@
 ```tl
 msg_resend_req#7d861a08 msg_ids:Vector<long> = MsgResendReq;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

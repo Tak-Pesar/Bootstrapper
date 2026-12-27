@@ -39,3 +39,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 ## Layer history
 
 * [Layer 62](../../layer/62/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

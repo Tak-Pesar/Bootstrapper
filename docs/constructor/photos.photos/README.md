@@ -10,7 +10,7 @@ photos.photos#8dca6aa5 photos:Vector<Photo> users:Vector<User> = photos.Photos;
 
 * ID : `#8dca6aa5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/photos.photos/](https://tl.liveproto.dev/constructor/photos.photos/)
 * Telegram docs : [core.telegram.org/constructor/photos.photos](https://core.telegram.org/constructor/photos.photos)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`photos.photosSlice`](../../constructor/photo
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

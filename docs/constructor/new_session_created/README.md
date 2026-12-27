@@ -25,7 +25,3 @@ new_session_created#9ec20908 first_msg_id:long unique_id:long server_salt:long =
 ## Related
 
 [`destroy_session_none`](../../constructor/destroy_session_none/README.md) , [`destroy_session_ok`](../../constructor/destroy_session_ok/README.md) , [`msg_new_detailed_info`](../../constructor/msg_new_detailed_info/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

@@ -10,7 +10,7 @@ updateChatUserTyping#83487af0 chat_id:long from_id:Peer action:SendMessageAction
 
 * ID : `#83487af0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateChatUserTyping/](https://tl.liveproto.dev/constructor/updateChatUserTyping/)
 * Telegram docs : [core.telegram.org/constructor/updateChatUserTyping](https://core.telegram.org/constructor/updateChatUserTyping)
 
@@ -36,5 +36,5 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 125](../../layer/125/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

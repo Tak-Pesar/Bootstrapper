@@ -10,7 +10,7 @@ updateWebPage#7f891213 webpage:WebPage pts:int pts_count:int = Update;
 
 * ID : `#7f891213`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateWebPage/](https://tl.liveproto.dev/constructor/updateWebPage/)
 * Telegram docs : [core.telegram.org/constructor/updateWebPage](https://core.telegram.org/constructor/updateWebPage)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 ## Layer history
 
 * [Layer 37](../../layer/37/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

@@ -10,7 +10,7 @@ phoneCallEmpty#5366c915 id:long = PhoneCall;
 
 * ID : `#5366c915`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/phoneCallEmpty/](https://tl.liveproto.dev/constructor/phoneCallEmpty/)
 * Telegram docs : [core.telegram.org/constructor/phoneCallEmpty](https://core.telegram.org/constructor/phoneCallEmpty)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`phoneCallWaiting`](../../constructor/phoneCa
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

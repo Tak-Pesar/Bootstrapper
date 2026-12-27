@@ -10,7 +10,7 @@ config#cc1a241e flags:# default_p2p_contacts:flags.3?true preload_featured_stick
 
 * ID : `#cc1a241e`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/config/](https://tl.liveproto.dev/constructor/config/)
 * Telegram docs : [core.telegram.org/constructor/config](https://core.telegram.org/constructor/config)
 
@@ -80,7 +80,6 @@ config#cc1a241e flags:# default_p2p_contacts:flags.3?true preload_featured_stick
 * [Layer 234](../../layer/234/README.md) : Changed
 * [Layer 154](../../layer/154/README.md) : Changed
 * [Layer 145](../../layer/145/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 99](../../layer/99/README.md) : Changed
 * [Layer 91](../../layer/91/README.md) : Changed
 * [Layer 87](../../layer/87/README.md) : Changed
@@ -91,8 +90,9 @@ config#cc1a241e flags:# default_p2p_contacts:flags.3?true preload_featured_stick
 * [Layer 72](../../layer/72/README.md) : Changed
 * [Layer 71](../../layer/71/README.md) : Changed
 * [Layer 67](../../layer/67/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Changed
+* [Layer 63](../../layer/63/README.md) : Changed
 * [Layer 61](../../layer/61/README.md) : Changed
+* [Layer 60](../../layer/60/README.md) : Changed
 * [Layer 55](../../layer/55/README.md) : Changed
 * [Layer 54](../../layer/54/README.md) : Changed
 * [Layer 52](../../layer/52/README.md) : Changed
@@ -100,6 +100,8 @@ config#cc1a241e flags:# default_p2p_contacts:flags.3?true preload_featured_stick
 * [Layer 44](../../layer/44/README.md) : Changed
 * [Layer 41](../../layer/41/README.md) : Changed
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Changed
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 23](../../layer/23/README.md) : Changed
+* [Layer 12](../../layer/12/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

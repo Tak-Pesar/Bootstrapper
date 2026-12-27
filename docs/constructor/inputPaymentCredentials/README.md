@@ -10,7 +10,7 @@ inputPaymentCredentials#3417d728 flags:# save:flags.0?true data:DataJSON = Input
 
 * ID : `#3417d728`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPaymentCredentials/](https://tl.liveproto.dev/constructor/inputPaymentCredentials/)
 * Telegram docs : [core.telegram.org/constructor/inputPaymentCredentials](https://core.telegram.org/constructor/inputPaymentCredentials)
 
@@ -34,4 +34,4 @@ Other constructors of this type : [`inputPaymentCredentialsSaved`](../../constru
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

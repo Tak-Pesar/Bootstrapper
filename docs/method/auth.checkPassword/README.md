@@ -10,7 +10,7 @@ auth.checkPassword#d18b4d16 password:InputCheckPasswordSRP = auth.Authorization;
 
 * ID : `#d18b4d16`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
+* Added : [Layer 27](../../layer/27/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/auth.checkPassword/](https://tl.liveproto.dev/method/auth.checkPassword/)
 * Telegram docs : [core.telegram.org/method/auth.checkPassword](https://core.telegram.org/method/auth.checkPassword)
 
@@ -42,4 +42,4 @@ Constructors that can be returned : [`auth.authorization`](../../constructor/aut
 ## Layer history
 
 * [Layer 84](../../layer/84/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 27](../../layer/27/README.md) : Added

@@ -10,7 +10,7 @@ photos.updateProfilePhoto#9e82039 flags:# fallback:flags.0?true bot:flags.1?Inpu
 
 * ID : `#09e82039`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/photos.updateProfilePhoto/](https://tl.liveproto.dev/method/photos.updateProfilePhoto/)
 * Telegram docs : [core.telegram.org/method/photos.updateProfilePhoto](https://core.telegram.org/method/photos.updateProfilePhoto)
 
@@ -52,4 +52,4 @@ Constructors that can be returned : [`photos.photo`](../../constructor/photos.ph
 * [Layer 151](../../layer/151/README.md) : Changed
 * [Layer 117](../../layer/117/README.md) : Changed
 * [Layer 56](../../layer/56/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

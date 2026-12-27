@@ -29,4 +29,3 @@ future_salts#ae500895 req_msg_id:long now:int salts:vector<future_salt> = Future
 ## Layer history
 
 * [Layer 54](../../layer/54/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added

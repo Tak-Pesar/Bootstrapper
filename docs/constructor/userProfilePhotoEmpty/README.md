@@ -10,7 +10,7 @@ userProfilePhotoEmpty#4f11bae1 = UserProfilePhoto;
 
 * ID : `#4f11bae1`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/userProfilePhotoEmpty/](https://tl.liveproto.dev/constructor/userProfilePhotoEmpty/)
 * Telegram docs : [core.telegram.org/constructor/userProfilePhotoEmpty](https://core.telegram.org/constructor/userProfilePhotoEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`userProfilePhoto`](../../constructor/userPro
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

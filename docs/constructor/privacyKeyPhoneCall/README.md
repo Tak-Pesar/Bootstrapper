@@ -10,7 +10,7 @@ privacyKeyPhoneCall#3d662b7b = PrivacyKey;
 
 * ID : `#3d662b7b`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 60](../../layer/60/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/privacyKeyPhoneCall/](https://tl.liveproto.dev/constructor/privacyKeyPhoneCall/)
 * Telegram docs : [core.telegram.org/constructor/privacyKeyPhoneCall](https://core.telegram.org/constructor/privacyKeyPhoneCall)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`privacyKeyStatusTimestamp`](../../constructo
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 60](../../layer/60/README.md) : Added

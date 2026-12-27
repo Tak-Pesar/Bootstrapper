@@ -10,7 +10,7 @@ upload.saveFilePart#b304a621 file_id:long file_part:int bytes:bytes = Bool;
 
 * ID : `#b304a621`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/upload.saveFilePart/](https://tl.liveproto.dev/method/upload.saveFilePart/)
 * Telegram docs : [core.telegram.org/method/upload.saveFilePart](https://core.telegram.org/method/upload.saveFilePart)
 
@@ -42,4 +42,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

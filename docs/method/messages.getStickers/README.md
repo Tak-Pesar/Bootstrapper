@@ -10,7 +10,7 @@ messages.getStickers#d5a5d3a1 emoticon:string hash:long = messages.Stickers;
 
 * ID : `#d5a5d3a1`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
+* Added : [Layer 76](../../layer/76/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getStickers/](https://tl.liveproto.dev/method/messages.getStickers/)
 * Telegram docs : [core.telegram.org/method/messages.getStickers](https://core.telegram.org/method/messages.getStickers)
 
@@ -43,4 +43,4 @@ Constructors that can be returned : [`messages.stickersNotModified`](../../const
 * [Layer 79](../../layer/79/README.md) : Changed
 * [Layer 76](../../layer/76/README.md) : Added
 * [Layer 56](../../layer/56/README.md) : Removed
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 22](../../layer/22/README.md) : Added

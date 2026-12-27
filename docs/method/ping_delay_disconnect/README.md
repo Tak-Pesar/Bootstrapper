@@ -26,7 +26,3 @@ Constructors that can be returned : [`pong`](../../constructor/pong/README.md)
 ## Related
 
 [`ping`](../../method/ping/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

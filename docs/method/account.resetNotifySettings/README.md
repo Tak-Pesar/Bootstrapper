@@ -10,7 +10,7 @@ account.resetNotifySettings#db7e1747 = Bool;
 
 * ID : `#db7e1747`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.resetNotifySettings/](https://tl.liveproto.dev/method/account.resetNotifySettings/)
 * Telegram docs : [core.telegram.org/method/account.resetNotifySettings](https://core.telegram.org/method/account.resetNotifySettings)
 
@@ -26,4 +26,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

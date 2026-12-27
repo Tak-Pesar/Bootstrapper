@@ -10,7 +10,6 @@ invokeWithLayer#da9b0d0d {X:Type} layer:int query:!X = X;
 
 * ID : `#da9b0d0d`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/invokeWithLayer/](https://tl.liveproto.dev/method/invokeWithLayer/)
 * Telegram docs : [core.telegram.org/method/invokeWithLayer](https://core.telegram.org/method/invokeWithLayer)
 
@@ -39,7 +38,3 @@ invokeWithLayer#da9b0d0d {X:Type} layer:int query:!X = X;
 ## Related
 
 [`invokeWithTakeout`](../../method/invokeWithTakeout/README.md) , [`invokeWithApnsSecret`](../../method/invokeWithApnsSecret/README.md) , [`invokeWithBusinessConnection`](../../method/invokeWithBusinessConnection/README.md) , [`invokeWithMessagesRange`](../../method/invokeWithMessagesRange/README.md) , [`invokeWithReCaptcha`](../../method/invokeWithReCaptcha/README.md) , [`invokeWithGooglePlayIntegrity`](../../method/invokeWithGooglePlayIntegrity/README.md) , [`invokeAfterMsg`](../../method/invokeAfterMsg/README.md) , [`invokeAfterMsgs`](../../method/invokeAfterMsgs/README.md)
-
-## Layer history
-
-* [Layer 25](../../layer/25/README.md) : Added

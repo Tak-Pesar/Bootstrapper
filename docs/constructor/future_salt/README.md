@@ -31,7 +31,3 @@ future_salt#0949d9dc valid_since:int valid_until:int salt:long = FutureSalt;
 ## Related
 
 [`future_salts`](../../constructor/future_salts/README.md) , [`bad_server_salt`](../../constructor/bad_server_salt/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

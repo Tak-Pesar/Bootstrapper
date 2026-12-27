@@ -8,7 +8,7 @@ Compared with layer 139
 * Source : [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/84cd5b927885e2a996a49b6c88016dbe670c3e3a/Telegram/Resources/tl/api.tl)
 * Files : `api.tl` , `mtproto.tl`
 * Previous : [Layer 139](../../layer/139/README.md)
-* Next : [Layer 142](../../layer/142/README.md)
+* Next : [Layer 141](../../layer/141/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/140/](https://tl.liveproto.dev/layer/140/)
 
 ## Methods `+15 ~1`

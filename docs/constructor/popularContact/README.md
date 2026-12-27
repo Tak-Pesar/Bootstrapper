@@ -10,7 +10,7 @@ popularContact#5ce14175 client_id:long importers:int = PopularContact;
 
 * ID : `#5ce14175`
 * Schema : API , Layer 233
-* Added : [Layer 70](../../layer/70/README.md)
+* Added : [Layer 69](../../layer/69/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/popularContact/](https://tl.liveproto.dev/constructor/popularContact/)
 * Telegram docs : [core.telegram.org/constructor/popularContact](https://core.telegram.org/constructor/popularContact)
 
@@ -31,4 +31,4 @@ popularContact#5ce14175 client_id:long importers:int = PopularContact;
 
 ## Layer history
 
-* [Layer 70](../../layer/70/README.md) : Added
+* [Layer 69](../../layer/69/README.md) : Added

@@ -10,7 +10,7 @@ payments.getPaymentForm#37148dbb flags:# invoice:InputInvoice theme_params:flags
 
 * ID : `#37148dbb`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/payments.getPaymentForm/](https://tl.liveproto.dev/method/payments.getPaymentForm/)
 * Telegram docs : [core.telegram.org/method/payments.getPaymentForm](https://core.telegram.org/method/payments.getPaymentForm)
 
@@ -75,6 +75,5 @@ Constructors that can be returned : [`payments.paymentForm`](../../constructor/p
 
 ## Layer history
 
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 127](../../layer/127/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

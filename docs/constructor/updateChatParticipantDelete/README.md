@@ -10,7 +10,7 @@ updateChatParticipantDelete#e32f3d77 chat_id:long user_id:long version:int = Upd
 
 * ID : `#e32f3d77`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateChatParticipantDelete/](https://tl.liveproto.dev/constructor/updateChatParticipantDelete/)
 * Telegram docs : [core.telegram.org/constructor/updateChatParticipantDelete](https://core.telegram.org/constructor/updateChatParticipantDelete)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

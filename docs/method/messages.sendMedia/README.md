@@ -10,7 +10,7 @@ messages.sendMedia#330e77f flags:# silent:flags.5?true background:flags.6?true c
 
 * ID : `#0330e77f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.sendMedia/](https://tl.liveproto.dev/method/messages.sendMedia/)
 * Telegram docs : [core.telegram.org/method/messages.sendMedia](https://core.telegram.org/method/messages.sendMedia)
 
@@ -188,8 +188,7 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 31](../../layer/31/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
+* [Layer 26](../../layer/26/README.md) : Changed
 * [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

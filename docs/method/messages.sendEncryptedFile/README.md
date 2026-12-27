@@ -10,7 +10,7 @@ messages.sendEncryptedFile#5559481d flags:# silent:flags.0?true peer:InputEncryp
 
 * ID : `#5559481d`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.sendEncryptedFile/](https://tl.liveproto.dev/method/messages.sendEncryptedFile/)
 * Telegram docs : [core.telegram.org/method/messages.sendEncryptedFile](https://core.telegram.org/method/messages.sendEncryptedFile)
 
@@ -49,4 +49,4 @@ Constructors that can be returned : [`messages.sentEncryptedMessage`](../../cons
 ## Layer history
 
 * [Layer 118](../../layer/118/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

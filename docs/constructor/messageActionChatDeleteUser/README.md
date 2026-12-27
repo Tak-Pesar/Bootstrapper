@@ -10,7 +10,7 @@ messageActionChatDeleteUser#a43f30cc user_id:long = MessageAction;
 
 * ID : `#a43f30cc`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messageActionChatDeleteUser/](https://tl.liveproto.dev/constructor/messageActionChatDeleteUser/)
 * Telegram docs : [core.telegram.org/constructor/messageActionChatDeleteUser](https://core.telegram.org/constructor/messageActionChatDeleteUser)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`messageActionEmpty`](../../constructor/messa
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

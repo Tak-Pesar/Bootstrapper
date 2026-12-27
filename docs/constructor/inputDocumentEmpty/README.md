@@ -10,7 +10,7 @@ inputDocumentEmpty#72f0eaae = InputDocument;
 
 * ID : `#72f0eaae`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 10](../../layer/10/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputDocumentEmpty/](https://tl.liveproto.dev/constructor/inputDocumentEmpty/)
 * Telegram docs : [core.telegram.org/constructor/inputDocumentEmpty](https://core.telegram.org/constructor/inputDocumentEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputDocument`](../../constructor/inputDocum
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 10](../../layer/10/README.md) : Added

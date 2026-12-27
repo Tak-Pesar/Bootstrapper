@@ -10,7 +10,7 @@ messages.readMessageContents#36a73f77 id:Vector<int> = messages.AffectedMessages
 
 * ID : `#36a73f77`
 * Schema : API , Layer 233
-* Added : [Layer 18](../../layer/18/README.md)
+* Added : [Layer 17](../../layer/17/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.readMessageContents/](https://tl.liveproto.dev/method/messages.readMessageContents/)
 * Telegram docs : [core.telegram.org/method/messages.readMessageContents](https://core.telegram.org/method/messages.readMessageContents)
 
@@ -32,5 +32,5 @@ Constructors that can be returned : [`messages.affectedMessages`](../../construc
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 17](../../layer/17/README.md) : Added

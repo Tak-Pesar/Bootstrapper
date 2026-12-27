@@ -10,7 +10,7 @@ chatFull#2633421b flags:# can_set_username:flags.7?true has_scheduled:flags.8?tr
 
 * ID : `#2633421b`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/chatFull/](https://tl.liveproto.dev/constructor/chatFull/)
 * Telegram docs : [core.telegram.org/constructor/chatFull](https://core.telegram.org/constructor/chatFull)
 
@@ -71,4 +71,4 @@ Other constructors of this type : [`channelFull`](../../constructor/channelFull/
 * [Layer 87](../../layer/87/README.md) : Changed
 * [Layer 31](../../layer/31/README.md) : Changed
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

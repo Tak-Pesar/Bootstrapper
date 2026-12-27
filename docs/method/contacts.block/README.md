@@ -10,7 +10,7 @@ contacts.block#2e2e8734 flags:# my_stories_from:flags.0?true id:InputPeer = Bool
 
 * ID : `#2e2e8734`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/contacts.block/](https://tl.liveproto.dev/method/contacts.block/)
 * Telegram docs : [core.telegram.org/method/contacts.block](https://core.telegram.org/method/contacts.block)
 
@@ -46,4 +46,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 * [Layer 161](../../layer/161/README.md) : Changed
 * [Layer 119](../../layer/119/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

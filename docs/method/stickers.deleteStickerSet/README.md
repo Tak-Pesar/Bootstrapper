@@ -10,7 +10,7 @@ stickers.deleteStickerSet#87704394 stickerset:InputStickerSet = Bool;
 
 * ID : `#87704394`
 * Schema : API , Layer 233
-* Added : [Layer 154](../../layer/154/README.md)
+* Added : [Layer 153](../../layer/153/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/stickers.deleteStickerSet/](https://tl.liveproto.dev/method/stickers.deleteStickerSet/)
 * Telegram docs : [core.telegram.org/method/stickers.deleteStickerSet](https://core.telegram.org/method/stickers.deleteStickerSet)
 
@@ -38,4 +38,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 154](../../layer/154/README.md) : Added
+* [Layer 153](../../layer/153/README.md) : Added

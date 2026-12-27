@@ -27,7 +27,3 @@ Other constructors of this type : [`server_DH_params_fail`](../../constructor/se
 ## Related
 
 [`server_DH_params_fail`](../../constructor/server_DH_params_fail/README.md) , [`dh_gen_ok`](../../constructor/dh_gen_ok/README.md) , [`server_DH_inner_data`](../../constructor/server_DH_inner_data/README.md) , [`bad_server_salt`](../../constructor/bad_server_salt/README.md) , [`destroy_session_ok`](../../constructor/destroy_session_ok/README.md) , [`dh_gen_fail`](../../constructor/dh_gen_fail/README.md) , [`dh_gen_retry`](../../constructor/dh_gen_retry/README.md) , [`client_DH_inner_data`](../../constructor/client_DH_inner_data/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

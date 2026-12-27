@@ -10,7 +10,7 @@ encryptedChatDiscarded#1e1c7c45 flags:# history_deleted:flags.0?true id:int = En
 
 * ID : `#1e1c7c45`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/encryptedChatDiscarded/](https://tl.liveproto.dev/constructor/encryptedChatDiscarded/)
 * Telegram docs : [core.telegram.org/constructor/encryptedChatDiscarded](https://core.telegram.org/constructor/encryptedChatDiscarded)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`encryptedChatEmpty`](../../constructor/encry
 ## Layer history
 
 * [Layer 123](../../layer/123/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

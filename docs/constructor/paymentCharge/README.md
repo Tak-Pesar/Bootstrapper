@@ -10,7 +10,7 @@ paymentCharge#ea02c27e id:string provider_charge_id:string = PaymentCharge;
 
 * ID : `#ea02c27e`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/paymentCharge/](https://tl.liveproto.dev/constructor/paymentCharge/)
 * Telegram docs : [core.telegram.org/constructor/paymentCharge](https://core.telegram.org/constructor/paymentCharge)
 
@@ -31,4 +31,4 @@ paymentCharge#ea02c27e id:string provider_charge_id:string = PaymentCharge;
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

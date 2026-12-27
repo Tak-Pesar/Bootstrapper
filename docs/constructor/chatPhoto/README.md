@@ -10,7 +10,7 @@ chatPhoto#1c6e1c11 flags:# has_video:flags.0?true photo_id:long stripped_thumb:f
 
 * ID : `#1c6e1c11`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/chatPhoto/](https://tl.liveproto.dev/constructor/chatPhoto/)
 * Telegram docs : [core.telegram.org/constructor/chatPhoto](https://core.telegram.org/constructor/chatPhoto)
 
@@ -40,4 +40,4 @@ Other constructors of this type : [`chatPhotoEmpty`](../../constructor/chatPhoto
 * [Layer 127](../../layer/127/README.md) : Changed
 * [Layer 116](../../layer/116/README.md) : Changed
 * [Layer 98](../../layer/98/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

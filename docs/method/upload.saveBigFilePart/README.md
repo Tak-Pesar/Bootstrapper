@@ -10,7 +10,7 @@ upload.saveBigFilePart#de7b673d file_id:long file_part:int file_total_parts:int 
 
 * ID : `#de7b673d`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 9](../../layer/9/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/upload.saveBigFilePart/](https://tl.liveproto.dev/method/upload.saveBigFilePart/)
 * Telegram docs : [core.telegram.org/method/upload.saveBigFilePart](https://core.telegram.org/method/upload.saveBigFilePart)
 
@@ -47,4 +47,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 9](../../layer/9/README.md) : Added

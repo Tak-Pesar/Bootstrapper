@@ -10,7 +10,7 @@ contacts.deleteContacts#96a0e00 id:Vector<InputUser> = Updates;
 
 * ID : `#096a0e00`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/contacts.deleteContacts/](https://tl.liveproto.dev/method/contacts.deleteContacts/)
 * Telegram docs : [core.telegram.org/method/contacts.deleteContacts](https://core.telegram.org/method/contacts.deleteContacts)
 
@@ -39,4 +39,4 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 ## Layer history
 
 * [Layer 102](../../layer/102/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ inputMediaGeoPoint#f9c44144 geo_point:InputGeoPoint = InputMedia;
 
 * ID : `#f9c44144`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMediaGeoPoint/](https://tl.liveproto.dev/constructor/inputMediaGeoPoint/)
 * Telegram docs : [core.telegram.org/constructor/inputMediaGeoPoint](https://core.telegram.org/constructor/inputMediaGeoPoint)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`inputMediaEmpty`](../../constructor/inputMed
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

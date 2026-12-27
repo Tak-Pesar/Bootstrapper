@@ -35,4 +35,3 @@ Other constructors of this type : [`p_q_inner_data_dc`](../../constructor/p_q_in
 
 * [Layer 102](../../layer/102/README.md) : Added
 * [Layer 101](../../layer/101/README.md) : Removed
-* [Layer 14](../../layer/14/README.md) : Added

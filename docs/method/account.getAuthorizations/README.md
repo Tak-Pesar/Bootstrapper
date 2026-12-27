@@ -10,7 +10,7 @@ account.getAuthorizations#e320c158 = account.Authorizations;
 
 * ID : `#e320c158`
 * Schema : API , Layer 233
-* Added : [Layer 27](../../layer/27/README.md)
+* Added : [Layer 26](../../layer/26/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.getAuthorizations/](https://tl.liveproto.dev/method/account.getAuthorizations/)
 * Telegram docs : [core.telegram.org/method/account.getAuthorizations](https://core.telegram.org/method/account.getAuthorizations)
 
@@ -26,4 +26,4 @@ Constructors that can be returned : [`account.authorizations`](../../constructor
 
 ## Layer history
 
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

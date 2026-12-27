@@ -10,7 +10,7 @@ inputMediaPhoto#e3af4434 flags:# spoiler:flags.1?true live_photo:flags.2?true id
 
 * ID : `#e3af4434`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMediaPhoto/](https://tl.liveproto.dev/constructor/inputMediaPhoto/)
 * Telegram docs : [core.telegram.org/constructor/inputMediaPhoto](https://core.telegram.org/constructor/inputMediaPhoto)
 
@@ -42,4 +42,4 @@ Other constructors of this type : [`inputMediaEmpty`](../../constructor/inputMed
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 70](../../layer/70/README.md) : Changed
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

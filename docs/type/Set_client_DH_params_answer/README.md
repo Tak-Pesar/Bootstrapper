@@ -26,7 +26,3 @@ dh_gen_fail#a69dae02 nonce:int128 server_nonce:int128 new_nonce_hash3:int128 = S
 ### Returned by 1
 
 [`set_client_DH_params`](../../method/set_client_DH_params/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

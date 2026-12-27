@@ -16,7 +16,3 @@
 ```tl
 new_session_created#9ec20908 first_msg_id:long unique_id:long server_salt:long = NewSession;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

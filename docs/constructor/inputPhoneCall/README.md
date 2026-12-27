@@ -10,7 +10,7 @@ inputPhoneCall#1e36fded id:long access_hash:long = InputPhoneCall;
 
 * ID : `#1e36fded`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPhoneCall/](https://tl.liveproto.dev/constructor/inputPhoneCall/)
 * Telegram docs : [core.telegram.org/constructor/inputPhoneCall](https://core.telegram.org/constructor/inputPhoneCall)
 
@@ -31,4 +31,4 @@ inputPhoneCall#1e36fded id:long access_hash:long = InputPhoneCall;
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

@@ -22,7 +22,3 @@ pong#347773c5 msg_id:long ping_id:long = Pong;
 ### Returned by 2
 
 [`ping`](../../method/ping/README.md) , [`ping_delay_disconnect`](../../method/ping_delay_disconnect/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

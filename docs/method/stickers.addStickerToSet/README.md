@@ -44,3 +44,4 @@ Constructors that can be returned : [`messages.stickerSet`](../../constructor/me
 ## Layer history
 
 * [Layer 68](../../layer/68/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

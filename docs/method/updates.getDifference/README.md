@@ -10,7 +10,7 @@ updates.getDifference#19c2f763 flags:# pts:int pts_limit:flags.1?int pts_total_l
 
 * ID : `#19c2f763`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/updates.getDifference/](https://tl.liveproto.dev/method/updates.getDifference/)
 * Telegram docs : [core.telegram.org/method/updates.getDifference](https://core.telegram.org/method/updates.getDifference)
 
@@ -57,4 +57,5 @@ Constructors that can be returned : [`updates.differenceEmpty`](../../constructo
 
 * [Layer 159](../../layer/159/README.md) : Changed
 * [Layer 58](../../layer/58/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ upload.getWebFile#24e6818d location:InputWebFileLocation offset:int limit:int = 
 
 * ID : `#24e6818d`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/upload.getWebFile/](https://tl.liveproto.dev/method/upload.getWebFile/)
 * Telegram docs : [core.telegram.org/method/upload.getWebFile](https://core.telegram.org/method/upload.getWebFile)
 
@@ -41,4 +41,4 @@ Constructors that can be returned : [`upload.webFile`](../../constructor/upload.
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

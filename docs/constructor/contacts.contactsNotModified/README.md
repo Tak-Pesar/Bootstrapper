@@ -10,7 +10,7 @@ contacts.contactsNotModified#b74ba9d2 = contacts.Contacts;
 
 * ID : `#b74ba9d2`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/contacts.contactsNotModified/](https://tl.liveproto.dev/constructor/contacts.contactsNotModified/)
 * Telegram docs : [core.telegram.org/constructor/contacts.contactsNotModified](https://core.telegram.org/constructor/contacts.contactsNotModified)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`contacts.contacts`](../../constructor/contac
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

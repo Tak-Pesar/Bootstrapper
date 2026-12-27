@@ -10,7 +10,7 @@ contacts.importedContacts#77d01c3b imported:Vector<ImportedContact> popular_invi
 
 * ID : `#77d01c3b`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/contacts.importedContacts/](https://tl.liveproto.dev/constructor/contacts.importedContacts/)
 * Telegram docs : [core.telegram.org/constructor/contacts.importedContacts](https://core.telegram.org/constructor/contacts.importedContacts)
 
@@ -33,5 +33,6 @@ contacts.importedContacts#77d01c3b imported:Vector<ImportedContact> popular_invi
 
 ## Layer history
 
-* [Layer 70](../../layer/70/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 69](../../layer/69/README.md) : Changed
+* [Layer 13](../../layer/13/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

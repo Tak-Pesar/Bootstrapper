@@ -48,6 +48,5 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 
 ## Layer history
 
-* [Layer 61](../../layer/61/README.md) : Changed
 * [Layer 57](../../layer/57/README.md) : Changed
 * [Layer 56](../../layer/56/README.md) : Added

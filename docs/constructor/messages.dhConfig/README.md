@@ -10,7 +10,7 @@ messages.dhConfig#2c221edd g:int p:bytes version:int random:bytes = messages.DhC
 
 * ID : `#2c221edd`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.dhConfig/](https://tl.liveproto.dev/constructor/messages.dhConfig/)
 * Telegram docs : [core.telegram.org/constructor/messages.dhConfig](https://core.telegram.org/constructor/messages.dhConfig)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`messages.dhConfigNotModified`](../../constru
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

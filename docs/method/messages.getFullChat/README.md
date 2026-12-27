@@ -10,7 +10,7 @@ messages.getFullChat#aeb00b34 chat_id:long = messages.ChatFull;
 
 * ID : `#aeb00b34`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getFullChat/](https://tl.liveproto.dev/method/messages.getFullChat/)
 * Telegram docs : [core.telegram.org/method/messages.getFullChat](https://core.telegram.org/method/messages.getFullChat)
 
@@ -40,4 +40,4 @@ Constructors that can be returned : [`messages.chatFull`](../../constructor/mess
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

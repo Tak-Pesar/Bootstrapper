@@ -10,7 +10,6 @@ channels.toggleJoinRequest#ecc2618 flags:# apply_to_invites:flags.1?true channel
 
 * ID : `#0ecc2618`
 * Schema : API , Layer 233
-* Added : [Layer 142](../../layer/142/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/channels.toggleJoinRequest/](https://tl.liveproto.dev/method/channels.toggleJoinRequest/)
 * Telegram docs : [core.telegram.org/method/channels.toggleJoinRequest](https://core.telegram.org/method/channels.toggleJoinRequest)
 
@@ -43,4 +42,3 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 ## Layer history
 
 * [Layer 226](../../layer/226/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Added

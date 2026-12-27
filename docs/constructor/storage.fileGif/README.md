@@ -10,7 +10,7 @@ storage.fileGif#cae1aadf = storage.FileType;
 
 * ID : `#cae1aadf`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/storage.fileGif/](https://tl.liveproto.dev/constructor/storage.fileGif/)
 * Telegram docs : [core.telegram.org/constructor/storage.fileGif](https://core.telegram.org/constructor/storage.fileGif)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`storage.fileUnknown`](../../constructor/stor
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

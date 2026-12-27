@@ -10,7 +10,7 @@ updatesCombined#725b04c3 updates:Vector<Update> users:Vector<User> chats:Vector<
 
 * ID : `#725b04c3`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updatesCombined/](https://tl.liveproto.dev/constructor/updatesCombined/)
 * Telegram docs : [core.telegram.org/constructor/updatesCombined](https://core.telegram.org/constructor/updatesCombined)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`updatesTooLong`](../../constructor/updatesTo
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

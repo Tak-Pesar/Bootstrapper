@@ -10,7 +10,7 @@ inputWebFileGeoPointLocation#9f2221c9 geo_point:InputGeoPoint access_hash:long w
 
 * ID : `#9f2221c9`
 * Schema : API , Layer 233
-* Added : [Layer 79](../../layer/79/README.md)
+* Added : [Layer 82](../../layer/82/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputWebFileGeoPointLocation/](https://tl.liveproto.dev/constructor/inputWebFileGeoPointLocation/)
 * Telegram docs : [core.telegram.org/constructor/inputWebFileGeoPointLocation](https://core.telegram.org/constructor/inputWebFileGeoPointLocation)
 

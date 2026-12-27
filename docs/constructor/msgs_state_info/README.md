@@ -24,7 +24,3 @@ msgs_state_info#04deb57d req_msg_id:long info:bytes = MsgsStateInfo;
 ## Related
 
 [`msg_detailed_info`](../../constructor/msg_detailed_info/README.md) , [`msgs_all_info`](../../constructor/msgs_all_info/README.md) , [`msgs_state_req`](../../constructor/msgs_state_req/README.md) , [`msg_new_detailed_info`](../../constructor/msg_new_detailed_info/README.md) , [`msgs_ack`](../../constructor/msgs_ack/README.md) , [`bad_msg_notification`](../../constructor/bad_msg_notification/README.md) , [`msg_resend_req`](../../constructor/msg_resend_req/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

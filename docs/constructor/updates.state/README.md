@@ -10,7 +10,7 @@ updates.state#a56c2a3e pts:int qts:int date:int seq:int unread_count:int = updat
 
 * ID : `#a56c2a3e`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updates.state/](https://tl.liveproto.dev/constructor/updates.state/)
 * Telegram docs : [core.telegram.org/constructor/updates.state](https://core.telegram.org/constructor/updates.state)
 
@@ -30,4 +30,5 @@ updates.state#a56c2a3e pts:int qts:int date:int seq:int unread_count:int = updat
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

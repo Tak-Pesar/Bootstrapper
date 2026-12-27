@@ -10,7 +10,7 @@ paymentRequestedInfo#909c3f94 flags:# name:flags.0?string phone:flags.1?string e
 
 * ID : `#909c3f94`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/paymentRequestedInfo/](https://tl.liveproto.dev/constructor/paymentRequestedInfo/)
 * Telegram docs : [core.telegram.org/constructor/paymentRequestedInfo](https://core.telegram.org/constructor/paymentRequestedInfo)
 
@@ -34,4 +34,4 @@ paymentRequestedInfo#909c3f94 flags:# name:flags.0?string phone:flags.1?string e
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

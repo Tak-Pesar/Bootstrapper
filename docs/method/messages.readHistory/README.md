@@ -10,7 +10,7 @@ messages.readHistory#e306d3a peer:InputPeer max_id:int = messages.AffectedMessag
 
 * ID : `#0e306d3a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.readHistory/](https://tl.liveproto.dev/method/messages.readHistory/)
 * Telegram docs : [core.telegram.org/method/messages.readHistory](https://core.telegram.org/method/messages.readHistory)
 
@@ -44,6 +44,6 @@ Constructors that can be returned : [`messages.affectedMessages`](../../construc
 ## Layer history
 
 * [Layer 40](../../layer/40/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 17](../../layer/17/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

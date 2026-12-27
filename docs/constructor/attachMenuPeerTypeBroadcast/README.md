@@ -10,7 +10,6 @@ attachMenuPeerTypeBroadcast#7bfbdefc = AttachMenuPeerType;
 
 * ID : `#7bfbdefc`
 * Schema : API , Layer 233
-* Added : [Layer 142](../../layer/142/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/attachMenuPeerTypeBroadcast/](https://tl.liveproto.dev/constructor/attachMenuPeerTypeBroadcast/)
 * Telegram docs : [core.telegram.org/constructor/attachMenuPeerTypeBroadcast](https://core.telegram.org/constructor/attachMenuPeerTypeBroadcast)
 
@@ -23,7 +22,3 @@ Other constructors of this type : [`attachMenuPeerTypeSameBotPM`](../../construc
 ## Related
 
 [`attachMenuPeerTypeChat`](../../constructor/attachMenuPeerTypeChat/README.md) , [`attachMenuPeerTypePM`](../../constructor/attachMenuPeerTypePM/README.md) , [`attachMenuPeerTypeBotPM`](../../constructor/attachMenuPeerTypeBotPM/README.md) , [`attachMenuPeerTypeSameBotPM`](../../constructor/attachMenuPeerTypeSameBotPM/README.md) , [`requestPeerTypeBroadcast`](../../constructor/requestPeerTypeBroadcast/README.md) , [`inlineQueryPeerTypeBroadcast`](../../constructor/inlineQueryPeerTypeBroadcast/README.md) , [`attachMenuBot`](../../constructor/attachMenuBot/README.md) , [`attachMenuBots`](../../constructor/attachMenuBots/README.md)
-
-## Layer history
-
-* [Layer 142](../../layer/142/README.md) : Added

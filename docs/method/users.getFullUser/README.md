@@ -10,7 +10,7 @@ users.getFullUser#b60f5918 id:InputUser = users.UserFull;
 
 * ID : `#b60f5918`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/users.getFullUser/](https://tl.liveproto.dev/method/users.getFullUser/)
 * Telegram docs : [core.telegram.org/method/users.getFullUser](https://core.telegram.org/method/users.getFullUser)
 
@@ -43,4 +43,4 @@ Constructors that can be returned : [`users.userFull`](../../constructor/users.u
 ## Layer history
 
 * [Layer 135](../../layer/135/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ messages.setTyping#58943ee2 flags:# peer:InputPeer top_msg_id:flags.0?int action
 
 * ID : `#58943ee2`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.setTyping/](https://tl.liveproto.dev/method/messages.setTyping/)
 * Telegram docs : [core.telegram.org/method/messages.setTyping](https://core.telegram.org/method/messages.setTyping)
 
@@ -59,5 +59,5 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 ## Layer history
 
 * [Layer 119](../../layer/119/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ phoneCallDiscarded#50ca4de1 flags:# need_rating:flags.2?true need_debug:flags.3?
 
 * ID : `#50ca4de1`
 * Schema : API , Layer 233
-* Added : [Layer 61](../../layer/61/README.md)
+* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/phoneCallDiscarded/](https://tl.liveproto.dev/constructor/phoneCallDiscarded/)
 * Telegram docs : [core.telegram.org/constructor/phoneCallDiscarded](https://core.telegram.org/constructor/phoneCallDiscarded)
 
@@ -42,5 +42,4 @@ Other constructors of this type : [`phoneCallEmpty`](../../constructor/phoneCall
 * [Layer 196](../../layer/196/README.md) : Changed
 * [Layer 117](../../layer/117/README.md) : Changed
 * [Layer 98](../../layer/98/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Added
+* [Layer 65](../../layer/65/README.md) : Added

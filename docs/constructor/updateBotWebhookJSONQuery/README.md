@@ -10,7 +10,6 @@ updateBotWebhookJSONQuery#9b9240a6 query_id:long data:DataJSON timeout:int = Upd
 
 * ID : `#9b9240a6`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateBotWebhookJSONQuery/](https://tl.liveproto.dev/constructor/updateBotWebhookJSONQuery/)
 * Telegram docs : [core.telegram.org/constructor/updateBotWebhookJSONQuery](https://core.telegram.org/constructor/updateBotWebhookJSONQuery)
 
@@ -31,7 +30,3 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 ## Related
 
 [`updateBotWebhookJSON`](../../constructor/updateBotWebhookJSON/README.md) , [`updateBotCallbackQuery`](../../constructor/updateBotCallbackQuery/README.md) , [`updateBotInlineQuery`](../../constructor/updateBotInlineQuery/README.md) , [`updateBotPrecheckoutQuery`](../../constructor/updateBotPrecheckoutQuery/README.md) , [`updateBotShippingQuery`](../../constructor/updateBotShippingQuery/README.md) , [`updateBotWidgetQuery`](../../constructor/updateBotWidgetQuery/README.md) , [`updateBotGuestChatQuery`](../../constructor/updateBotGuestChatQuery/README.md) , [`updateBotWidgetCopyQuery`](../../constructor/updateBotWidgetCopyQuery/README.md)
-
-## Layer history
-
-* [Layer 65](../../layer/65/README.md) : Added

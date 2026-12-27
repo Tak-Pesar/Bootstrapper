@@ -11,6 +11,8 @@ Compared with layer 126
 * Next : [Layer 128](../../layer/128/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/127/](https://tl.liveproto.dev/layer/127/)
 
+The previous layer was archived from another official client , so a few of these differences belong to the client and not to the layer : telegramdesktop/tdesktop , tdlib/td
+
 ## Methods `+3 ~5`
 
 ### Added 3

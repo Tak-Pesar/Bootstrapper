@@ -148,5 +148,4 @@ Other constructors of this type : [`chatFull`](../../constructor/chatFull/README
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 49](../../layer/49/README.md) : Changed
 * [Layer 41](../../layer/41/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Added

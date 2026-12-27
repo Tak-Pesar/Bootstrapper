@@ -16,7 +16,3 @@
 ```tl
 msgs_state_info#04deb57d req_msg_id:long info:bytes = MsgsStateInfo;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

@@ -10,7 +10,7 @@ dcOption#18b7a10d flags:# ipv6:flags.0?true media_only:flags.1?true tcpo_only:fl
 
 * ID : `#18b7a10d`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/dcOption/](https://tl.liveproto.dev/constructor/dcOption/)
 * Telegram docs : [core.telegram.org/constructor/dcOption](https://core.telegram.org/constructor/dcOption)
 
@@ -40,11 +40,9 @@ dcOption#18b7a10d flags:# ipv6:flags.0?true media_only:flags.1?true tcpo_only:fl
 
 ## Layer history
 
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 78](../../layer/78/README.md) : Changed
 * [Layer 68](../../layer/68/README.md) : Changed
 * [Layer 66](../../layer/66/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
-* [Layer 31](../../layer/31/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 30](../../layer/30/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ messages.sendMessage#fef48f62 flags:# no_webpage:flags.1?true silent:flags.5?tru
 
 * ID : `#fef48f62`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.sendMessage/](https://tl.liveproto.dev/method/messages.sendMessage/)
 * Telegram docs : [core.telegram.org/method/messages.sendMessage](https://core.telegram.org/method/messages.sendMessage)
 
@@ -153,10 +153,9 @@ Constructors that can be returned : [`updatesTooLong`](../../constructor/updates
 * [Layer 105](../../layer/105/README.md) : Changed
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 36](../../layer/36/README.md) : Changed
 * [Layer 34](../../layer/34/README.md) : Changed
 * [Layer 31](../../layer/31/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
+* [Layer 26](../../layer/26/README.md) : Changed
 * [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

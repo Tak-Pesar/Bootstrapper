@@ -10,7 +10,7 @@ messages.sendEncrypted#44fa7a15 flags:# silent:flags.0?true peer:InputEncryptedC
 
 * ID : `#44fa7a15`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.sendEncrypted/](https://tl.liveproto.dev/method/messages.sendEncrypted/)
 * Telegram docs : [core.telegram.org/method/messages.sendEncrypted](https://core.telegram.org/method/messages.sendEncrypted)
 
@@ -48,4 +48,4 @@ Constructors that can be returned : [`messages.sentEncryptedMessage`](../../cons
 ## Layer history
 
 * [Layer 118](../../layer/118/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

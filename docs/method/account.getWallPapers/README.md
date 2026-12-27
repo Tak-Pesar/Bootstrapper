@@ -10,7 +10,7 @@ account.getWallPapers#7967d36 hash:long = account.WallPapers;
 
 * ID : `#07967d36`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.getWallPapers/](https://tl.liveproto.dev/method/account.getWallPapers/)
 * Telegram docs : [core.telegram.org/method/account.getWallPapers](https://core.telegram.org/method/account.getWallPapers)
 
@@ -34,4 +34,4 @@ Constructors that can be returned : [`account.wallPapersNotModified`](../../cons
 
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 93](../../layer/93/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

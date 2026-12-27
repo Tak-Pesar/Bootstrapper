@@ -10,7 +10,7 @@ initConnection#c1cd5ea9 {X:Type} flags:# api_id:int device_model:string system_v
 
 * ID : `#c1cd5ea9`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 9](../../layer/9/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/initConnection/](https://tl.liveproto.dev/method/initConnection/)
 * Telegram docs : [core.telegram.org/method/initConnection](https://core.telegram.org/method/initConnection)
 
@@ -49,5 +49,4 @@ initConnection#c1cd5ea9 {X:Type} flags:# api_id:int device_model:string system_v
 * [Layer 112](../../layer/112/README.md) : Changed
 * [Layer 78](../../layer/78/README.md) : Changed
 * [Layer 67](../../layer/67/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 9](../../layer/9/README.md) : Added

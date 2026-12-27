@@ -53,7 +53,3 @@ inputInvoiceStarGiftAuctionBid#1ecafa10 flags:# hide_name:flags.0?true update_bi
 ### Accepted by 4
 
 [`payments.getPaymentForm`](../../method/payments.getPaymentForm/README.md) , [`payments.sendPaymentForm`](../../method/payments.sendPaymentForm/README.md) , [`payments.sendStarsForm`](../../method/payments.sendStarsForm/README.md) , [`payments.validateRequestedInfo`](../../method/payments.validateRequestedInfo/README.md)
-
-## Layer history
-
-* [Layer 142](../../layer/142/README.md) : Added

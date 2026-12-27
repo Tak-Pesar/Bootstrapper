@@ -10,7 +10,7 @@ stickers.changeSticker#f5537ebc flags:# sticker:InputDocument emoji:flags.0?stri
 
 * ID : `#f5537ebc`
 * Schema : API , Layer 233
-* Added : [Layer 154](../../layer/154/README.md)
+* Added : [Layer 153](../../layer/153/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/stickers.changeSticker/](https://tl.liveproto.dev/method/stickers.changeSticker/)
 * Telegram docs : [core.telegram.org/method/stickers.changeSticker](https://core.telegram.org/method/stickers.changeSticker)
 
@@ -42,4 +42,4 @@ Constructors that can be returned : [`messages.stickerSet`](../../constructor/me
 
 ## Layer history
 
-* [Layer 154](../../layer/154/README.md) : Added
+* [Layer 153](../../layer/153/README.md) : Added

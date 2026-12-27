@@ -10,7 +10,7 @@ inputMediaContact#f8ab7dfb phone_number:string first_name:string last_name:strin
 
 * ID : `#f8ab7dfb`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMediaContact/](https://tl.liveproto.dev/constructor/inputMediaContact/)
 * Telegram docs : [core.telegram.org/constructor/inputMediaContact](https://core.telegram.org/constructor/inputMediaContact)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`inputMediaEmpty`](../../constructor/inputMed
 ## Layer history
 
 * [Layer 82](../../layer/82/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

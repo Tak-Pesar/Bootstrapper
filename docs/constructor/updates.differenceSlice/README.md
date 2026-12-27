@@ -10,7 +10,7 @@ updates.differenceSlice#a8fb1981 new_messages:Vector<Message> new_encrypted_mess
 
 * ID : `#a8fb1981`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updates.differenceSlice/](https://tl.liveproto.dev/constructor/updates.differenceSlice/)
 * Telegram docs : [core.telegram.org/constructor/updates.differenceSlice](https://core.telegram.org/constructor/updates.differenceSlice)
 
@@ -38,4 +38,5 @@ Other constructors of this type : [`updates.differenceEmpty`](../../constructor/
 ## Layer history
 
 * [Layer 234](../../layer/234/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

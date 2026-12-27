@@ -10,7 +10,7 @@ userStatusOnline#edb93949 expires:int = UserStatus;
 
 * ID : `#edb93949`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/userStatusOnline/](https://tl.liveproto.dev/constructor/userStatusOnline/)
 * Telegram docs : [core.telegram.org/constructor/userStatusOnline](https://core.telegram.org/constructor/userStatusOnline)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`userStatusEmpty`](../../constructor/userStat
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

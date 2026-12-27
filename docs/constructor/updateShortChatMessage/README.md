@@ -10,7 +10,7 @@ updateShortChatMessage#4d6deea5 flags:# out:flags.1?true mentioned:flags.4?true 
 
 * ID : `#4d6deea5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateShortChatMessage/](https://tl.liveproto.dev/constructor/updateShortChatMessage/)
 * Telegram docs : [core.telegram.org/constructor/updateShortChatMessage](https://core.telegram.org/constructor/updateShortChatMessage)
 
@@ -54,8 +54,8 @@ Other constructors of this type : [`updatesTooLong`](../../constructor/updatesTo
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 48](../../layer/48/README.md) : Changed
 * [Layer 45](../../layer/45/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
 * [Layer 34](../../layer/34/README.md) : Changed
 * [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

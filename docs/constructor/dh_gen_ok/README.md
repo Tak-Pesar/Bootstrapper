@@ -27,7 +27,3 @@ Other constructors of this type : [`dh_gen_retry`](../../constructor/dh_gen_retr
 ## Related
 
 [`dh_gen_fail`](../../constructor/dh_gen_fail/README.md) , [`dh_gen_retry`](../../constructor/dh_gen_retry/README.md) , [`server_DH_params_ok`](../../constructor/server_DH_params_ok/README.md) , [`destroy_session_ok`](../../constructor/destroy_session_ok/README.md) , [`client_DH_inner_data`](../../constructor/client_DH_inner_data/README.md) , [`destroy_auth_key_ok`](../../constructor/destroy_auth_key_ok/README.md) , [`server_DH_inner_data`](../../constructor/server_DH_inner_data/README.md) , [`server_DH_params_fail`](../../constructor/server_DH_params_fail/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

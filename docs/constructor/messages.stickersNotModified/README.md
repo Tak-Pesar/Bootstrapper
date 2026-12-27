@@ -10,7 +10,7 @@ messages.stickersNotModified#f1749a22 = messages.Stickers;
 
 * ID : `#f1749a22`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
+* Added : [Layer 22](../../layer/22/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.stickersNotModified/](https://tl.liveproto.dev/constructor/messages.stickersNotModified/)
 * Telegram docs : [core.telegram.org/constructor/messages.stickersNotModified](https://core.telegram.org/constructor/messages.stickersNotModified)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`messages.stickers`](../../constructor/messag
 
 ## Layer history
 
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 22](../../layer/22/README.md) : Added

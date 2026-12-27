@@ -10,7 +10,7 @@ inputEncryptedFileLocation#f5235d55 id:long access_hash:long = InputFileLocation
 
 * ID : `#f5235d55`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputEncryptedFileLocation/](https://tl.liveproto.dev/constructor/inputEncryptedFileLocation/)
 * Telegram docs : [core.telegram.org/constructor/inputEncryptedFileLocation](https://core.telegram.org/constructor/inputEncryptedFileLocation)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`inputFileLocation`](../../constructor/inputF
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

@@ -10,7 +10,7 @@ updateShort#78d4dec1 update:Update date:int = Updates;
 
 * ID : `#78d4dec1`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/updateShort/](https://tl.liveproto.dev/constructor/updateShort/)
 * Telegram docs : [core.telegram.org/constructor/updateShort](https://core.telegram.org/constructor/updateShort)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`updatesTooLong`](../../constructor/updatesTo
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

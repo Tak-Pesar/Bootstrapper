@@ -33,5 +33,4 @@ Other constructors of this type : [`replyKeyboardForceReply`](../../constructor/
 
 ## Layer history
 
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 31](../../layer/31/README.md) : Added

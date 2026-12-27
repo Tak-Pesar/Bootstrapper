@@ -10,7 +10,7 @@ geoPointEmpty#1117dd5f = GeoPoint;
 
 * ID : `#1117dd5f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/geoPointEmpty/](https://tl.liveproto.dev/constructor/geoPointEmpty/)
 * Telegram docs : [core.telegram.org/constructor/geoPointEmpty](https://core.telegram.org/constructor/geoPointEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`geoPoint`](../../constructor/geoPoint/README
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

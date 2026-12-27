@@ -21,4 +21,3 @@ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 
 * [Layer 102](../../layer/102/README.md) : Added
 * [Layer 101](../../layer/101/README.md) : Removed
-* [Layer 14](../../layer/14/README.md) : Added

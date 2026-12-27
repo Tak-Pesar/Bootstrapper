@@ -10,7 +10,7 @@ geoPoint#b2a2f663 flags:# long:double lat:double access_hash:long accuracy_radiu
 
 * ID : `#b2a2f663`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/geoPoint/](https://tl.liveproto.dev/constructor/geoPoint/)
 * Telegram docs : [core.telegram.org/constructor/geoPoint](https://core.telegram.org/constructor/geoPoint)
 
@@ -38,4 +38,4 @@ Other constructors of this type : [`geoPointEmpty`](../../constructor/geoPointEm
 
 * [Layer 120](../../layer/120/README.md) : Changed
 * [Layer 82](../../layer/82/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

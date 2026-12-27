@@ -10,7 +10,7 @@ messages.dialogsSlice#71e094f3 count:int dialogs:Vector<Dialog> messages:Vector<
 
 * ID : `#71e094f3`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.dialogsSlice/](https://tl.liveproto.dev/constructor/messages.dialogsSlice/)
 * Telegram docs : [core.telegram.org/constructor/messages.dialogsSlice](https://core.telegram.org/constructor/messages.dialogsSlice)
 
@@ -37,4 +37,4 @@ Other constructors of this type : [`messages.dialogs`](../../constructor/message
 ## Layer history
 
 * [Layer 234](../../layer/234/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

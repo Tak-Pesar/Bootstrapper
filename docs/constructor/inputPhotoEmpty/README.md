@@ -10,7 +10,7 @@ inputPhotoEmpty#1cd7bf0d = InputPhoto;
 
 * ID : `#1cd7bf0d`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputPhotoEmpty/](https://tl.liveproto.dev/constructor/inputPhotoEmpty/)
 * Telegram docs : [core.telegram.org/constructor/inputPhotoEmpty](https://core.telegram.org/constructor/inputPhotoEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputPhoto`](../../constructor/inputPhoto/RE
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

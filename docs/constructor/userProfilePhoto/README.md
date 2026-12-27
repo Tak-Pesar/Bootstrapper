@@ -10,7 +10,7 @@ userProfilePhoto#82d1f706 flags:# has_video:flags.0?true personal:flags.2?true p
 
 * ID : `#82d1f706`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/userProfilePhoto/](https://tl.liveproto.dev/constructor/userProfilePhoto/)
 * Telegram docs : [core.telegram.org/constructor/userProfilePhoto](https://core.telegram.org/constructor/userProfilePhoto)
 
@@ -42,4 +42,5 @@ Other constructors of this type : [`userProfilePhotoEmpty`](../../constructor/us
 * [Layer 127](../../layer/127/README.md) : Changed
 * [Layer 116](../../layer/116/README.md) : Changed
 * [Layer 98](../../layer/98/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 2](../../layer/2/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

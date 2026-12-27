@@ -10,7 +10,7 @@ payments.sendPaymentForm#2d03522f flags:# form_id:long invoice:InputInvoice requ
 
 * ID : `#2d03522f`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/payments.sendPaymentForm/](https://tl.liveproto.dev/method/payments.sendPaymentForm/)
 * Telegram docs : [core.telegram.org/method/payments.sendPaymentForm](https://core.telegram.org/method/payments.sendPaymentForm)
 
@@ -49,6 +49,5 @@ Constructors that can be returned : [`payments.paymentResult`](../../constructor
 
 ## Layer history
 
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 127](../../layer/127/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

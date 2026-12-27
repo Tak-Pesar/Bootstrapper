@@ -16,7 +16,3 @@
 ```tl
 msgs_state_req#da69fb52 msg_ids:Vector<long> = MsgsStateReq;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

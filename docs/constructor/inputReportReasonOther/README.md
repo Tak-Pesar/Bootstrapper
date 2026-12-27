@@ -28,3 +28,4 @@ Other constructors of this type : [`inputReportReasonSpam`](../../constructor/in
 
 * [Layer 124](../../layer/124/README.md) : Changed
 * [Layer 43](../../layer/43/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

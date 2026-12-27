@@ -10,7 +10,6 @@ payments.exportInvoice#f91b065 invoice_media:InputMedia = payments.ExportedInvoi
 
 * ID : `#0f91b065`
 * Schema : API , Layer 233
-* Added : [Layer 142](../../layer/142/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/payments.exportInvoice/](https://tl.liveproto.dev/method/payments.exportInvoice/)
 * Telegram docs : [core.telegram.org/method/payments.exportInvoice](https://core.telegram.org/method/payments.exportInvoice)
 
@@ -43,4 +42,3 @@ Constructors that can be returned : [`payments.exportedInvoice`](../../construct
 ## Layer history
 
 * [Layer 143](../../layer/143/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Added

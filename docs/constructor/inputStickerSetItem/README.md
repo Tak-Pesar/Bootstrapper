@@ -34,5 +34,6 @@ inputStickerSetItem#32da9e9c flags:# document:InputDocument emoji:string mask_co
 
 ## Layer history
 
-* [Layer 154](../../layer/154/README.md) : Changed
+* [Layer 153](../../layer/153/README.md) : Changed
 * [Layer 67](../../layer/67/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

@@ -10,7 +10,7 @@ sendMessageUploadPhotoAction#d1d34a26 progress:int = SendMessageAction;
 
 * ID : `#d1d34a26`
 * Schema : API , Layer 233
-* Added : [Layer 18](../../layer/18/README.md)
+* Added : [Layer 17](../../layer/17/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/sendMessageUploadPhotoAction/](https://tl.liveproto.dev/constructor/sendMessageUploadPhotoAction/)
 * Telegram docs : [core.telegram.org/constructor/sendMessageUploadPhotoAction](https://core.telegram.org/constructor/sendMessageUploadPhotoAction)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`sendMessageTypingAction`](../../constructor/
 ## Layer history
 
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Added

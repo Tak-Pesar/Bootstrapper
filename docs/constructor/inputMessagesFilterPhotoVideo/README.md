@@ -10,7 +10,7 @@ inputMessagesFilterPhotoVideo#56e9f0e4 = MessagesFilter;
 
 * ID : `#56e9f0e4`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMessagesFilterPhotoVideo/](https://tl.liveproto.dev/constructor/inputMessagesFilterPhotoVideo/)
 * Telegram docs : [core.telegram.org/constructor/inputMessagesFilterPhotoVideo](https://core.telegram.org/constructor/inputMessagesFilterPhotoVideo)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputMessagesFilterEmpty`](../../constructor
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

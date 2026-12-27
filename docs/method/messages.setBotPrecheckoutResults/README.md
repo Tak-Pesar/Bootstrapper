@@ -8,7 +8,7 @@ messages.setBotPrecheckoutResults#9c2dd95 flags:# success:flags.1?true query_id:
 
 * ID : `#09c2dd95`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.setBotPrecheckoutResults/](https://tl.liveproto.dev/method/messages.setBotPrecheckoutResults/)
 * Telegram docs : [core.telegram.org/method/messages.setBotPrecheckoutResults](https://core.telegram.org/method/messages.setBotPrecheckoutResults)
 
@@ -40,4 +40,4 @@ Constructors that can be returned : [`boolFalse`](../../constructor/boolFalse/RE
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

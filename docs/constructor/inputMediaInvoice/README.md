@@ -10,7 +10,7 @@ inputMediaInvoice#405fef0d flags:# title:string description:string photo:flags.0
 
 * ID : `#405fef0d`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputMediaInvoice/](https://tl.liveproto.dev/constructor/inputMediaInvoice/)
 * Telegram docs : [core.telegram.org/constructor/inputMediaInvoice](https://core.telegram.org/constructor/inputMediaInvoice)
 
@@ -45,4 +45,4 @@ Other constructors of this type : [`inputMediaEmpty`](../../constructor/inputMed
 * [Layer 146](../../layer/146/README.md) : Changed
 * [Layer 127](../../layer/127/README.md) : Changed
 * [Layer 73](../../layer/73/README.md) : Changed
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

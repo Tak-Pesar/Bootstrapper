@@ -28,4 +28,4 @@ account.authorizations#4bff8ea0 authorization_ttl_days:int authorizations:Vector
 
 ## Layer history
 
-* [Layer 27](../../layer/27/README.md) : Added
+* [Layer 26](../../layer/26/README.md) : Added

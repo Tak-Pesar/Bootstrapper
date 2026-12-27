@@ -10,7 +10,7 @@ inputNotifyPeer#b8bc5b0c peer:InputPeer = InputNotifyPeer;
 
 * ID : `#b8bc5b0c`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputNotifyPeer/](https://tl.liveproto.dev/constructor/inputNotifyPeer/)
 * Telegram docs : [core.telegram.org/constructor/inputNotifyPeer](https://core.telegram.org/constructor/inputNotifyPeer)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`inputNotifyUsers`](../../constructor/inputNo
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

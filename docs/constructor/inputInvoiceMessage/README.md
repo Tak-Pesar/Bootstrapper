@@ -10,7 +10,6 @@ inputInvoiceMessage#c5b56859 peer:InputPeer msg_id:int = InputInvoice;
 
 * ID : `#c5b56859`
 * Schema : API , Layer 233
-* Added : [Layer 142](../../layer/142/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputInvoiceMessage/](https://tl.liveproto.dev/constructor/inputInvoiceMessage/)
 * Telegram docs : [core.telegram.org/constructor/inputInvoiceMessage](https://core.telegram.org/constructor/inputInvoiceMessage)
 
@@ -30,7 +29,3 @@ Other constructors of this type : [`inputInvoiceSlug`](../../constructor/inputIn
 ## Related
 
 [`inputBotInlineMessageMediaInvoice`](../../constructor/inputBotInlineMessageMediaInvoice/README.md) , [`inputInvoiceSlug`](../../constructor/inputInvoiceSlug/README.md) , [`inputInvoiceStars`](../../constructor/inputInvoiceStars/README.md) , [`inputMediaInvoice`](../../constructor/inputMediaInvoice/README.md) , [`inputMessageID`](../../constructor/inputMessageID/README.md) , [`inputMessagePinned`](../../constructor/inputMessagePinned/README.md) , [`inputRichMessage`](../../constructor/inputRichMessage/README.md) , [`messageMediaInvoice`](../../constructor/messageMediaInvoice/README.md)
-
-## Layer history
-
-* [Layer 142](../../layer/142/README.md) : Added

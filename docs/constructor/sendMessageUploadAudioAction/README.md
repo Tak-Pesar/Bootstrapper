@@ -10,7 +10,7 @@ sendMessageUploadAudioAction#f351d7ab progress:int = SendMessageAction;
 
 * ID : `#f351d7ab`
 * Schema : API , Layer 233
-* Added : [Layer 18](../../layer/18/README.md)
+* Added : [Layer 17](../../layer/17/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/sendMessageUploadAudioAction/](https://tl.liveproto.dev/constructor/sendMessageUploadAudioAction/)
 * Telegram docs : [core.telegram.org/constructor/sendMessageUploadAudioAction](https://core.telegram.org/constructor/sendMessageUploadAudioAction)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`sendMessageTypingAction`](../../constructor/
 ## Layer history
 
 * [Layer 28](../../layer/28/README.md) : Changed
-* [Layer 18](../../layer/18/README.md) : Added
+* [Layer 17](../../layer/17/README.md) : Added

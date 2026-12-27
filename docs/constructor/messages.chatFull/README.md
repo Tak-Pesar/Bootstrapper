@@ -10,7 +10,7 @@ messages.chatFull#e5d7d19c full_chat:ChatFull chats:Vector<Chat> users:Vector<Us
 
 * ID : `#e5d7d19c`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.chatFull/](https://tl.liveproto.dev/constructor/messages.chatFull/)
 * Telegram docs : [core.telegram.org/constructor/messages.chatFull](https://core.telegram.org/constructor/messages.chatFull)
 
@@ -32,4 +32,4 @@ messages.chatFull#e5d7d19c full_chat:ChatFull chats:Vector<Chat> users:Vector<Us
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

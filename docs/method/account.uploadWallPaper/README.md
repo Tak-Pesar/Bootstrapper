@@ -10,7 +10,7 @@ account.uploadWallPaper#e39a8f03 flags:# for_chat:flags.0?true file:InputFile mi
 
 * ID : `#e39a8f03`
 * Schema : API , Layer 233
-* Added : [Layer 93](../../layer/93/README.md)
+* Added : [Layer 95](../../layer/95/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/account.uploadWallPaper/](https://tl.liveproto.dev/method/account.uploadWallPaper/)
 * Telegram docs : [core.telegram.org/method/account.uploadWallPaper](https://core.telegram.org/method/account.uploadWallPaper)
 
@@ -44,5 +44,5 @@ Constructors that can be returned : [`wallPaper`](../../constructor/wallPaper/RE
 ## Layer history
 
 * [Layer 158](../../layer/158/README.md) : Changed
-* [Layer 95](../../layer/95/README.md) : Changed
+* [Layer 95](../../layer/95/README.md) : Added
 * [Layer 93](../../layer/93/README.md) : Added

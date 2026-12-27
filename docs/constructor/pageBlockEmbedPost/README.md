@@ -39,5 +39,4 @@ Other constructors of this type : [`pageBlockUnsupported`](../../constructor/pag
 ## Layer history
 
 * [Layer 88](../../layer/88/README.md) : Changed
-* [Layer 61](../../layer/61/README.md) : Changed
 * [Layer 59](../../layer/59/README.md) : Added

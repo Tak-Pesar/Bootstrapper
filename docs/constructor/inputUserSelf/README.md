@@ -10,7 +10,7 @@ inputUserSelf#f7c1b13f = InputUser;
 
 * ID : `#f7c1b13f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputUserSelf/](https://tl.liveproto.dev/constructor/inputUserSelf/)
 * Telegram docs : [core.telegram.org/constructor/inputUserSelf](https://core.telegram.org/constructor/inputUserSelf)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputUserEmpty`](../../constructor/inputUser
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

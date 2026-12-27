@@ -10,7 +10,7 @@ inputEncryptedFileEmpty#1837c364 = InputEncryptedFile;
 
 * ID : `#1837c364`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputEncryptedFileEmpty/](https://tl.liveproto.dev/constructor/inputEncryptedFileEmpty/)
 * Telegram docs : [core.telegram.org/constructor/inputEncryptedFileEmpty](https://core.telegram.org/constructor/inputEncryptedFileEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`inputEncryptedFileUploaded`](../../construct
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

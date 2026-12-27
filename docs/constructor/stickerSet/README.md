@@ -62,6 +62,5 @@ stickerSet#2dd14edc flags:# archived:flags.1?true official:flags.2?true masks:fl
 * [Layer 76](../../layer/76/README.md) : Changed
 * [Layer 56](../../layer/56/README.md) : Changed
 * [Layer 54](../../layer/54/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 32](../../layer/32/README.md) : Changed
 * [Layer 29](../../layer/29/README.md) : Added

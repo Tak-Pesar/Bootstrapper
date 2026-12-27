@@ -10,7 +10,7 @@ peerChat#36c6019a chat_id:long = Peer;
 
 * ID : `#36c6019a`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/peerChat/](https://tl.liveproto.dev/constructor/peerChat/)
 * Telegram docs : [core.telegram.org/constructor/peerChat](https://core.telegram.org/constructor/peerChat)
 
@@ -33,4 +33,4 @@ Other constructors of this type : [`peerUser`](../../constructor/peerUser/README
 ## Layer history
 
 * [Layer 133](../../layer/133/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

@@ -10,7 +10,7 @@ encryptedChatEmpty#ab7ec0a0 id:int = EncryptedChat;
 
 * ID : `#ab7ec0a0`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/encryptedChatEmpty/](https://tl.liveproto.dev/constructor/encryptedChatEmpty/)
 * Telegram docs : [core.telegram.org/constructor/encryptedChatEmpty](https://core.telegram.org/constructor/encryptedChatEmpty)
 
@@ -32,4 +32,4 @@ Other constructors of this type : [`encryptedChatWaiting`](../../constructor/enc
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

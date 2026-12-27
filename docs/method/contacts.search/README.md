@@ -10,7 +10,7 @@ contacts.search#5f58d0f flags:# broadcasts:flags.0?true bots:flags.1?true q:stri
 
 * ID : `#05f58d0f`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 18](../../layer/18/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/contacts.search/](https://tl.liveproto.dev/method/contacts.search/)
 * Telegram docs : [core.telegram.org/method/contacts.search](https://core.telegram.org/method/contacts.search)
 
@@ -40,4 +40,4 @@ Constructors that can be returned : [`contacts.found`](../../constructor/contact
 ## Layer history
 
 * [Layer 227](../../layer/227/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 18](../../layer/18/README.md) : Added

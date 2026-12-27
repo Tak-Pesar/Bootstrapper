@@ -10,7 +10,7 @@ account.password#957b50fb flags:# has_recovery:flags.0?true has_secure_values:fl
 
 * ID : `#957b50fb`
 * Schema : API , Layer 233
-* Added : [Layer 25](../../layer/25/README.md)
+* Added : [Layer 27](../../layer/27/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/account.password/](https://tl.liveproto.dev/constructor/account.password/)
 * Telegram docs : [core.telegram.org/constructor/account.password](https://core.telegram.org/constructor/account.password)
 
@@ -48,5 +48,4 @@ account.password#957b50fb flags:# has_recovery:flags.0?true has_secure_values:fl
 * [Layer 84](../../layer/84/README.md) : Changed
 * [Layer 83](../../layer/83/README.md) : Changed
 * [Layer 80](../../layer/80/README.md) : Changed
-* [Layer 27](../../layer/27/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Added
+* [Layer 27](../../layer/27/README.md) : Added

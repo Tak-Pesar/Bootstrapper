@@ -10,7 +10,7 @@ messages.getHistory#4423e6c5 peer:InputPeer offset_id:int offset_date:int add_of
 
 * ID : `#4423e6c5`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.getHistory/](https://tl.liveproto.dev/method/messages.getHistory/)
 * Telegram docs : [core.telegram.org/method/messages.getHistory](https://core.telegram.org/method/messages.getHistory)
 
@@ -56,4 +56,4 @@ Constructors that can be returned : [`messages.messages`](../../constructor/mess
 * [Layer 72](../../layer/72/README.md) : Changed
 * [Layer 46](../../layer/46/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

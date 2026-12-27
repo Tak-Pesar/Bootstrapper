@@ -10,6 +10,8 @@ Compared with layer 237
 * Previous : [Layer 237](../../layer/237/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/238/](https://tl.liveproto.dev/layer/238/)
 
+The previous layer was archived from another official client , so a few of these differences belong to the client and not to the layer : telegramdesktop/tdesktop , tdlib/td
+
 ## Methods `-6`
 
 ### Removed 6

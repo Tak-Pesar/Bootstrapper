@@ -10,7 +10,7 @@ payments.getSavedInfo#227d824b = payments.SavedInfo;
 
 * ID : `#227d824b`
 * Schema : API , Layer 233
-* Added : [Layer 65](../../layer/65/README.md)
+* Added : [Layer 64](../../layer/64/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/payments.getSavedInfo/](https://tl.liveproto.dev/method/payments.getSavedInfo/)
 * Telegram docs : [core.telegram.org/method/payments.getSavedInfo](https://core.telegram.org/method/payments.getSavedInfo)
 
@@ -26,4 +26,4 @@ Constructors that can be returned : [`payments.savedInfo`](../../constructor/pay
 
 ## Layer history
 
-* [Layer 65](../../layer/65/README.md) : Added
+* [Layer 64](../../layer/64/README.md) : Added

@@ -43,5 +43,4 @@ attachMenuBot#d90d8dfe flags:# inactive:flags.0?true has_settings:flags.1?true r
 * [Layer 163](../../layer/163/README.md) : Changed
 * [Layer 151](../../layer/151/README.md) : Changed
 * [Layer 143](../../layer/143/README.md) : Changed
-* [Layer 142](../../layer/142/README.md) : Changed
 * [Layer 140](../../layer/140/README.md) : Added

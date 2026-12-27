@@ -22,7 +22,3 @@ future_salts#ae500895 req_msg_id:long now:int salts:vector<future_salt> = Future
 ### Returned by 1
 
 [`get_future_salts`](../../method/get_future_salts/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

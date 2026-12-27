@@ -8,7 +8,7 @@ Compared with layer 58
 * Source : [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/7bb3b4d807dc10ef2083d6a89ba0eb10095402b9/Telegram/SourceFiles/mtproto/scheme.tl)
 * Files : `scheme.tl`
 * Previous : [Layer 58](../../layer/58/README.md)
-* Next : [Layer 61](../../layer/61/README.md)
+* Next : [Layer 60](../../layer/60/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/59/](https://tl.liveproto.dev/layer/59/)
 
 ## Methods `+1`

@@ -10,7 +10,6 @@ inputInvoiceSlug#c326caef slug:string = InputInvoice;
 
 * ID : `#c326caef`
 * Schema : API , Layer 233
-* Added : [Layer 142](../../layer/142/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/inputInvoiceSlug/](https://tl.liveproto.dev/constructor/inputInvoiceSlug/)
 * Telegram docs : [core.telegram.org/constructor/inputInvoiceSlug](https://core.telegram.org/constructor/inputInvoiceSlug)
 
@@ -29,7 +28,3 @@ Other constructors of this type : [`inputInvoiceMessage`](../../constructor/inpu
 ## Related
 
 [`inputInvoiceMessage`](../../constructor/inputInvoiceMessage/README.md) , [`inputInvoiceStars`](../../constructor/inputInvoiceStars/README.md) , [`inputMediaInvoice`](../../constructor/inputMediaInvoice/README.md) , [`inputThemeSlug`](../../constructor/inputThemeSlug/README.md) , [`inputGroupCallSlug`](../../constructor/inputGroupCallSlug/README.md) , [`inputInvoiceStarGift`](../../constructor/inputInvoiceStarGift/README.md) , [`inputWallPaperSlug`](../../constructor/inputWallPaperSlug/README.md) , [`inputAiComposeToneSlug`](../../constructor/inputAiComposeToneSlug/README.md)
-
-## Layer history
-
-* [Layer 142](../../layer/142/README.md) : Added

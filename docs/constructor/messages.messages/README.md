@@ -10,7 +10,7 @@ messages.messages#1d73e7ea messages:Vector<Message> topics:Vector<ForumTopic> ch
 
 * ID : `#1d73e7ea`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/messages.messages/](https://tl.liveproto.dev/constructor/messages.messages/)
 * Telegram docs : [core.telegram.org/constructor/messages.messages](https://core.telegram.org/constructor/messages.messages)
 
@@ -36,4 +36,4 @@ Other constructors of this type : [`messages.messagesSlice`](../../constructor/m
 ## Layer history
 
 * [Layer 216](../../layer/216/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

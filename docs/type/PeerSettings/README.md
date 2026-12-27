@@ -29,3 +29,4 @@ peerSettings#f47741f7 flags:# report_spam:flags.0?true add_contact:flags.1?true 
 ## Layer history
 
 * [Layer 49](../../layer/49/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

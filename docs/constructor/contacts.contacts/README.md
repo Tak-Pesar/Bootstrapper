@@ -10,7 +10,7 @@ contacts.contacts#eae87e42 contacts:Vector<Contact> saved_count:int users:Vector
 
 * ID : `#eae87e42`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/contacts.contacts/](https://tl.liveproto.dev/constructor/contacts.contacts/)
 * Telegram docs : [core.telegram.org/constructor/contacts.contacts](https://core.telegram.org/constructor/contacts.contacts)
 
@@ -35,4 +35,4 @@ Other constructors of this type : [`contacts.contactsNotModified`](../../constru
 ## Layer history
 
 * [Layer 71](../../layer/71/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 1](../../layer/1/README.md) : Added

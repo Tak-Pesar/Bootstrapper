@@ -36,5 +36,4 @@ Other constructors of this type : [`channelMessagesFilterEmpty`](../../construct
 
 * [Layer 53](../../layer/53/README.md) : Changed
 * [Layer 42](../../layer/42/README.md) : Changed
-* [Layer 40](../../layer/40/README.md) : Changed
 * [Layer 38](../../layer/38/README.md) : Added

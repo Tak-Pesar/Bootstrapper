@@ -10,7 +10,7 @@ encryptedFileEmpty#c21f497e = EncryptedFile;
 
 * ID : `#c21f497e`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 8](../../layer/8/README.md)
 * LiveProto TL : [tl.liveproto.dev/constructor/encryptedFileEmpty/](https://tl.liveproto.dev/constructor/encryptedFileEmpty/)
 * Telegram docs : [core.telegram.org/constructor/encryptedFileEmpty](https://core.telegram.org/constructor/encryptedFileEmpty)
 
@@ -26,4 +26,4 @@ Other constructors of this type : [`encryptedFile`](../../constructor/encryptedF
 
 ## Layer history
 
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 8](../../layer/8/README.md) : Added

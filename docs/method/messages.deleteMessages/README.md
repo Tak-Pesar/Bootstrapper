@@ -10,7 +10,7 @@ messages.deleteMessages#e58e95d2 flags:# revoke:flags.0?true id:Vector<int> = me
 
 * ID : `#e58e95d2`
 * Schema : API , Layer 233
-* Added : [Layer 14](../../layer/14/README.md)
+* Added : [Layer 1](../../layer/1/README.md)
 * LiveProto TL : [tl.liveproto.dev/method/messages.deleteMessages/](https://tl.liveproto.dev/method/messages.deleteMessages/)
 * Telegram docs : [core.telegram.org/method/messages.deleteMessages](https://core.telegram.org/method/messages.deleteMessages)
 
@@ -45,5 +45,5 @@ Constructors that can be returned : [`messages.affectedMessages`](../../construc
 ## Layer history
 
 * [Layer 62](../../layer/62/README.md) : Changed
-* [Layer 25](../../layer/25/README.md) : Changed
-* [Layer 14](../../layer/14/README.md) : Added
+* [Layer 24](../../layer/24/README.md) : Changed
+* [Layer 1](../../layer/1/README.md) : Added

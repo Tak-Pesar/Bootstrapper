@@ -25,7 +25,3 @@ inputAppEvent#1d1b1245 time:double type:string peer:long data:JSONValue = InputA
 ### Accepted by 1
 
 [`help.saveAppLog`](../../method/help.saveAppLog/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

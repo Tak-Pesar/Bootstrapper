@@ -28,7 +28,3 @@ Other constructors of this type : [`bad_msg_notification`](../../constructor/bad
 ## Related
 
 [`future_salt`](../../constructor/future_salt/README.md) , [`future_salts`](../../constructor/future_salts/README.md) , [`bad_msg_notification`](../../constructor/bad_msg_notification/README.md) , [`server_DH_inner_data`](../../constructor/server_DH_inner_data/README.md) , [`server_DH_params_fail`](../../constructor/server_DH_params_fail/README.md) , [`server_DH_params_ok`](../../constructor/server_DH_params_ok/README.md)
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

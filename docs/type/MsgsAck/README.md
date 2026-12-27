@@ -16,7 +16,3 @@
 ```tl
 msgs_ack#62d6b459 msg_ids:Vector<long> = MsgsAck;
 ```
-
-## Layer history
-
-* [Layer 14](../../layer/14/README.md) : Added

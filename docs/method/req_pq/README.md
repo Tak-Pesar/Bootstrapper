@@ -30,4 +30,3 @@ Constructors that can be returned : [`resPQ`](../../constructor/resPQ/README.md)
 
 * [Layer 102](../../layer/102/README.md) : Added
 * [Layer 101](../../layer/101/README.md) : Removed
-* [Layer 14](../../layer/14/README.md) : Added
