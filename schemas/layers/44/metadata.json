@@ -1,0 +1,27 @@
+{
+	"layer": 44,
+	"revision": 1,
+	"repository": "telegramdesktop/tdesktop",
+	"branch": "dev",
+	"commit": "b23cd9fc11ed93d344b85a02960b2ac658244f1e",
+	"date": "2015-12-28T02:45:02+03:00",
+	"imported": "2026-12-27T03:07:31+00:00",
+	"evidence": {
+		"path": "Telegram/SourceFiles/mtproto/mtpCoreTypes.h",
+		"commit": "1545e7f796f8b803a5643585b372aebab24aa990",
+		"url": "https://raw.githubusercontent.com/telegramdesktop/tdesktop/1545e7f796f8b803a5643585b372aebab24aa990/Telegram/SourceFiles/mtproto/mtpCoreTypes.h",
+		"match": "mtpCurrentLayer = 44"
+	},
+	"files": [
+		{
+			"name": "scheme.tl",
+			"path": "Telegram/SourceFiles/mtproto/scheme.tl",
+			"commit": "b23cd9fc11ed93d344b85a02960b2ac658244f1e",
+			"date": "2015-12-28T02:45:02+03:00",
+			"url": "https://raw.githubusercontent.com/telegramdesktop/tdesktop/b23cd9fc11ed93d344b85a02960b2ac658244f1e/Telegram/SourceFiles/mtproto/scheme.tl",
+			"blob": "96c7452563b6e1a14868b6d63e17f9b32b0005d5",
+			"sha256": "1a6aee0cf42e0e1d770c228362d32f8149d99e830623ae50977278e3e67bd072",
+			"size": 51576
+		}
+	]
+}

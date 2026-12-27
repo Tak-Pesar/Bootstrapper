@@ -84,6 +84,18 @@ Schema::sweep();
 echo Schema::loaded();
 ```
 
+## Layer archive
+
+Every official layer of the Telegram API schema is preserved in [`schemas`](schemas/README.md) with its source , commit and checksums , and [`schemas/CHANGELOG.md`](schemas/CHANGELOG.md) lists what changed from each layer to the next
+
+`.github/workflows/layers.yml` checks the official sources every 6 hours , validates a new layer with the compiler and the tests , then commits , tags and releases it
+
+```bash
+php tools/run.php status
+php tools/run.php sync
+php tools/run.php verify
+```
+
 ## Tests & Benchmarks
 
 ```bash
