@@ -11,12 +11,11 @@ Compared with layer 100
 * Next : [Layer 102](../../layer/102/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/101/](https://tl.liveproto.dev/layer/101/)
 
-## Methods `+3 -3`
+## Methods `+2 -3`
 
-### Added 3
+### Added 2
 
 ```diff
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 + wallet.getKeySecretSalt#b57f346 revoke:Bool = wallet.KeySecretSalt;
 + wallet.sendLiteRequest#e2c9d33e body:bytes = wallet.LiteResponse;
 ```
@@ -31,14 +30,11 @@ Compared with layer 100
 
 [`req_pq`](../../method/req_pq/README.md)
 
-## Constructors `+7 ~3 -5`
+## Constructors `+5 ~3 -5`
 
-### Added 7
+### Added 5
 
 ```diff
-+ bind_auth_key_inner#75a3f765 nonce:long temp_auth_key_id:long perm_auth_key_id:long temp_session_id:long expires_at:int
-= BindAuthKeyInner;
-+ gzip_packed#3072cfa1 packed_data:string = GzipPacked;
 + messageEntityBlockquote#20df5d0 offset:int length:int = MessageEntity;
 + messageEntityStrike#bf0693d4 offset:int length:int = MessageEntity;
 + messageEntityUnderline#9c4e7e8b offset:int length:int = MessageEntity;
@@ -46,7 +42,7 @@ Compared with layer 100
 + wallet.secretSalt#dd484d64 salt:bytes = wallet.KeySecretSalt;
 ```
 
-[`bind_auth_key_inner`](../../constructor/bind_auth_key_inner/README.md) , [`messageEntityBlockquote`](../../constructor/messageEntityBlockquote/README.md) , [`messageEntityStrike`](../../constructor/messageEntityStrike/README.md) , [`messageEntityUnderline`](../../constructor/messageEntityUnderline/README.md)
+[`messageEntityBlockquote`](../../constructor/messageEntityBlockquote/README.md) , [`messageEntityStrike`](../../constructor/messageEntityStrike/README.md) , [`messageEntityUnderline`](../../constructor/messageEntityUnderline/README.md)
 
 ### Changed 3
 
@@ -73,13 +69,11 @@ Compared with layer 100
 
 [`http_wait`](../../constructor/http_wait/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md)
 
-## Types `+4 -3`
+## Types `+2 -3`
 
-### Added 4
+### Added 2
 
-`GzipPacked` , `wallet.KeySecretSalt` , `wallet.LiteResponse`
-
-[`BindAuthKeyInner`](../../type/BindAuthKeyInner/README.md)
+`wallet.KeySecretSalt` , `wallet.LiteResponse`
 
 ### Removed 3
 

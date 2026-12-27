@@ -11,12 +11,11 @@ Compared with layer 109
 * Next : [Layer 111](../../layer/111/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/110/](https://tl.liveproto.dev/layer/110/)
 
-## Methods `+3 ~1 -1`
+## Methods `+2 ~1`
 
-### Added 3
+### Added 2
 
 ```diff
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 + messages.toggleStickerSets#b5052fea flags:# uninstall:flags.0?true archive:flags.1?true unarchive:flags.2?true stickersets:Vector<InputStickerSet> = Bool;
 + payments.getBankCardData#2e79d779 number:string = payments.BankCardData;
 ```
@@ -32,21 +31,12 @@ Compared with layer 109
 
 [`contacts.getLocated`](../../method/contacts.getLocated/README.md)
 
-### Removed 1
+## Constructors `+4 -1`
 
-```diff
-- req_pq#60469778 nonce:int128 = ResPQ;
-```
-
-[`req_pq`](../../method/req_pq/README.md)
-
-## Constructors `+5 -4`
-
-### Added 5
+### Added 4
 
 ```diff
 + bankCardOpenUrl#f568028a url:string name:string = BankCardOpenUrl;
-+ gzip_packed#3072cfa1 packed_data:string = GzipPacked;
 + messageEntityBankCard#761e6af4 offset:int length:int = MessageEntity;
 + payments.bankCardData#3e24e573 title:string open_urls:Vector<BankCardOpenUrl> = payments.BankCardData;
 + peerSelfLocated#f8ec284b expires:int = PeerLocated;
@@ -54,25 +44,20 @@ Compared with layer 109
 
 [`bankCardOpenUrl`](../../constructor/bankCardOpenUrl/README.md) , [`messageEntityBankCard`](../../constructor/messageEntityBankCard/README.md) , [`payments.bankCardData`](../../constructor/payments.bankCardData/README.md) , [`peerSelfLocated`](../../constructor/peerSelfLocated/README.md)
 
-### Removed 4
+### Removed 1
 
 ```diff
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 - null#56730bcc = Null;
-- p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;
-- p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;
 ```
 
-[`http_wait`](../../constructor/http_wait/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md)
+[`null`](../../constructor/null/README.md)
 
-## Types `+3 -2`
+## Types `+2 -1`
 
-### Added 3
-
-`GzipPacked`
+### Added 2
 
 [`BankCardOpenUrl`](../../type/BankCardOpenUrl/README.md) , [`payments.BankCardData`](../../type/payments.BankCardData/README.md)
 
-### Removed 2
+### Removed 1
 
-[`HttpWait`](../../type/HttpWait/README.md) , [`Null`](../../type/Null/README.md)
+[`Null`](../../type/Null/README.md)

@@ -4,14 +4,15 @@
 
 What was added , changed and removed in every layer of the Telegram TL schema
 
-* Latest layer : 237
-* Layers : 207 archived layers
+* Latest layer : 238
+* Layers : 208 archived layers
 * LiveProto TL : [tl.liveproto.dev/layers/](https://tl.liveproto.dev/layers/)
 
 These layers are not available from any official source : 1 , 2 , 3 , 4 , 5 , 6 , 7 , 8 , 9 , 10 , 11 , 12 , 13 , 16 , 17 , 21 , 23 , 24 , 26 , 30 , 35 , 39 , 60 , 63 , 64 , 69 , 94 , 141 , 153 , 157
 
 | Layer | Date | Source | Methods | Constructors | Types |
 | --- | --- | --- | --- | --- | --- |
+| [Layer 238](layer/238/README.md) | 2026-12-09 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/48b4c4b1aaa24244f6a1795a39c9d33c2e73b06b/td/generate/scheme/telegram_api.tl) | -6 | ~3 -2 | -2 |
 | [Layer 237](layer/237/README.md) | 2026-12-07 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/0828b3c121778001ff9402e18473d1d5f9d8d20d/Telegram/SourceFiles/mtproto/scheme/api.tl) | +14 ~1 | +13 ~3 | +10 |
 | [Layer 236](layer/236/README.md) | 2026-12-03 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/69d6e8cecd1ce6f8c8064e7805009fdf9c8bbd03/Telegram/SourceFiles/mtproto/scheme/api.tl) | +4 | +6 ~1 | +3 |
 | [Layer 235](layer/235/README.md) | 2026-12-03 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/38dc2f5bb8ddbf4ff94bbbab86147df1b642a581/Telegram/SourceFiles/mtproto/scheme/api.tl) | +17 ~1 | +17 ~5 | +9 |
@@ -54,8 +55,8 @@ These layers are not available from any official source : 1 , 2 , 3 , 4 , 5 , 6 
 | [Layer 198](layer/198/README.md) | 2025-02-12 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/107f329b4f606704dbd8ea07d76b06d4ffb6b3ad/Telegram/SourceFiles/mtproto/scheme/api.tl) | +5 ~5 -2 | +7 ~14 -3 | +4 -2 |
 | [Layer 197](layer/197/README.md) | 2025-01-22 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/ba34d92cd3fdb70ccef677dd2c7b39c43294bbb9/Telegram/SourceFiles/mtproto/scheme/api.tl) | +1 ~2 | +4 ~1 | +2 |
 | [Layer 196](layer/196/README.md) | 2024-12-31 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/6ddf241293c48f1efe19070fb086db278b538f8a/Telegram/SourceFiles/mtproto/scheme/api.tl) | +8 ~5 | +14 ~23 | +5 |
-| [Layer 195](layer/195/README.md) | 2024-12-04 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/51ddfbc340b5006362653bf1b2b5484be2ee06af/Telegram/SourceFiles/mtproto/scheme/api.tl) | +11 ~1 -4 | +14 ~5 -3 | +9 -1 |
-| [Layer 194](layer/194/README.md) | 2024-11-17 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/679c7f95258ff0729b1be652edff01673c512508/td/generate/scheme/telegram_api.tl) | +4 ~1 -3 | +3 ~2 -8 | +1 -3 |
+| [Layer 195](layer/195/README.md) | 2024-12-04 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/51ddfbc340b5006362653bf1b2b5484be2ee06af/Telegram/SourceFiles/mtproto/scheme/api.tl) | +8 ~1 | +8 ~5 | +7 |
+| [Layer 194](layer/194/README.md) | 2024-11-17 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/679c7f95258ff0729b1be652edff01673c512508/td/generate/scheme/telegram_api.tl) | ~1 | ~2 -2 | -1 |
 | [Layer 193](layer/193/README.md) | 2024-11-17 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/572c074c4245d656edbdde8b441d0c0691a29e7c/Telegram/SourceFiles/mtproto/scheme/api.tl) | +6 ~4 | +10 ~7 | +3 |
 | [Layer 192](layer/192/README.md) | 2024-10-31 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/b9ebb02e72a5e3f4ae403ee3fe832033e1c347ce/Telegram/SourceFiles/mtproto/scheme/api.tl) | +4 ~8 -4 | +1 ~4 | 0 |
 | [Layer 191](layer/191/README.md) | 2024-10-26 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/f2a92c9122805991855c8da8a83658e3c80db489/Telegram/SourceFiles/mtproto/scheme/api.tl) | 0 | ~1 | 0 |
@@ -91,16 +92,16 @@ These layers are not available from any official source : 1 , 2 , 3 , 4 , 5 , 6 
 | [Layer 161](layer/161/README.md) | 2023-08-14 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/dbe7f4288135eeb384024277503a7e0a7fd5413a/Telegram/SourceFiles/mtproto/scheme/api.tl) | +3 ~6 | +7 ~8 | +3 |
 | [Layer 160](layer/160/README.md) | 2023-07-20 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/ffd691e5565241b530c9a11f4e4649011184c49d/Telegram/SourceFiles/mtproto/scheme/api.tl) | +20 ~8 | +24 ~8 | +11 |
 | [Layer 159](layer/159/README.md) | 2023-07-20 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/29d0c8c2eca5cbb196d8d66910aac0e200a736f1/Telegram/Resources/tl/api.tl) | +2 ~1 -1 | +6 ~6 -3 | +2 -1 |
-| [Layer 158](layer/158/README.md) | 2023-04-11 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c3f20c59b59a27c89b06338e1aeacd357e1b9c1f/Telegram/Resources/tl/api.tl) | +17 ~5 -2 | +19 ~7 -3 | +10 -1 |
-| [Layer 156](layer/156/README.md) | 2023-03-18 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/200b334f49ce8452707f92818de2c30a2b30a975/td/generate/scheme/telegram_api.tl) | +2 -3 | +3 ~1 -7 | +1 -3 |
+| [Layer 158](layer/158/README.md) | 2023-04-11 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c3f20c59b59a27c89b06338e1aeacd357e1b9c1f/Telegram/Resources/tl/api.tl) | +14 ~5 -1 | +13 ~7 | +8 |
+| [Layer 156](layer/156/README.md) | 2023-03-18 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/200b334f49ce8452707f92818de2c30a2b30a975/td/generate/scheme/telegram_api.tl) | +1 | ~1 -1 | -1 |
 | [Layer 155](layer/155/README.md) | 2023-03-12 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/7682ccf6a72d19e6395ac5db3dcd0ce4f36c0970/Telegram/Resources/tl/api.tl) | 0 | +1 ~1 | 0 |
 | [Layer 154](layer/154/README.md) | 2023-03-07 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/34c1bd950e93fa580d5e4f211145041a86702d21/Telegram/Resources/tl/api.tl) | +7 ~6 | +10 ~5 -1 | +7 |
 | [Layer 152](layer/152/README.md) | 2023-02-02 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/5b063a18076325d15f75c65b8d654a69d539d092/Telegram/Resources/tl/api.tl) | +12 ~4 | +20 ~9 -2 | +8 |
 | [Layer 151](layer/151/README.md) | 2022-12-26 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/627eba1c5a5daef06081f64e127d1caab02d0557/Telegram/Resources/tl/api.tl) | +2 ~3 | +4 ~14 -1 | 0 |
 | [Layer 150](layer/150/README.md) | 2022-12-04 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/a8c230aba3da851fb62a72eda9e6a28ab92d7e9f/Telegram/Resources/tl/api.tl) | +7 ~3 | +5 ~5 | +2 |
 | [Layer 149](layer/149/README.md) | 2022-11-22 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/983b6af0b4e84718b870dbc9a44d7294022741ce/Telegram/Resources/tl/api.tl) | +1 | +1 ~3 | 0 |
-| [Layer 148](layer/148/README.md) | 2022-11-01 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/6d215d3729f0eb968d994951ae939c25f3f03393/Telegram/Resources/tl/api.tl) | +15 ~15 -1 | +24 ~12 -3 | +6 -1 |
-| [Layer 147](layer/147/README.md) | 2022-09-26 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/7ccaaf3b706b03fbafb7daec0d1cb5d595c0aa1b/td/generate/scheme/telegram_api.tl) | +1 -3 | +4 ~2 -7 | +2 -3 |
+| [Layer 148](layer/148/README.md) | 2022-11-01 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/6d215d3729f0eb968d994951ae939c25f3f03393/Telegram/Resources/tl/api.tl) | +12 ~15 | +18 ~12 | +4 |
+| [Layer 147](layer/147/README.md) | 2022-09-26 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/7ccaaf3b706b03fbafb7daec0d1cb5d595c0aa1b/td/generate/scheme/telegram_api.tl) | 0 | +1 ~2 -1 | +1 -1 |
 | [Layer 146](layer/146/README.md) | 2022-09-12 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/2523d6e8d80491d578c001decf2735d73e2d23ed/Telegram/Resources/tl/api.tl) | +1 | +3 ~2 | +1 |
 | [Layer 145](layer/145/README.md) | 2022-09-02 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/9bb2bb09b9d1f8f705456a7e8bf7ad17b8f452cd/Telegram/Resources/tl/api.tl) | +8 ~12 -1 | +31 ~11 | +10 |
 | [Layer 144](layer/144/README.md) | 2022-08-03 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c5702f0887044dd6483dc7f031e66949cff993ee/Telegram/Resources/tl/api.tl) | +3 ~6 -1 | +13 ~5 | +3 |
@@ -118,8 +119,8 @@ These layers are not available from any official source : 1 , 2 , 3 , 4 , 5 , 6 
 | [Layer 131](layer/131/README.md) | 2021-07-13 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/5e2cdde2c8cd377063d051a24f5be649e4343b16/Telegram/Resources/tl/api.tl) | +3 ~1 | +4 ~3 | +1 |
 | [Layer 130](layer/130/README.md) | 2021-07-05 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/7f00065bd84cbc61571e218e45dd2a4c834105ef/Telegram/Resources/tl/api.tl) | +4 ~2 | +8 ~2 | +2 |
 | [Layer 129](layer/129/README.md) | 2021-06-09 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/70f0cce34035f4469420baba394bc72358debfc8/Telegram/Resources/tl/api.tl) | +2 ~3 | +3 ~7 | +2 |
-| [Layer 128](layer/128/README.md) | 2021-05-24 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/b7f6fc9a2da200780a337b8a0ddcf76ef5ea7409/Telegram/Resources/tl/api.tl) | +1 ~2 -1 | +4 ~9 -2 | +2 -2 |
-| [Layer 127](layer/127/README.md) | 2021-03-26 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c/td/generate/scheme/telegram_api.tl) | +4 ~5 -1 | +4 ~9 -4 | +1 -2 |
+| [Layer 128](layer/128/README.md) | 2021-05-24 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/b7f6fc9a2da200780a337b8a0ddcf76ef5ea7409/Telegram/Resources/tl/api.tl) | ~2 | +1 ~9 -1 | +1 -1 |
+| [Layer 127](layer/127/README.md) | 2021-03-26 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c/td/generate/scheme/telegram_api.tl) | +3 ~5 | +3 ~9 -1 | -1 |
 | [Layer 126](layer/126/README.md) | 2021-03-20 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/a82d1e863e41d169d2981f6856a01ec595928730/Telegram/Resources/tl/api.tl) | ~2 | ~4 | 0 |
 | [Layer 125](layer/125/README.md) | 2021-03-17 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/0684db9bd8a0cf4df28da4ff462b03cf99464d64/Telegram/Resources/tl/api.tl) | +7 ~5 -1 | +4 ~11 | +3 |
 | [Layer 124](layer/124/README.md) | 2021-02-22 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/0a678ae8bdf512038e2bc1293ed66462c3ea30b8/Telegram/Resources/tl/api.tl) | +9 ~4 | +17 ~12 | +6 |
@@ -135,8 +136,8 @@ These layers are not available from any official source : 1 , 2 , 3 , 4 , 5 , 6 
 | [Layer 114](layer/114/README.md) | 2020-06-01 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/33c1c48ad9abb40454403fda0a0691899a5197d1/Telegram/Resources/tl/api.tl) | +1 | +2 ~1 | +1 |
 | [Layer 113](layer/113/README.md) | 2020-04-30 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/266c1531ceb61a9b91e7c067ba2702d8295966b3/Telegram/Resources/tl/api.tl) | +2 ~1 -1 | +2 ~1 -2 | +1 -1 |
 | [Layer 112](layer/112/README.md) | 2020-04-21 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/53df4d1b10b3674424b775125509f2aafef3fb48/Telegram/Resources/tl/api.tl) | +3 ~3 | ~8 | 0 |
-| [Layer 111](layer/111/README.md) | 2020-03-27 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/ed715fb8100f84ac328e9e022a43869a47da8b8e/Telegram/Resources/tl/api.tl) | +7 -1 | +20 ~4 -1 | +10 -1 |
-| [Layer 110](layer/110/README.md) | 2020-02-13 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/30eaa49ffdbe03c1d0a788cbb7ecdd991d04b50f/td/generate/scheme/telegram_api.tl) | +3 ~1 -1 | +5 -4 | +3 -2 |
+| [Layer 111](layer/111/README.md) | 2020-03-27 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/ed715fb8100f84ac328e9e022a43869a47da8b8e/Telegram/Resources/tl/api.tl) | +6 | +17 ~4 | +9 |
+| [Layer 110](layer/110/README.md) | 2020-02-13 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/30eaa49ffdbe03c1d0a788cbb7ecdd991d04b50f/td/generate/scheme/telegram_api.tl) | +2 ~1 | +4 -1 | +2 -1 |
 | [Layer 109](layer/109/README.md) | 2020-01-23 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/d0597407d8828b33c95f23b1dc5ccd2b91cd584b/Telegram/Resources/tl/api.tl) | +1 ~1 -2 | +6 ~4 -3 | +2 -2 |
 | [Layer 108](layer/108/README.md) | 2019-12-29 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/49129c1529a2c649c31043fa7d5dde9b5c49149e/Telegram/Resources/tl/api.tl) | 0 | +1 ~1 | +1 |
 | [Layer 107](layer/107/README.md) | 2019-12-29 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/66204bae95f8ba4e9da0495d04ee7f0468531e7b/Telegram/Resources/tl/api.tl) | +7 ~2 | +18 ~3 | +7 |
@@ -144,8 +145,8 @@ These layers are not available from any official source : 1 , 2 , 3 , 4 , 5 , 6 
 | [Layer 105](layer/105/README.md) | 2019-09-05 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/ee210ea701b6182c3c14ddf48e616ca1867d4a4e/Telegram/Resources/tl/api.tl) | +11 ~6 | +12 ~7 | +4 |
 | [Layer 104](layer/104/README.md) | 2019-08-09 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/b999d873888d8154561317404b290ca402219122/Telegram/Resources/tl/api.tl) | +1 ~3 -1 | +4 ~7 -2 | -1 |
 | [Layer 103](layer/103/README.md) | 2019-07-15 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/3cda26778758f0b5dd8cb2739b6851df6992a55b/Telegram/Resources/scheme.tl) | ~1 | ~1 | 0 |
-| [Layer 102](layer/102/README.md) | 2019-06-21 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/14b82698f8b17ae7ca2ae8c87c618cf06791fbdf/Telegram/Resources/scheme.tl) | +8 ~4 -5 | +12 ~5 -9 | +5 -6 |
-| [Layer 101](layer/101/README.md) | 2019-09-19 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/87d875ca81078313888dbe2854bfb486e0d0301e/td/generate/scheme/telegram_api.tl) | +3 -3 | +7 ~3 -5 | +4 -3 |
+| [Layer 102](layer/102/README.md) | 2019-06-21 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/14b82698f8b17ae7ca2ae8c87c618cf06791fbdf/Telegram/Resources/scheme.tl) | +8 ~4 -4 | +12 ~5 -7 | +5 -4 |
+| [Layer 101](layer/101/README.md) | 2019-09-19 | [tdlib/td](https://raw.githubusercontent.com/tdlib/td/87d875ca81078313888dbe2854bfb486e0d0301e/td/generate/scheme/telegram_api.tl) | +2 -3 | +5 ~3 -5 | +2 -3 |
 | [Layer 100](layer/100/README.md) | 2019-05-27 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c4aac5fa0e39a00212959abbbcdca0667c3436bd/Telegram/Resources/scheme.tl) | +6 ~2 | +19 ~6 -1 | +2 |
 | [Layer 99](layer/99/README.md) | 2019-04-25 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/905a024aed3a0a94b1939dddf7cdfe2f0a211b9c/Telegram/Resources/scheme.tl) | +2 ~3 | +7 ~12 | +3 |
 | [Layer 98](layer/98/README.md) | 2019-03-29 | [telegramdesktop/tdesktop](https://raw.githubusercontent.com/telegramdesktop/tdesktop/d36f6a0322a52a7b46e7905fe694b2a12e3ba2c9/Telegram/Resources/scheme.tl) | +1 ~2 | +5 ~13 -2 | +1 |

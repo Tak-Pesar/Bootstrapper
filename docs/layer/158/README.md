@@ -11,9 +11,9 @@ Compared with layer 156
 * Next : [Layer 159](../../layer/159/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/158/](https://tl.liveproto.dev/layer/158/)
 
-## Methods `+17 ~5 -2`
+## Methods `+14 ~5 -1`
 
-### Added 17
+### Added 14
 
 ```diff
 + bots.reorderUsernames#9709b1c2 bot:InputUser order:Vector<string> = Bool;
@@ -29,13 +29,10 @@ Compared with layer 156
 + chatlists.joinChatlistInvite#a6b1e39a slug:string peers:Vector<InputPeer> = Updates;
 + chatlists.joinChatlistUpdates#e089f8f5 chatlist:InputChatlist peers:Vector<InputPeer> = Updates;
 + chatlists.leaveChatlist#74fae13a chatlist:InputChatlist peers:Vector<InputPeer> = Updates;
-+ destroy_session#e7512126 session_id:long = DestroySessionRes;
 + messages.setChatWallPaper#8ffacae1 flags:# peer:InputPeer wallpaper:flags.0?InputWallPaper settings:flags.2?WallPaperSettings id:flags.1?int = Updates;
-+ ping#7abe77ec ping_id:long = Pong;
-+ req_pq#60469778 nonce:int128 = ResPQ;
 ```
 
-[`bots.reorderUsernames`](../../method/bots.reorderUsernames/README.md) , [`bots.toggleUsername`](../../method/bots.toggleUsername/README.md) , [`chatlists.checkChatlistInvite`](../../method/chatlists.checkChatlistInvite/README.md) , [`chatlists.deleteExportedInvite`](../../method/chatlists.deleteExportedInvite/README.md) , [`chatlists.editExportedInvite`](../../method/chatlists.editExportedInvite/README.md) , [`chatlists.exportChatlistInvite`](../../method/chatlists.exportChatlistInvite/README.md) , [`chatlists.getChatlistUpdates`](../../method/chatlists.getChatlistUpdates/README.md) , [`chatlists.getExportedInvites`](../../method/chatlists.getExportedInvites/README.md) , [`chatlists.getLeaveChatlistSuggestions`](../../method/chatlists.getLeaveChatlistSuggestions/README.md) , [`chatlists.hideChatlistUpdates`](../../method/chatlists.hideChatlistUpdates/README.md) , [`chatlists.joinChatlistInvite`](../../method/chatlists.joinChatlistInvite/README.md) , [`chatlists.joinChatlistUpdates`](../../method/chatlists.joinChatlistUpdates/README.md) , [`chatlists.leaveChatlist`](../../method/chatlists.leaveChatlist/README.md) , [`destroy_session`](../../method/destroy_session/README.md) , [`messages.setChatWallPaper`](../../method/messages.setChatWallPaper/README.md) , [`ping`](../../method/ping/README.md) , [`req_pq`](../../method/req_pq/README.md)
+[`bots.reorderUsernames`](../../method/bots.reorderUsernames/README.md) , [`bots.toggleUsername`](../../method/bots.toggleUsername/README.md) , [`chatlists.checkChatlistInvite`](../../method/chatlists.checkChatlistInvite/README.md) , [`chatlists.deleteExportedInvite`](../../method/chatlists.deleteExportedInvite/README.md) , [`chatlists.editExportedInvite`](../../method/chatlists.editExportedInvite/README.md) , [`chatlists.exportChatlistInvite`](../../method/chatlists.exportChatlistInvite/README.md) , [`chatlists.getChatlistUpdates`](../../method/chatlists.getChatlistUpdates/README.md) , [`chatlists.getExportedInvites`](../../method/chatlists.getExportedInvites/README.md) , [`chatlists.getLeaveChatlistSuggestions`](../../method/chatlists.getLeaveChatlistSuggestions/README.md) , [`chatlists.hideChatlistUpdates`](../../method/chatlists.hideChatlistUpdates/README.md) , [`chatlists.joinChatlistInvite`](../../method/chatlists.joinChatlistInvite/README.md) , [`chatlists.joinChatlistUpdates`](../../method/chatlists.joinChatlistUpdates/README.md) , [`chatlists.leaveChatlist`](../../method/chatlists.leaveChatlist/README.md) , [`messages.setChatWallPaper`](../../method/messages.setChatWallPaper/README.md)
 
 ### Changed 5
 
@@ -54,16 +51,15 @@ Compared with layer 156
 
 [`account.uploadWallPaper`](../../method/account.uploadWallPaper/README.md) , [`bots.getBotInfo`](../../method/bots.getBotInfo/README.md) , [`bots.setBotInfo`](../../method/bots.setBotInfo/README.md) , [`photos.updateProfilePhoto`](../../method/photos.updateProfilePhoto/README.md) , [`photos.uploadProfilePhoto`](../../method/photos.uploadProfilePhoto/README.md)
 
-### Removed 2
+### Removed 1
 
 ```diff
 - folders.deleteFolder#1c295881 folder_id:int = Updates;
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 ```
 
-## Constructors `+19 ~7 -3`
+## Constructors `+13 ~7`
 
-### Added 19
+### Added 13
 
 ```diff
 + bots.botInfo#e8a775b0 name:string about:string description:string = bots.BotInfo;
@@ -72,22 +68,16 @@ Compared with layer 156
 + chatlists.chatlistUpdates#93bd878d missing_peers:Vector<Peer> chats:Vector<Chat> users:Vector<User> = chatlists.ChatlistUpdates;
 + chatlists.exportedChatlistInvite#10e6e3a6 filter:DialogFilter invite:ExportedChatlistInvite = chatlists.ExportedChatlistInvite;
 + chatlists.exportedInvites#10ab6dc7 invites:Vector<ExportedChatlistInvite> chats:Vector<Chat> users:Vector<User> = chatlists.ExportedInvites;
-+ destroy_session_none#62d350c9 session_id:long = DestroySessionRes;
-+ destroy_session_ok#e22045fc session_id:long = DestroySessionRes;
 + dialogFilterChatlist#d64a04a8 flags:# has_my_invites:flags.26?true id:int title:string emoticon:flags.25?string pinned_peers:Vector<InputPeer> include_peers:Vector<InputPeer> = DialogFilter;
 + exportedChatlistInvite#c5181ac flags:# title:string url:string peers:Vector<Peer> = ExportedChatlistInvite;
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 + inlineQueryPeerTypeBotPM#e3b2d0c = InlineQueryPeerType;
 + inputChatlistDialogFilter#f3e0da33 filter_id:int = InputChatlist;
 + messageActionSetChatWallPaper#bc44a927 wallpaper:WallPaper = MessageAction;
 + messageActionSetSameChatWallPaper#c0787d6d wallpaper:WallPaper = MessageAction;
 + null#56730bcc = Null;
-+ p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;
-+ p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;
-+ server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;
 ```
 
-[`bots.botInfo`](../../constructor/bots.botInfo/README.md) , [`chatlists.chatlistInvite`](../../constructor/chatlists.chatlistInvite/README.md) , [`chatlists.chatlistInviteAlready`](../../constructor/chatlists.chatlistInviteAlready/README.md) , [`chatlists.chatlistUpdates`](../../constructor/chatlists.chatlistUpdates/README.md) , [`chatlists.exportedChatlistInvite`](../../constructor/chatlists.exportedChatlistInvite/README.md) , [`chatlists.exportedInvites`](../../constructor/chatlists.exportedInvites/README.md) , [`destroy_session_none`](../../constructor/destroy_session_none/README.md) , [`destroy_session_ok`](../../constructor/destroy_session_ok/README.md) , [`dialogFilterChatlist`](../../constructor/dialogFilterChatlist/README.md) , [`exportedChatlistInvite`](../../constructor/exportedChatlistInvite/README.md) , [`http_wait`](../../constructor/http_wait/README.md) , [`inlineQueryPeerTypeBotPM`](../../constructor/inlineQueryPeerTypeBotPM/README.md) , [`inputChatlistDialogFilter`](../../constructor/inputChatlistDialogFilter/README.md) , [`messageActionSetChatWallPaper`](../../constructor/messageActionSetChatWallPaper/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md) , [`server_DH_params_fail`](../../constructor/server_DH_params_fail/README.md)
+[`bots.botInfo`](../../constructor/bots.botInfo/README.md) , [`chatlists.chatlistInvite`](../../constructor/chatlists.chatlistInvite/README.md) , [`chatlists.chatlistInviteAlready`](../../constructor/chatlists.chatlistInviteAlready/README.md) , [`chatlists.chatlistUpdates`](../../constructor/chatlists.chatlistUpdates/README.md) , [`chatlists.exportedChatlistInvite`](../../constructor/chatlists.exportedChatlistInvite/README.md) , [`chatlists.exportedInvites`](../../constructor/chatlists.exportedInvites/README.md) , [`dialogFilterChatlist`](../../constructor/dialogFilterChatlist/README.md) , [`exportedChatlistInvite`](../../constructor/exportedChatlistInvite/README.md) , [`inlineQueryPeerTypeBotPM`](../../constructor/inlineQueryPeerTypeBotPM/README.md) , [`inputChatlistDialogFilter`](../../constructor/inputChatlistDialogFilter/README.md) , [`messageActionSetChatWallPaper`](../../constructor/messageActionSetChatWallPaper/README.md) , [`null`](../../constructor/null/README.md)
 
 ### Changed 7
 
@@ -110,20 +100,8 @@ Compared with layer 156
 
 [`channelAdminLogEventActionParticipantJoinByInvite`](../../constructor/channelAdminLogEventActionParticipantJoinByInvite/README.md) , [`chatInviteImporter`](../../constructor/chatInviteImporter/README.md) , [`messageActionGiftPremium`](../../constructor/messageActionGiftPremium/README.md) , [`updateChannelParticipant`](../../constructor/updateChannelParticipant/README.md) , [`user`](../../constructor/user/README.md) , [`userFull`](../../constructor/userFull/README.md)
 
-### Removed 3
+## Types `+8`
 
-```diff
-- gzip_packed#3072cfa1 packed_data:string = GzipPacked;
-- inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;
-- inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;
-```
+### Added 8
 
-## Types `+10 -1`
-
-### Added 10
-
-[`bots.BotInfo`](../../type/bots.BotInfo/README.md) , [`chatlists.ChatlistInvite`](../../type/chatlists.ChatlistInvite/README.md) , [`chatlists.ChatlistUpdates`](../../type/chatlists.ChatlistUpdates/README.md) , [`chatlists.ExportedChatlistInvite`](../../type/chatlists.ExportedChatlistInvite/README.md) , [`chatlists.ExportedInvites`](../../type/chatlists.ExportedInvites/README.md) , [`DestroySessionRes`](../../type/DestroySessionRes/README.md) , [`ExportedChatlistInvite`](../../type/ExportedChatlistInvite/README.md) , [`HttpWait`](../../type/HttpWait/README.md) , [`InputChatlist`](../../type/InputChatlist/README.md) , [`Null`](../../type/Null/README.md)
-
-### Removed 1
-
-`GzipPacked`
+[`bots.BotInfo`](../../type/bots.BotInfo/README.md) , [`chatlists.ChatlistInvite`](../../type/chatlists.ChatlistInvite/README.md) , [`chatlists.ChatlistUpdates`](../../type/chatlists.ChatlistUpdates/README.md) , [`chatlists.ExportedChatlistInvite`](../../type/chatlists.ExportedChatlistInvite/README.md) , [`chatlists.ExportedInvites`](../../type/chatlists.ExportedInvites/README.md) , [`ExportedChatlistInvite`](../../type/ExportedChatlistInvite/README.md) , [`InputChatlist`](../../type/InputChatlist/README.md) , [`Null`](../../type/Null/README.md)
