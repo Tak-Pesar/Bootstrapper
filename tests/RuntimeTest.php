@@ -26,6 +26,7 @@ function hex(string ...$parts) : string {
 }
 
 test('runtime : encodes primitives exactly',function() : void {
+	runtime();
 	Suite::schema('edge');
 	same(hex('2a000000 01000000 02000000'),Schema::create('point',array('x'=>1,'y'=>2))->read());
 	same(hex('2a000000 ffffffff feffffff'),Schema::create('point',array('x'=>-1,'y'=>0xfffffffe))->read());
@@ -41,6 +42,7 @@ test('runtime : encodes primitives exactly',function() : void {
 });
 
 test('runtime : pads strings of every length',function() : void {
+	runtime();
 	Suite::schema('edge');
 	foreach(array(0,1,2,3,4,5,252,253,254,255,256,257,65535,65536,70001) as $length):
 		$value = str_repeat(chr(0xab),$length);
@@ -53,6 +55,7 @@ test('runtime : pads strings of every length',function() : void {
 });
 
 test('runtime : encodes vectors of every kind',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$lists = Schema::create('lists',array('ints'=>array(1,2,3),'longs'=>array(-1,5),'doubles'=>array(0.5,-2.25,3),'strings'=>array('a','bc',strval(null)),'bools'=>array(true,false),'bigs'=>array('5','6'),'nested'=>array(array(1,2),array(),array(3))));
 	$data = $lists->read();
@@ -67,6 +70,7 @@ test('runtime : encodes vectors of every kind',function() : void {
 });
 
 test('runtime : packs flags into bitmasks',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$options = fn(array $fields) : string => Schema::create('options',$fields)->read();
 	same(hex('03020000 00000000 00000000'),$options(array()));
@@ -86,6 +90,7 @@ test('runtime : packs flags into bitmasks',function() : void {
 });
 
 test('runtime : keeps the behaviour of fields sharing a flag bit',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$point = Schema::create('point',array('x'=>1,'y'=>2));
 	$group = fn(array $fields) : string => Schema::create('shape.group',$fields)->read();
@@ -98,6 +103,7 @@ test('runtime : keeps the behaviour of fields sharing a flag bit',function() : v
 });
 
 test('runtime : handles bare types and nested objects',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$point = fn(int $x,int $y) : object => Schema::create('point',array('x'=>$x,'y'=>$y));
 	$size = Schema::create('size',array('w'=>1.0,'h'=>2.0));
@@ -119,6 +125,7 @@ test('runtime : handles bare types and nested objects',function() : void {
 });
 
 test('runtime : serializes requests with positional and named arguments',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$circle = Schema::create('shape.circle',array('center'=>Schema::create('point',array('x'=>1,'y'=>2)),'radius'=>3.0));
 	$draw = Schema::method('shape.draw')->create();
@@ -138,6 +145,7 @@ test('runtime : serializes requests with positional and named arguments',functio
 });
 
 test('runtime : decodes method results from their return types',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$result = function(string $method,string $data) : mixed {
 		$offset = 0;
@@ -155,6 +163,7 @@ test('runtime : decodes method results from their return types',function() : voi
 });
 
 test('runtime : rejects invalid arguments',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$point = fn(array $fields) : string => Schema::create('point',$fields)->read();
 	throws(\ArgumentCountError::class,fn() : string => $point(array('x'=>1)),'point::request() : Argument $y is required');
@@ -184,6 +193,7 @@ test('runtime : rejects invalid data',function() : void {
 });
 
 test('runtime : behaves like any other instance',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$point = Schema::create('point',array('x'=>1,'y'=>2));
 	same(array('point','Point',array('_'=>'point','x'=>1,'y'=>2),'{"_":"point","x":1,"y":2}'),array($point->getClass(),$point->getType(),$point->toArray(),json_encode($point)));
@@ -211,6 +221,7 @@ test('runtime : behaves like any other instance',function() : void {
 });
 
 test('runtime : decoded objects store only the fields that were sent',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$data = Schema::create('options',array('a'=>7,'f'=>true))->read();
 	$options = decode($data);
@@ -247,6 +258,7 @@ test('runtime : decoded objects store only the fields that were sent',function()
 });
 
 test('runtime : round trips random samples of the edge schema',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$sampler = new Sampler(Suite::program('edge'));
 	$factory = fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields);

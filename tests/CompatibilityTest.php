@@ -13,6 +13,7 @@ use Tak\Liveproto\Tl\Schema;
 use Tak\Liveproto\Tl\Decoder;
 
 test('compatibility : the facade lists every plain declaration of a file',function() : void {
+	runtime();
 	foreach(Suite::sources() as $source):
 		$parsed = Tl::parseFile($source);
 		$expected = array('constructors'=>array(),'methods'=>array());
@@ -68,6 +69,7 @@ test('compatibility : the facade describes types',function() : void {
 });
 
 test('compatibility : every combinator of the real schemas survives a round trip',function() : void {
+	runtime();
 	Suite::schema();
 	$sampler = new Sampler(Suite::program());
 	$factory = fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields);
@@ -94,6 +96,7 @@ test('compatibility : every combinator of the real schemas survives a round trip
 });
 
 test('compatibility : the wire format of the fixture is pinned',function() : void {
+	runtime();
 	Suite::schema('edge');
 	$sampler = new Sampler(Suite::program('edge'));
 	$factory = fn(string $name,bool $function,array $fields) : object => ($function ? Schema::method($name) : Schema::constructor($name))->create($fields);
@@ -114,6 +117,7 @@ test('compatibility : the wire format of the fixture is pinned',function() : voi
 });
 
 test('compatibility : bare vectors are written without constructor ids',function() : void {
+	runtime();
 	Suite::schema();
 	$salt = fn(int $index) : object => Schema::create('futureSalt',array('valid_since'=>$index,'valid_until'=>$index + 1,'salt'=>$index + 2));
 	$salts = Schema::create('futureSalts',array('req_msg_id'=>1,'now'=>2,'salts'=>array($salt(10),$salt(20))));

@@ -9,11 +9,50 @@ The `.tl` schemas are compiled once into a single binary file
 
 * **Lexer** : cursor based tokenizer with line / column of every token
 * **Parser** : recursive descent parser for constructors , functions , namespaces , generics , vectors , flags , layers and builtin declarations
+* **AST** : `Document` , `Declaration` , `Parameter` and `Type` keep the raw text and the location of what they were read from , `format()` prints each of them back as one normalized line
 * **Analyzer** : duplicate names / ids , invalid flag references , unresolved types and malformed declarations , all reported together with their location
 * **Emitter** : sorted constructor id index , hashed name indexes , one string pool , one table of shared field operations and a record per combinator
-* **Compiler** : fingerprints the sources with the compiler version , skips the build when nothing changed and writes the file atomically
+* **Compiler** : fingerprints the sources with the compiler version , skips the build when nothing changed and the existing file is intact , writes the file atomically
 
 The compiler only runs on `composer install` / `composer update` / `composer dump-autoload` , never per request
+
+A missing or damaged `schema.bin` is compiled again the first time the schema is loaded
+
+### Rules
+
+* A syntax error stops the build with the file , line , column and the line itself
+* Semantic problems are collected and reported together , nothing is written when there is one
+* The id of a declaration without `#id` is computed like Telegram does , `Analyzer::crc()`
+* Two quirks of the early official schemas are accepted and listed in `Program::$notices` : `query:!X` without `{X:Type}` and a bare type written in another case than its constructor , `vector<futureSalt>` for `future_salt`
+* The same sources always compile to the same bytes , the body does not depend on spaces , comments or line endings
+
+### Command line
+
+Needs nothing but PHP , no `composer install`
+
+```bash
+php bin/tl.php check
+php bin/tl.php check path/api.tl path/mtproto.tl path/secret.tl
+php bin/tl.php build
+php bin/tl.php build --output=schema.bin path/api.tl
+php bin/tl.php format path/api.tl
+```
+
+* **check** : runs the whole compiler in memory and prints the layer , the counts and the notices of every source , exits with `1` and the problems when a source is invalid
+* **build** : writes the compiled schema , `src/Tl/schema.bin` by default
+* **format** : prints every declaration as one normalized line
+
+### Compiled file
+
+| Part | Content |
+| :--- | :--- |
+| Header , 80 bytes | `LPTL` , version , crc32 of the body , size , sha256 fingerprint of the sources , 4 counts and 4 offsets |
+| Strings | every name and type text once , sorted , prefixed with its length |
+| Fields | name , type text , flags slot , flag bit and the operation code , shared by every combinator that has the same field |
+| Records | id , kind , layer , name , predicate , type , result code and the offsets of the fields |
+| Sources | name and layer of every `.tl` file |
+| Ids | constructor id and record offset , sorted by id |
+| Names | crc32 of the lowercase name and record offset , sorted , one index for methods and one for constructors |
 
 ## Runtime
 
@@ -49,10 +88,16 @@ echo Schema::loaded();
 
 ```bash
 php tests/run.php
-php tests/run.php compatibility
+php tests/run.php compiler
+composer install --working-dir=tests
+php tests/run.php
 php benchmarks/run.php
 php benchmarks/scale.php > after.json
 php benchmarks/scale.php compare before.json after.json
 ```
 
-Set `TLAUTOLOAD=/path/to/vendor/autoload.php` when the package is not installed inside a `vendor` directory
+Without the dependencies the tests of the lexer , parser , analyzer , compiler and schema run on their own and the ones that need LiveProto are skipped
+
+`composer install --working-dir=tests` installs LiveProto next to this working copy , then everything runs
+
+Set `TLAUTOLOAD=/path/to/vendor/autoload.php` to use another autoloader

@@ -8,6 +8,7 @@ use Tak\Liveproto\Compiler\Ast\Declaration;
 
 final class Combinator {
 	public array $fields = array();
+	public array $variables = array();
 	public ? array $result = null;
 
 	public function __construct(public readonly int $id,public readonly string $name,public readonly string $predicate,public readonly string $type,public readonly bool $function,public readonly int $layer,public readonly string $source,public readonly Declaration $declaration){

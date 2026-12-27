@@ -10,6 +10,8 @@ abstract class Schema {
 	public const string MAGIC = 'LPTL';
 	public const int VERSION = 2;
 	public const int HEADER = 80;
+	public const int RECORD = 21;
+	public const int FIELD = 10;
 
 	static private ? string $blob = null;
 	static private array $header = array();
@@ -30,17 +32,31 @@ abstract class Schema {
 			return null;
 		endif;
 		$header = unpack('Vversion/Vchecksum/Vsize/a32fingerprint/Vsources/Vids/Vmethods/Vconstructors/V4offset',$blob,strlen(self::MAGIC));
-		return ($header['version'] === self::VERSION and $header['size'] === ($size ?? strlen($blob))) ? $header : null;
+		if($header['version'] !== self::VERSION or $header['size'] !== ($size ?? strlen($blob))):
+			return null;
+		endif;
+		$end = $header['size'];
+		foreach(array('constructors'=>'offset4','methods'=>'offset3','ids'=>'offset2','sources'=>'offset1') as $count => $offset):
+			if($header[$offset] + ($header[$count] << 3) !== $end):
+				return null;
+			endif;
+			$end = $header[$offset];
+		endforeach;
+		return $end >= self::HEADER ? $header : null;
+	}
+	static public function verify(string $blob) : ? array {
+		$header = self::header($blob);
+		return (is_null($header) === false and crc32(substr($blob,self::HEADER)) === $header['checksum']) ? $header : null;
 	}
 	static public function load(? string $path = null) : void {
 		$blob = strval(@file_get_contents($path ?? self::path()));
-		$header = self::header($blob);
+		$header = self::verify($blob);
 		if(is_null($header) and is_null($path)):
 			Compiler::build();
 			$blob = strval(@file_get_contents(self::path()));
-			$header = self::header($blob);
+			$header = self::verify($blob);
 		endif;
-		if(is_null($header) or crc32(substr($blob,self::HEADER)) !== $header['checksum']):
+		if(is_null($header)):
 			throw new \RuntimeException('Please run composer dump-autoload again because the compiled schema is missing or damaged !');
 		endif;
 		self::$blob = $blob;
@@ -184,7 +200,7 @@ abstract class Schema {
 	}
 	static private function decode(int $offset) : Descriptor {
 		$head = self::head($offset);
-		$position = $offset + 21;
+		$position = $offset + self::RECORD;
 		$result = $head['result'] > 0 ? self::code($position) : null;
 		$fields = array();
 		for($i = 0;$i < $head['count'];$i++):
@@ -195,7 +211,7 @@ abstract class Schema {
 	}
 	static private function field(int $offset) : array {
 		$field = unpack('Vname/Vtext/Cslot/Cbit',self::$blob,$offset);
-		$position = $offset + 10;
+		$position = $offset + self::FIELD;
 		list($opcode,$argument) = self::code($position);
 		return array($opcode,self::string($field['name']),$field['slot'],$field['slot'] === 0xff ? 0 : 1 << $field['bit'],$argument,$offset);
 	}

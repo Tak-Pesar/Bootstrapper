@@ -60,11 +60,17 @@ final class Parser {
 		$id = $this->peek()->type === TokenType::CONSTRUCTOR ? intval(hexdec($this->take()->value)) : null;
 		$variables = array();
 		$parameters = array();
+		if($this->peek()->type === TokenType::QUESTION):
+			$token = $this->take();
+			$parameters []= new Parameter(null,null,null,null,$token->value,$token->line,$token->column,native : true);
+		endif;
 		while($this->peek()->type !== TokenType::EQUALS):
-			if($this->peek()->type === TokenType::OPENBRACE):
-				$variables += $this->variables();
+			if(empty($parameters) === false and current($parameters)->native):
+				throw $this->error('Unexpected '.$this->peek()->describe().' , expected '.chr(96).chr(61).chr(96).' after the builtin marker',$this->peek());
+			elseif($this->peek()->type === TokenType::OPENBRACE):
+				$variables = $this->variables($variables);
 			else:
-				$parameters []= $this->parameter();
+				$parameters []= $this->parameter(TokenType::EQUALS);
 			endif;
 		endwhile;
 		$this->take();
@@ -72,24 +78,24 @@ final class Parser {
 		$end = $this->expect(TokenType::SEMICOLON,chr(96).chr(59).chr(96));
 		return new Declaration($name,$id,$variables,$parameters,$result,$this->function,$this->layer,$this->lexer->slice($first->offset,$end->end() - $first->offset),$first->line,$first->column);
 	}
-	private function variables() : array {
+	private function variables(array $variables) : array {
 		$this->take();
 		$names = array();
 		do {
 			$token = $this->expect(TokenType::IDENTIFIER,'a type variable name');
+			if(array_key_exists($token->value,$variables) or in_array($token->value,$names,true)):
+				throw $this->error('Duplicate type variable '.chr(96).$token->value.chr(96),$token);
+			endif;
 			$names []= $token->value;
 		} while($this->peek()->type === TokenType::IDENTIFIER);
 		$this->expect(TokenType::COLON,chr(96).chr(58).chr(96));
 		$type = $this->type();
 		$this->expect(TokenType::CLOSEBRACE,chr(96).chr(125).chr(96));
-		return array_fill_keys($names,$type);
+		return $variables + array_fill_keys($names,$type);
 	}
-	private function parameter() : Parameter {
+	private function parameter(TokenType $stop) : Parameter {
 		$token = $this->peek();
 		switch($token->type):
-			case TokenType::QUESTION:
-				$this->take();
-				return new Parameter(null,null,null,null,$token->value,$token->line,$token->column,native : true);
 			case TokenType::OPENBRACKET:
 				return $this->group(null,null,$token);
 			case TokenType::NUMBER:
@@ -125,7 +131,7 @@ final class Parser {
 				$type = $this->type();
 				return new Parameter(null,$type,null,null,$type->text,$token->line,$token->column);
 		endswitch;
-		throw $this->error('Unexpected '.$token->describe().' , expected a parameter or '.chr(96).chr(61).chr(96),$token);
+		throw $this->error('Unexpected '.$token->describe().' , expected a parameter or '.chr(96).$stop->value.chr(96),$token);
 	}
 	private function typed(? string $name,Token $origin) : Parameter {
 		$first = $this->peek();
@@ -144,7 +150,7 @@ final class Parser {
 		$open = $this->expect(TokenType::OPENBRACKET,chr(96).chr(91).chr(96));
 		$parameters = array();
 		while($this->peek()->type !== TokenType::CLOSEBRACKET):
-			$parameters []= $this->parameter();
+			$parameters []= $this->parameter(TokenType::CLOSEBRACKET);
 		endwhile;
 		$close = $this->take();
 		return new Parameter($name,null,null,null,$this->lexer->slice($open->offset,$close->end() - $open->offset),$origin->line,$origin->column,multiplier : $multiplier,group : $parameters);
@@ -220,6 +226,9 @@ final class Parser {
 		return $name;
 	}
 	private function peek(int $ahead = 0) : Token {
+		return $this->buffer[$ahead] ?? $this->fill($ahead);
+	}
+	private function fill(int $ahead) : Token {
 		while(count($this->buffer) <= $ahead):
 			$token = $this->lexer->next();
 			if($token->type === TokenType::COMMENT):

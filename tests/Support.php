@@ -243,6 +243,10 @@ function skip(string $reason) : never {
 	throw new Skipped($reason);
 }
 
+function runtime() : void {
+	class_exists(Instance::class) || skip('LiveProto is not installed');
+}
+
 function truthy(mixed $value,string $message = 'The value is not truthy') : void {
 	Suite::$assertions++;
 	$value || throw new Failed($message);

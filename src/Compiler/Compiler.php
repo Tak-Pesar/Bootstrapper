@@ -7,7 +7,7 @@ namespace Tak\Liveproto\Compiler;
 use Tak\Liveproto\Tl\Schema;
 
 abstract class Compiler {
-	public const int VERSION = 2;
+	public const int VERSION = 3;
 
 	static public function sources() : array {
 		$folder = dirname(__DIR__).DIRECTORY_SEPARATOR.'Tl'.DIRECTORY_SEPARATOR;
@@ -27,15 +27,21 @@ abstract class Compiler {
 	static public function compile(array $contents) : string {
 		return Emitter::emit(Analyzer::check(...self::parse($contents)),self::fingerprint($contents));
 	}
+	static public function read(array $sources) : array {
+		$contents = array();
+		foreach($sources as $source):
+			$name = basename($source);
+			array_key_exists($name,$contents) and throw new \InvalidArgumentException('The schema source '.$name.' is given more than once');
+			$content = @file_get_contents($source);
+			$contents[$name] = is_string($content) ? $content : throw new \RuntimeException('Could not read the schema source '.$source);
+		endforeach;
+		return $contents;
+	}
 	static public function build(? string $output = null,array $sources = array()) : bool {
 		$output ??= Schema::path();
-		$contents = array();
-		foreach(empty($sources) ? self::sources() : $sources as $source):
-			$content = @file_get_contents($source);
-			$contents[basename($source)] = is_string($content) ? $content : throw new \RuntimeException('Could not read the schema source '.$source);
-		endforeach;
+		$contents = self::read(empty($sources) ? self::sources() : $sources);
 		if(is_file($output)):
-			$header = Schema::header(strval(@file_get_contents($output,false,null,0,Schema::HEADER)),intval(@filesize($output)));
+			$header = Schema::verify(strval(@file_get_contents($output)));
 			if(is_null($header) === false and $header['fingerprint'] === self::fingerprint($contents)):
 				return false;
 			endif;

@@ -121,7 +121,50 @@ test('parser : reports syntax errors with a location',function() : void {
 	throws(SyntaxError::class,fn() : array => parse('#1 = A;'),'expected a declaration name');
 	throws(SyntaxError::class,fn() : array => parse("---things---\na#1 = A;"),'Unknown section `things`');
 	throws(SyntaxError::class,fn() : array => parse('a#1 x:int , y:int = A;'),'expected a parameter or `=`');
-	throws(SyntaxError::class,fn() : array => parse('a#1 x:[ int = A;'),'expected a parameter');
+	throws(SyntaxError::class,fn() : array => parse('a#1 x:[ int = A;'),'Unexpected `=` , expected a parameter or `]`');
+	throws(SyntaxError::class,fn() : array => parse('a#1 [ int'),'Unexpected end of file , expected a parameter or `]`');
+	throws(SyntaxError::class,fn() : array => parse('a#1 x:int'),'Unexpected end of file , expected a parameter or `=`');
+	throws(SyntaxError::class,fn() : array => parse("a#1 = A\n---functions---"),'Unexpected section , expected a type');
+});
+
+test('parser : accepts the builtin marker only as a whole body',function() : void {
+	list($int) = parse('int ? = Int;');
+	same(array(1,true,null,null,'?'),array(count($int->parameters),$int->parameters[0]->native,$int->parameters[0]->name,$int->parameters[0]->type,$int->parameters[0]->text));
+	throws(SyntaxError::class,fn() : array => parse('a#1 flags:# x:flags?int = A;'),'Unexpected `?` , expected a parameter or `=` in test.tl on line 1 , column 20');
+	throws(SyntaxError::class,fn() : array => parse('a#1 x:int ? = A;'),'Unexpected `?` , expected a parameter or `=`');
+	throws(SyntaxError::class,fn() : array => parse('int ? x:int = Int;'),'Unexpected identifier `x` , expected `=` after the builtin marker');
+	throws(SyntaxError::class,fn() : array => parse('int ? ? = Int;'),'Unexpected `?` , expected `=` after the builtin marker');
+	throws(SyntaxError::class,fn() : array => parse('int ? {t:Type} = Int;'),'expected `=` after the builtin marker');
+	throws(SyntaxError::class,fn() : array => parse('a#1 [ ? ] = A;'),'Unexpected `?` , expected a parameter or `]`');
+});
+
+test('parser : rejects repeated type variables',function() : void {
+	same(array('X','Y','Z'),array_keys(current(parse("---functions---\nf#1 {X Y:Type} {Z:Type} x:!X y:!Y = Z;"))->variables));
+	$error = throws(SyntaxError::class,fn() : array => parse("---functions---\nf#1 {X:Type} {X:Type} x:!X = X;"),'Duplicate type variable `X` in test.tl on line 2 , column 15');
+	same(array(2,15),array($error->row,$error->column));
+	throws(SyntaxError::class,fn() : array => parse("---functions---\nf#1 {X X:Type} x:!X = X;"),'Duplicate type variable `X` in test.tl on line 2 , column 8');
+});
+
+test('parser : formats declarations independently of their source',function() : void {
+	list($a,$b,$c,$d,$e) = parse("a#0000002A   x : int\n\ty:flags.3?Vector< messages.Peer > /* note */ z:%(Vector  point) = A ;\nvector {t:Type} # [ t ] = Vector t;\nint128 4*[ int ] = Int128;\ntuple#9 count:# items:count*[ a:int b:[ long ] ] = Tuple;\nint ? = Int;");
+	same('a#2a x:int y:flags.3?Vector<messages.Peer> z:%Vector<point> = A;',$a->format());
+	same('vector {t:Type} # [ t ] = Vector<t>;',$b->format());
+	same('int128 4*[ int ] = Int128;',$c->format());
+	same('tuple#9 count:# items:count*[ a:int b:[ long ] ] = Tuple;',$d->format());
+	same('int ? = Int;',$e->format());
+	same(array('x:int','int','y:flags.3?Vector<messages.Peer>','flags.3?Vector<messages.Peer>','%Vector<point>'),array($a->parameters[0]->format(),$a->parameters[0]->format(false),$a->parameters[1]->format(),$a->parameters[1]->format(false),$a->parameters[2]->type->format()));
+	same(array('items:count*[ a:int b:[ long ] ]','count*[ a:int b:[ long ] ]'),array($d->parameters[1]->format(),$d->parameters[1]->format(false)));
+	same('f#ff {X:Type} {Y:Type} q:!X = Maybe<X,Y>;',current(parse("---functions---\nf#ff {X Y:Type} q:!X = Maybe X Y;"))->format());
+	foreach(Suite::contents() + Suite::contents('edge') as $source => $content):
+		foreach(Parser::fromString($content,$source)->declarations as $declaration):
+			$text = preg_replace('~\s+~',chr(32),preg_replace('~//[^\n]*|/\*.*?\*/~s',chr(32),$declaration->text));
+			$text = preg_replace_callback('~^([\w.]+)#([0-9a-fA-F]+)~',fn(array $match) : string => $match[1].chr(35).dechex(intval(hexdec($match[2]))),$text);
+			same(str_replace('= Vector t;','= Vector<t>;',$text),$declaration->format(),'The declaration '.$declaration->name.' of '.$source.' is formatted differently');
+			$again = current(Parser::fromString($declaration->format(),$source)->declarations);
+			same($declaration->format(),$again->format());
+			same(array($declaration->name,$declaration->id,array_keys($declaration->variables),count($declaration->parameters),$declaration->isPlain()),array($again->name,$again->id,array_keys($again->variables),count($again->parameters),$again->isPlain()));
+		endforeach;
+	endforeach;
 });
 
 test('parser : parses the real schemas',function() : void {

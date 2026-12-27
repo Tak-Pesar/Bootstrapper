@@ -88,6 +88,7 @@ final class Emitter {
 	private function record(Combinator $combinator) : string {
 		count($combinator->fields) <= 0xff || throw new \OverflowException('The combinator '.$combinator->name.' has too many parameters to be compiled');
 		$result = is_null($combinator->result) ? strval(null) : $this->code($combinator->result);
+		strlen($result) <= 0xff || throw new \OverflowException('The result of '.$combinator->name.' is nested too deeply to be compiled');
 		$record = pack('VCCvVVVC',$combinator->id,intval($combinator->function),count($combinator->fields),$combinator->layer,$this->strings[$combinator->name],$this->strings[$combinator->predicate],$this->strings[$combinator->type],strlen($result)).$result;
 		foreach($combinator->fields as $field):
 			$record .= pack('V',$this->fields[$this->field($field)]);

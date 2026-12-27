@@ -38,6 +38,11 @@ test('analyzer : computes constructor ids like telegram does',function() : void 
 		'messageEntityBold offset:int length:int = MessageEntity;'=>0xbd610bc9,
 		'inputMediaPhoto flags:# spoiler:flags.1?true id:InputPhoto ttl_seconds:flags.0?int = InputMedia;'=>0xb3ba0635,
 		'resPQ nonce:int128 server_nonce:int128 pq:bytes server_public_key_fingerprints:Vector<long> = ResPQ;'=>0x05162463,
+		'updateMessagePollVote poll_id:long peer:Peer options:Vector<bytes> positions:Vector<int> qts:int = Update;'=>0x7699f014,
+		'messages.sendVote peer:InputPeer msg_id:int options:Vector<bytes> = Updates;'=>0x10ea6184,
+		'invokeAfterMsg {X:Type} msg_id:long query:!X = X;'=>0xcb9f372d,
+		'future_salts req_msg_id:long now:int salts:vector<future_salt> = FutureSalts;'=>0xae500895,
+		'int ? = Int;'=>0xa8509bda,
 		'vector {t:Type} # [ t ] = Vector t;'=>0x1cb5c415
 	);
 	foreach($known as $text => $id):
@@ -45,6 +50,7 @@ test('analyzer : computes constructor ids like telegram does',function() : void 
 	endforeach;
 	same(0xbd610bc9,combinator(analyze('messageEntityBold offset:int length:int = MessageEntity;'),'messageEntityBold')->id);
 	same(0x2a,combinator(analyze('messageEntityBold#2a offset:int length:int = MessageEntity;'),'messageEntityBold')->id);
+	same(Analyzer::crc(current(Parser::fromString('a x:Vector<long> y:flags.1?bytes = A;')->declarations)),Analyzer::crc(current(Parser::fromString("a   x : Vector< long >\n\ty:flags.1?bytes /* note */ = A ;")->declarations)));
 	$matched = 0;
 	$total = 0;
 	foreach(Suite::contents() as $source => $content):
@@ -56,6 +62,35 @@ test('analyzer : computes constructor ids like telegram does',function() : void 
 		endforeach;
 	endforeach;
 	truthy($matched / $total > 0.95,'Only '.$matched.' of '.$total.' ids match their declarations');
+});
+
+test('analyzer : does not depend on the formatting of the source',function() : void {
+	$program = analyze("a#1   flags : #\n\tx:flags.0?Vector< int > /* note */ y:%( Vector  a ) = A ;\n---functions---\nf#2 = Vector a;");
+	same(array('#','flags.0?Vector<int>','%Vector<a>'),array_map(fn(Field $field) : string => $field->text,combinator($program,'a')->fields));
+	same(array('A','Vector<a>'),array(combinator($program,'a')->type,combinator($program,'f',true)->type));
+	same(array(Opcode::VECTOR,array(Opcode::BARE,1)),combinator($program,'f',true)->result);
+	same(array(),$program->notices);
+});
+
+test('analyzer : tolerates the quirks of the early official schemas',function() : void {
+	$program = analyze("a#1 = A;\n---functions---\ninvokeAfterMsg#cb9f372d msg_id:long query:!X = X;\nf#3 {Y:Type} x:!Y = Y;");
+	same(array('Type variable `X` of `invokeAfterMsg` is not declared , `{X:Type}` is assumed in test0.tl on line 3 , column 43'),$program->notices);
+	same(array(array('X'=>true),array('Y'=>true),array()),array(combinator($program,'invokeAfterMsg',true)->variables,combinator($program,'f',true)->variables,combinator($program,'a')->variables));
+	same(array(array(Opcode::OBJECT,null),array(Opcode::OBJECT,null)),array(combinator($program,'invokeAfterMsg',true)->fields[1]->code,combinator($program,'invokeAfterMsg',true)->result));
+	same(array('Modifier `!` can only be applied to a type variable , `A` is not declared in `f` in test0.tl on line 3 , column 7'),problems("a#1 = A;\n---functions---\nf#2 x:!A = A;"));
+	same(array('Modifier `!` can only be applied to a type variable , `int` is not declared in `f` in test0.tl on line 3 , column 7'),problems("a#1 = A;\n---functions---\nf#2 x:!int = A;"));
+	same(array('Unresolved type `X` in `f` in test0.tl on line 3 , column 7'),problems("a#1 = A;\n---functions---\nf#2 x:X = A;"));
+	$program = analyze("future_salt#949d9dc valid_since:int valid_until:int salt:long = FutureSalt;\nfuture_salts#ae500895 req_msg_id:long now:int salts:vector<futureSalt> = FutureSalts;\nspace.p_q#5 = space.P;\nspace.b#6 x:pQ y:%space.PQ z:space.p_q = space.B;");
+	same(array(
+		'Bare type `futureSalt` in `future_salts` is resolved to the constructor `future_salt` in test0.tl on line 2 , column 60',
+		'Bare type `pQ` in `space.b` is resolved to the constructor `space.p_q` in test0.tl on line 4 , column 13',
+		'Bare type `%space.PQ` in `space.b` is resolved to the constructor `space.p_q` in test0.tl on line 4 , column 18'
+	),$program->notices);
+	same(array(Opcode::BAREVECTOR,array(Opcode::BARE,0x949d9dc)),combinator($program,'futureSalts')->fields[2]->code);
+	same(array(array(Opcode::BARE,5),array(Opcode::BARE,5),array(Opcode::BARE,5)),array_map(fn(Field $field) : array => $field->code,combinator($program,'space.b')->fields));
+	same(array('Unresolved bare type `futureSalts` in `a` in test0.tl on line 2 , column 7'),problems("future_salt#1 = FutureSalt;\na#2 x:futureSalts = A;"));
+	same(array(),Suite::program()->notices);
+	same(array(),Suite::program('edge')->notices);
 });
 
 test('analyzer : resolves fields into operation codes',function() : void {
@@ -149,7 +184,15 @@ test('analyzer : rejects unresolved and misused types',function() : void {
 
 test('analyzer : rejects malformed declarations',function() : void {
 	same(array('Malformed declaration `a` , named and anonymous parameters can not be mixed in test0.tl on line 1 , column 1'),problems('a#1 x:int long = A;'));
-	same(array('Malformed declaration `a` , named and anonymous parameters can not be mixed in test0.tl on line 1 , column 1'),problems('a#1 x:[ int ] = A;'));
+	same(array('Malformed declaration `a` , the repetition `x` is only supported in builtin declarations in test0.tl on line 1 , column 5'),problems('a#1 x:[ int ] = A;'));
+	same(array('Malformed declaration `tuple` , the repetition `items` is only supported in builtin declarations in test0.tl on line 1 , column 17'),problems('tuple#9 count:# items:count*[ a:int b:long ] = Tuple;'));
+	same(array('Malformed declaration `a` , the parameter `int` has no name in test0.tl on line 1 , column 5'),problems('a#1 int = A;'));
+	same(array('Malformed declaration `a` , the parameter `%Vector<int>` has no name in test0.tl on line 1 , column 7'),problems('a#1 # %(Vector int) = A;'));
+	same(2,count(analyze("int ? = Int;\nvector {t:Type} # [ t ] = Vector t;\nint128 4*[ int ] = Int128;\na#1 x:int = A;\nb#2 = A;")->combinators));
+	same(array('Layer 65536 of `a` is out of range , expected 0 to 65535 in test0.tl on line 2 , column 1'),problems("===65536===\na#1 = A;"));
+	same(array('Layer 99999999999 is out of range in test0.tl on line 1 , column 1'),problems("// LAYER 99999999999\na#1 = A;"));
+	same(65535,analyze("===65535===\na#1 = A;")->combinators[0]->layer);
+	same(array('Duplicate source `same.tl` in same.tl on line 1 , column 1'),throws(SemanticError::class,fn() : Program => Analyzer::check(Parser::fromString('a#1 = A;','same.tl'),Parser::fromString('b#2 = B;','same.tl')))->problems);
 	same(array('Constructor `a` must result in a boxed type , `a` given in test0.tl on line 1 , column 7'),problems('a#1 = a;'));
 	same(array('Constructor `a` must result in a boxed type , `X` given in test0.tl on line 1 , column 16'),problems('a#1 {X:Type} = X;'));
 	same(array('Constructor `a` must result in a boxed type , `Vector<int>` given in test0.tl on line 1 , column 7'),problems('a#1 = Vector<int>;'));
