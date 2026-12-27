@@ -20,6 +20,9 @@ final class Sync {
 	public function __destruct(){
 		array_map(self::remove(...),$this->temporary);
 	}
+	static private function sums(array $metadata) : array {
+		return array_column($metadata['files'],'sha256','name');
+	}
 	static private function remove(string $path) : void {
 		if(is_dir($path) and is_link($path) === false):
 			foreach(array_diff(scandir($path),array(chr(46),chr(46).chr(46))) as $item):
@@ -39,9 +42,9 @@ final class Sync {
 			$miner = new Miner($this->git($origin),$origin);
 			foreach($miner->scan($this->archive->latest($origin->repository)?->metadata['commit']) as $layer => $state):
 				$known = $this->archive->layers()[$layer] ?? null;
-				if(is_null($known) or ($known->repository === $origin->repository and $state['mainline'])):
+				if(is_null($known) or $state['mainline']):
 					list($metadata,$contents) = $miner->describe($state);
-					if(is_null($known) or array_column($metadata['files'],'sha256','name') !== array_column($known->metadata['files'],'sha256','name')):
+					if(is_null($known) or $known->repository !== $origin->repository or self::sums($metadata) !== self::sums($known->metadata)):
 						$added = array_merge($added,$this->store($metadata,$contents));
 					endif;
 				endif;
@@ -50,15 +53,17 @@ final class Sync {
 		$ceiling = max(array(0,...array_map(fn(Origin $origin) : int => $this->archive->latest($origin->repository)?->layer ?? 0,array_filter($origins,fn(Origin $origin) : bool => $origin->primary))));
 		foreach(array_filter($origins,fn(Origin $origin) : bool => $origin->primary === false) as $origin):
 			$gaps = array_filter($this->archive->missing(),fn(int $layer) : bool => $layer > min($floor,$this->archive->latest($origin->repository)?->layer ?? 0) and $layer < $ceiling);
-			if(empty($gaps) === false):
-				$miner = new Miner($this->git($origin),$origin);
-				$current = $miner->current();
-				foreach($miner->scan($this->archive->latest($origin->repository)?->metadata['commit']) as $layer => $state):
-					if(in_array($layer,$gaps,true) and $layer < $current and array_key_exists($layer,$this->archive->layers()) === false):
-						$added = array_merge($added,$this->store(...$miner->describe($state)));
+			$miner = new Miner($this->git($origin),$origin);
+			$current = $miner->current();
+			foreach($miner->scan($this->archive->latest($origin->repository)?->metadata['commit']) as $layer => $state):
+				$known = $this->archive->layers()[$layer] ?? null;
+				if(is_null($known) ? ($layer > $ceiling or (in_array($layer,$gaps,true) and $layer < $current)) : ($known->repository === $origin->repository and $state['mainline'])):
+					list($metadata,$contents) = $miner->describe($state);
+					if(is_null($known) or self::sums($metadata) !== self::sums($known->metadata)):
+						$added = array_merge($added,$this->store($metadata,$contents));
 					endif;
-				endforeach;
-			endif;
+				endif;
+			endforeach;
 		endforeach;
 		$this->archive->write();
 		usort($added,fn(Snapshot $first,Snapshot $second) : int => array($first->layer,$first->revision) <=> array($second->layer,$second->revision));

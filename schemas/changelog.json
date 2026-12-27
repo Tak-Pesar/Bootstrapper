@@ -1,6 +1,6 @@
 {
 	"version": 1,
-	"latest": 237,
+	"latest": 238,
 	"missing": [
 		1,
 		2,
@@ -19215,18 +19215,6 @@
 				"constructors": {
 					"added": [
 						{
-							"name": "bind_auth_key_inner",
-							"id": "75a3f765",
-							"type": "BindAuthKeyInner",
-							"text": "bind_auth_key_inner#75a3f765 nonce:long temp_auth_key_id:long perm_auth_key_id:long temp_session_id:long expires_at:int\n= BindAuthKeyInner;"
-						},
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
 							"name": "messageEntityBlockquote",
 							"id": "020df5d0",
 							"type": "MessageEntity",
@@ -19331,12 +19319,6 @@
 				"methods": {
 					"added": [
 						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "wallet.getKeySecretSalt",
 							"id": "0b57f346",
 							"type": "wallet.KeySecretSalt",
@@ -19373,8 +19355,6 @@
 				},
 				"types": {
 					"added": [
-						"BindAuthKeyInner",
-						"GzipPacked",
 						"wallet.KeySecretSalt",
 						"wallet.LiteResponse"
 					],
@@ -19479,12 +19459,6 @@
 					],
 					"removed": [
 						{
-							"name": "bind_auth_key_inner",
-							"id": "75a3f765",
-							"type": "BindAuthKeyInner",
-							"text": "bind_auth_key_inner#75a3f765 nonce:long temp_auth_key_id:long perm_auth_key_id:long temp_session_id:long expires_at:int\n= BindAuthKeyInner;"
-						},
-						{
 							"name": "contactLinkContact",
 							"id": "d502c2d0",
 							"type": "ContactLink",
@@ -19507,12 +19481,6 @@
 							"id": "3ace484c",
 							"type": "contacts.Link",
 							"text": "contacts.link#3ace484c my_link:ContactLink foreign_link:ContactLink user:User = contacts.Link;"
-						},
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
 						},
 						{
 							"name": "updateContactLink",
@@ -19655,12 +19623,6 @@
 							"text": "contacts.deleteContact#8e953744 id:InputUser = contacts.Link;"
 						},
 						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "messages.hideReportSpam",
 							"id": "a8f1709b",
 							"type": "Bool",
@@ -19739,9 +19701,7 @@
 						"auth.CheckedPhone"
 					],
 					"removed": [
-						"BindAuthKeyInner",
 						"ContactLink",
-						"GzipPacked",
 						"contacts.Link",
 						"wallet.KeySecretSalt",
 						"wallet.LiteResponse"
@@ -20927,12 +20887,6 @@
 							"text": "bankCardOpenUrl#f568028a url:string name:string = BankCardOpenUrl;"
 						},
 						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
 							"name": "messageEntityBankCard",
 							"id": "761e6af4",
 							"type": "MessageEntity",
@@ -20953,40 +20907,16 @@
 					],
 					"removed": [
 						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "null",
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
 						}
 					],
 					"changed": []
 				},
 				"methods": {
 					"added": [
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
 						{
 							"name": "messages.toggleStickerSets",
 							"id": "b5052fea",
@@ -21000,14 +20930,7 @@
 							"text": "payments.getBankCardData#2e79d779 number:string = payments.BankCardData;"
 						}
 					],
-					"removed": [
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "contacts.getLocated",
@@ -21026,11 +20949,9 @@
 				"types": {
 					"added": [
 						"BankCardOpenUrl",
-						"GzipPacked",
 						"payments.BankCardData"
 					],
 					"removed": [
-						"HttpWait",
 						"Null"
 					]
 				}
@@ -21068,12 +20989,6 @@
 							"text": "dialogFilterSuggested#77744d4a filter:DialogFilter description:string = DialogFilterSuggested;"
 						},
 						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "inputMediaDice",
 							"id": "aeffa807",
 							"type": "InputMedia",
@@ -21102,18 +21017,6 @@
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
 						},
 						{
 							"name": "stats.broadcastStats",
@@ -21176,14 +21079,7 @@
 							"text": "updateDialogFilters#3504914f = Update;"
 						}
 					],
-					"removed": [
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "channelFull",
@@ -21262,12 +21158,6 @@
 							"text": "messages.updateDialogFiltersOrder#c563c1e4 order:Vector<int> = Bool;"
 						},
 						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
-						},
-						{
 							"name": "stats.getBroadcastStats",
 							"id": "ab42441a",
 							"type": "stats.BroadcastStats",
@@ -21280,21 +21170,13 @@
 							"text": "stats.loadAsyncGraph#621d5fa0 flags:# token:string x:flags.0?long = StatsGraph;"
 						}
 					],
-					"removed": [
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						}
-					],
+					"removed": [],
 					"changed": []
 				},
 				"types": {
 					"added": [
 						"DialogFilter",
 						"DialogFilterSuggested",
-						"HttpWait",
 						"MessageInteractionCounters",
 						"Null",
 						"StatsAbsValueAndPrev",
@@ -21303,9 +21185,7 @@
 						"StatsPercentValue",
 						"stats.BroadcastStats"
 					],
-					"removed": [
-						"GzipPacked"
-					]
+					"removed": []
 				}
 			}
 		},
@@ -24375,12 +24255,6 @@
 							"text": "botInlineMessageMediaInvoice#354a9b09 flags:# shipping_address_requested:flags.1?true test:flags.3?true title:string description:string photo:flags.0?WebDocument currency:string total_amount:long reply_markup:flags.2?ReplyMarkup = BotInlineMessage;"
 						},
 						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
 							"name": "inputBotInlineMessageMediaInvoice",
 							"id": "d7e78225",
 							"type": "InputBotInlineMessage",
@@ -24395,28 +24269,10 @@
 					],
 					"removed": [
 						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "null",
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
 						}
 					],
 					"changed": [
@@ -24533,12 +24389,6 @@
 				"methods": {
 					"added": [
 						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "phone.saveDefaultGroupCallJoinAs",
 							"id": "575e1f8c",
 							"type": "Bool",
@@ -24557,14 +24407,7 @@
 							"text": "phone.toggleGroupCallStartSubscription#219c34e6 call:InputGroupCall subscribed:Bool = Updates;"
 						}
 					],
-					"removed": [
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "payments.getPaymentForm",
@@ -24629,11 +24472,8 @@
 					]
 				},
 				"types": {
-					"added": [
-						"GzipPacked"
-					],
+					"added": [],
 					"removed": [
-						"HttpWait",
 						"Null"
 					]
 				}
@@ -24659,28 +24499,10 @@
 				"constructors": {
 					"added": [
 						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "null",
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
 						}
 					],
 					"removed": [
@@ -24689,12 +24511,6 @@
 							"id": "bc7fc6cd",
 							"type": "FileLocation",
 							"text": "fileLocationToBeDeprecated#bc7fc6cd volume_id:long local_id:int = FileLocation;"
-						},
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
 						}
 					],
 					"changed": [
@@ -24809,22 +24625,8 @@
 					]
 				},
 				"methods": {
-					"added": [
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
-						}
-					],
-					"removed": [
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						}
-					],
+					"added": [],
+					"removed": [],
 					"changed": [
 						{
 							"name": "phone.editGroupCallParticipant",
@@ -24854,12 +24656,10 @@
 				},
 				"types": {
 					"added": [
-						"HttpWait",
 						"Null"
 					],
 					"removed": [
-						"FileLocation",
-						"GzipPacked"
+						"FileLocation"
 					]
 				}
 			}
@@ -30976,24 +30776,6 @@
 				"constructors": {
 					"added": [
 						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
-							"name": "inputPeerPhotoFileLocationLegacy",
-							"id": "27d69997",
-							"type": "InputFileLocation",
-							"text": "inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;"
-						},
-						{
-							"name": "inputStickerSetThumbLegacy",
-							"id": "0dbaeae9",
-							"type": "InputFileLocation",
-							"text": "inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;"
-						},
-						{
 							"name": "stickerKeyword",
 							"id": "fcfeb29c",
 							"type": "StickerKeyword",
@@ -31002,46 +30784,10 @@
 					],
 					"removed": [
 						{
-							"name": "destroy_session_none",
-							"id": "62d350c9",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_none#62d350c9 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "destroy_session_ok",
-							"id": "e22045fc",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_ok#e22045fc session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "null",
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
-						},
-						{
-							"name": "server_DH_params_fail",
-							"id": "79cb045d",
-							"type": "Server_DH_Params",
-							"text": "server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;"
 						}
 					],
 					"changed": [
@@ -31072,44 +30818,15 @@
 					]
 				},
 				"methods": {
-					"added": [
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						}
-					],
-					"removed": [
-						{
-							"name": "destroy_session",
-							"id": "e7512126",
-							"type": "DestroySessionRes",
-							"text": "destroy_session#e7512126 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "ping",
-							"id": "7abe77ec",
-							"type": "Pong",
-							"text": "ping#7abe77ec ping_id:long = Pong;"
-						},
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
-						}
-					],
+					"added": [],
+					"removed": [],
 					"changed": []
 				},
 				"types": {
 					"added": [
-						"GzipPacked",
 						"StickerKeyword"
 					],
 					"removed": [
-						"DestroySessionRes",
-						"HttpWait",
 						"Null"
 					]
 				}
@@ -31171,18 +30888,6 @@
 							"text": "channelAdminLogEventActionToggleForum#2cc6383 new_value:Bool = ChannelAdminLogEventAction;"
 						},
 						{
-							"name": "destroy_session_none",
-							"id": "62d350c9",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_none#62d350c9 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "destroy_session_ok",
-							"id": "e22045fc",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_ok#e22045fc session_id:long = DestroySessionRes;"
-						},
-						{
 							"name": "forumTopic",
 							"id": "71701da9",
 							"type": "ForumTopic",
@@ -31193,12 +30898,6 @@
 							"id": "023f109b",
 							"type": "ForumTopic",
 							"text": "forumTopicDeleted#23f109b id:int = ForumTopic;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
 						},
 						{
 							"name": "inputNotifyForumTopic",
@@ -31249,24 +30948,6 @@
 							"text": "null#56730bcc = Null;"
 						},
 						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
-						},
-						{
-							"name": "server_DH_params_fail",
-							"id": "79cb045d",
-							"type": "Server_DH_Params",
-							"text": "server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;"
-						},
-						{
 							"name": "updateChannelPinnedTopic",
 							"id": "f694b0ae",
 							"type": "Update",
@@ -31279,26 +30960,7 @@
 							"text": "username#b4073647 flags:# editable:flags.0?true active:flags.1?true username:string = Username;"
 						}
 					],
-					"removed": [
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
-							"name": "inputPeerPhotoFileLocationLegacy",
-							"id": "27d69997",
-							"type": "InputFileLocation",
-							"text": "inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;"
-						},
-						{
-							"name": "inputStickerSetThumbLegacy",
-							"id": "0dbaeae9",
-							"type": "InputFileLocation",
-							"text": "inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "channel",
@@ -31519,34 +31181,9 @@
 							"id": "6c2d9026",
 							"type": "Updates",
 							"text": "channels.updatePinnedForumTopic#6c2d9026 channel:InputChannel topic_id:int pinned:Bool = Updates;"
-						},
-						{
-							"name": "destroy_session",
-							"id": "e7512126",
-							"type": "DestroySessionRes",
-							"text": "destroy_session#e7512126 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "ping",
-							"id": "7abe77ec",
-							"type": "Pong",
-							"text": "ping#7abe77ec ping_id:long = Pong;"
-						},
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
 						}
 					],
-					"removed": [
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "account.getTheme",
@@ -31732,16 +31369,12 @@
 				},
 				"types": {
 					"added": [
-						"DestroySessionRes",
 						"ForumTopic",
-						"HttpWait",
 						"Null",
 						"Username",
 						"messages.ForumTopics"
 					],
-					"removed": [
-						"GzipPacked"
-					]
+					"removed": []
 				}
 			}
 		},
@@ -33085,68 +32718,13 @@
 			],
 			"changes": {
 				"constructors": {
-					"added": [
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
-							"name": "inputPeerPhotoFileLocationLegacy",
-							"id": "27d69997",
-							"type": "InputFileLocation",
-							"text": "inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;"
-						},
-						{
-							"name": "inputStickerSetThumbLegacy",
-							"id": "0dbaeae9",
-							"type": "InputFileLocation",
-							"text": "inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;"
-						}
-					],
+					"added": [],
 					"removed": [
-						{
-							"name": "destroy_session_none",
-							"id": "62d350c9",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_none#62d350c9 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "destroy_session_ok",
-							"id": "e22045fc",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_ok#e22045fc session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
 						{
 							"name": "null",
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
-						},
-						{
-							"name": "server_DH_params_fail",
-							"id": "79cb045d",
-							"type": "Server_DH_Params",
-							"text": "server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;"
 						}
 					],
 					"changed": [
@@ -33171,43 +32749,14 @@
 							"id": "7e960193",
 							"type": "auth.SentCode",
 							"text": "auth.resetLoginEmail#7e960193 phone_number:string phone_code_hash:string = auth.SentCode;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
 						}
 					],
-					"removed": [
-						{
-							"name": "destroy_session",
-							"id": "e7512126",
-							"type": "DestroySessionRes",
-							"text": "destroy_session#e7512126 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "ping",
-							"id": "7abe77ec",
-							"type": "Pong",
-							"text": "ping#7abe77ec ping_id:long = Pong;"
-						},
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
-						}
-					],
+					"removed": [],
 					"changed": []
 				},
 				"types": {
-					"added": [
-						"GzipPacked"
-					],
+					"added": [],
 					"removed": [
-						"DestroySessionRes",
-						"HttpWait",
 						"Null"
 					]
 				}
@@ -33269,18 +32818,6 @@
 							"text": "chatlists.exportedInvites#10ab6dc7 invites:Vector<ExportedChatlistInvite> chats:Vector<Chat> users:Vector<User> = chatlists.ExportedInvites;"
 						},
 						{
-							"name": "destroy_session_none",
-							"id": "62d350c9",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_none#62d350c9 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "destroy_session_ok",
-							"id": "e22045fc",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_ok#e22045fc session_id:long = DestroySessionRes;"
-						},
-						{
 							"name": "dialogFilterChatlist",
 							"id": "d64a04a8",
 							"type": "DialogFilter",
@@ -33291,12 +32828,6 @@
 							"id": "0c5181ac",
 							"type": "ExportedChatlistInvite",
 							"text": "exportedChatlistInvite#c5181ac flags:# title:string url:string peers:Vector<Peer> = ExportedChatlistInvite;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
 						},
 						{
 							"name": "inlineQueryPeerTypeBotPM",
@@ -33327,46 +32858,9 @@
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
-						},
-						{
-							"name": "server_DH_params_fail",
-							"id": "79cb045d",
-							"type": "Server_DH_Params",
-							"text": "server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;"
 						}
 					],
-					"removed": [
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
-							"name": "inputPeerPhotoFileLocationLegacy",
-							"id": "27d69997",
-							"type": "InputFileLocation",
-							"text": "inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;"
-						},
-						{
-							"name": "inputStickerSetThumbLegacy",
-							"id": "0dbaeae9",
-							"type": "InputFileLocation",
-							"text": "inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "channelAdminLogEventActionParticipantJoinByInvite",
@@ -33535,28 +33029,10 @@
 							"text": "chatlists.leaveChatlist#74fae13a chatlist:InputChatlist peers:Vector<InputPeer> = Updates;"
 						},
 						{
-							"name": "destroy_session",
-							"id": "e7512126",
-							"type": "DestroySessionRes",
-							"text": "destroy_session#e7512126 session_id:long = DestroySessionRes;"
-						},
-						{
 							"name": "messages.setChatWallPaper",
 							"id": "8ffacae1",
 							"type": "Updates",
 							"text": "messages.setChatWallPaper#8ffacae1 flags:# peer:InputPeer wallpaper:flags.0?InputWallPaper settings:flags.2?WallPaperSettings id:flags.1?int = Updates;"
-						},
-						{
-							"name": "ping",
-							"id": "7abe77ec",
-							"type": "Pong",
-							"text": "ping#7abe77ec ping_id:long = Pong;"
-						},
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
 						}
 					],
 					"removed": [
@@ -33565,12 +33041,6 @@
 							"id": "1c295881",
 							"type": "Updates",
 							"text": "folders.deleteFolder#1c295881 folder_id:int = Updates;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
 						}
 					],
 					"changed": [
@@ -33638,9 +33108,7 @@
 				},
 				"types": {
 					"added": [
-						"DestroySessionRes",
 						"ExportedChatlistInvite",
-						"HttpWait",
 						"InputChatlist",
 						"Null",
 						"bots.BotInfo",
@@ -33649,9 +33117,7 @@
 						"chatlists.ExportedChatlistInvite",
 						"chatlists.ExportedInvites"
 					],
-					"removed": [
-						"GzipPacked"
-					]
+					"removed": []
 				}
 			}
 		},
@@ -41503,68 +40969,13 @@
 			],
 			"changes": {
 				"constructors": {
-					"added": [
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
-							"name": "inputPeerPhotoFileLocationLegacy",
-							"id": "27d69997",
-							"type": "InputFileLocation",
-							"text": "inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;"
-						},
-						{
-							"name": "inputStickerSetThumbLegacy",
-							"id": "0dbaeae9",
-							"type": "InputFileLocation",
-							"text": "inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;"
-						}
-					],
+					"added": [],
 					"removed": [
-						{
-							"name": "destroy_session_none",
-							"id": "62d350c9",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_none#62d350c9 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "destroy_session_ok",
-							"id": "e22045fc",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_ok#e22045fc session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
 						{
 							"name": "null",
 							"id": "56730bcc",
 							"type": "Null",
 							"text": "null#56730bcc = Null;"
-						},
-						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
-						},
-						{
-							"name": "server_DH_params_fail",
-							"id": "79cb045d",
-							"type": "Server_DH_Params",
-							"text": "server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;"
 						},
 						{
 							"name": "updateBotSubscriptionExpire",
@@ -41601,52 +41012,8 @@
 					]
 				},
 				"methods": {
-					"added": [
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
-							"name": "invokeWithApnsSecretPrefix",
-							"id": "0dae54f8",
-							"type": "Error",
-							"text": "invokeWithApnsSecretPrefix#0dae54f8 nonce:string secret:string = Error;"
-						},
-						{
-							"name": "invokeWithBusinessConnectionPrefix",
-							"id": "dd289f8e",
-							"type": "Error",
-							"text": "invokeWithBusinessConnectionPrefix#dd289f8e connection_id:string = Error;"
-						},
-						{
-							"name": "invokeWithGooglePlayIntegrityPrefix",
-							"id": "1df92984",
-							"type": "Error",
-							"text": "invokeWithGooglePlayIntegrityPrefix#1df92984 nonce:string token:string = Error;"
-						}
-					],
-					"removed": [
-						{
-							"name": "destroy_session",
-							"id": "e7512126",
-							"type": "DestroySessionRes",
-							"text": "destroy_session#e7512126 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "ping",
-							"id": "7abe77ec",
-							"type": "Pong",
-							"text": "ping#7abe77ec ping_id:long = Pong;"
-						},
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
-						}
-					],
+					"added": [],
+					"removed": [],
 					"changed": [
 						{
 							"name": "payments.botCancelStarsSubscription",
@@ -41663,12 +41030,8 @@
 					]
 				},
 				"types": {
-					"added": [
-						"GzipPacked"
-					],
+					"added": [],
 					"removed": [
-						"DestroySessionRes",
-						"HttpWait",
 						"Null"
 					]
 				}
@@ -41700,24 +41063,6 @@
 							"text": "connectedBotStarRef#19a13f71 flags:# revoked:flags.1?true url:string date:int bot_id:long commission_permille:int duration_months:flags.0?int participants:long revenue:long = ConnectedBotStarRef;"
 						},
 						{
-							"name": "destroy_session_none",
-							"id": "62d350c9",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_none#62d350c9 session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "destroy_session_ok",
-							"id": "e22045fc",
-							"type": "DestroySessionRes",
-							"text": "destroy_session_ok#e22045fc session_id:long = DestroySessionRes;"
-						},
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
 							"name": "messages.foundStickers",
 							"id": "82c9e290",
 							"type": "messages.FoundStickers",
@@ -41736,18 +41081,6 @@
 							"text": "null#56730bcc = Null;"
 						},
 						{
-							"name": "p_q_inner_data",
-							"id": "83c95aec",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;"
-						},
-						{
-							"name": "p_q_inner_data_temp",
-							"id": "3c6a84d4",
-							"type": "P_Q_inner_data",
-							"text": "p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;"
-						},
-						{
 							"name": "payments.connectedStarRefBots",
 							"id": "98d5ea1d",
 							"type": "payments.ConnectedStarRefBots",
@@ -41758,12 +41091,6 @@
 							"id": "b4d5d859",
 							"type": "payments.SuggestedStarRefBots",
 							"text": "payments.suggestedStarRefBots#b4d5d859 flags:# count:int suggested_bots:Vector<StarRefProgram> users:Vector<User> next_offset:flags.0?string = payments.SuggestedStarRefBots;"
-						},
-						{
-							"name": "server_DH_params_fail",
-							"id": "79cb045d",
-							"type": "Server_DH_Params",
-							"text": "server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;"
 						},
 						{
 							"name": "starRefProgram",
@@ -41778,26 +41105,7 @@
 							"text": "starsAmount#bbb6b4a3 amount:long nanos:int = StarsAmount;"
 						}
 					],
-					"removed": [
-						{
-							"name": "gzip_packed",
-							"id": "3072cfa1",
-							"type": "GzipPacked",
-							"text": "gzip_packed#3072cfa1 packed_data:string = GzipPacked;"
-						},
-						{
-							"name": "inputPeerPhotoFileLocationLegacy",
-							"id": "27d69997",
-							"type": "InputFileLocation",
-							"text": "inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;"
-						},
-						{
-							"name": "inputStickerSetThumbLegacy",
-							"id": "0dbaeae9",
-							"type": "InputFileLocation",
-							"text": "inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "payments.starsStatus",
@@ -41876,12 +41184,6 @@
 							"text": "bots.updateStarRefProgram#778b5ab3 flags:# bot:InputUser commission_permille:int duration_months:flags.0?int = StarRefProgram;"
 						},
 						{
-							"name": "destroy_session",
-							"id": "e7512126",
-							"type": "DestroySessionRes",
-							"text": "destroy_session#e7512126 session_id:long = DestroySessionRes;"
-						},
-						{
 							"name": "messages.searchStickers",
 							"id": "29b1c66a",
 							"type": "messages.FoundStickers",
@@ -41916,46 +41218,9 @@
 							"id": "0d6b48f7",
 							"type": "payments.SuggestedStarRefBots",
 							"text": "payments.getSuggestedStarRefBots#d6b48f7 flags:# order_by_revenue:flags.0?true order_by_date:flags.1?true peer:InputPeer offset:string limit:int = payments.SuggestedStarRefBots;"
-						},
-						{
-							"name": "ping",
-							"id": "7abe77ec",
-							"type": "Pong",
-							"text": "ping#7abe77ec ping_id:long = Pong;"
-						},
-						{
-							"name": "req_pq",
-							"id": "60469778",
-							"type": "ResPQ",
-							"text": "req_pq#60469778 nonce:int128 = ResPQ;"
 						}
 					],
-					"removed": [
-						{
-							"name": "http_wait",
-							"id": "9299359f",
-							"type": "HttpWait",
-							"text": "http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;"
-						},
-						{
-							"name": "invokeWithApnsSecretPrefix",
-							"id": "0dae54f8",
-							"type": "Error",
-							"text": "invokeWithApnsSecretPrefix#0dae54f8 nonce:string secret:string = Error;"
-						},
-						{
-							"name": "invokeWithBusinessConnectionPrefix",
-							"id": "dd289f8e",
-							"type": "Error",
-							"text": "invokeWithBusinessConnectionPrefix#dd289f8e connection_id:string = Error;"
-						},
-						{
-							"name": "invokeWithGooglePlayIntegrityPrefix",
-							"id": "1df92984",
-							"type": "Error",
-							"text": "invokeWithGooglePlayIntegrityPrefix#1df92984 nonce:string token:string = Error;"
-						}
-					],
+					"removed": [],
 					"changed": [
 						{
 							"name": "contacts.resolveUsername",
@@ -41974,8 +41239,6 @@
 				"types": {
 					"added": [
 						"ConnectedBotStarRef",
-						"DestroySessionRes",
-						"HttpWait",
 						"Null",
 						"StarRefProgram",
 						"StarsAmount",
@@ -41983,9 +41246,7 @@
 						"payments.ConnectedStarRefBots",
 						"payments.SuggestedStarRefBots"
 					],
-					"removed": [
-						"GzipPacked"
-					]
+					"removed": []
 				}
 			}
 		},
@@ -53317,6 +52578,129 @@
 						"feed.HiddenChannels"
 					],
 					"removed": []
+				}
+			}
+		},
+		{
+			"layer": 238,
+			"previous": 237,
+			"revision": 1,
+			"date": "2026-12-09",
+			"path": "schemas/layers/238",
+			"source": {
+				"repository": "tdlib/td",
+				"path": "td/generate/scheme/telegram_api.tl",
+				"commit": "48b4c4b1aaa24244f6a1795a39c9d33c2e73b06b",
+				"url": "https://raw.githubusercontent.com/tdlib/td/48b4c4b1aaa24244f6a1795a39c9d33c2e73b06b/td/generate/scheme/telegram_api.tl"
+			},
+			"files": [
+				"telegram_api.tl",
+				"mtproto_api.tl"
+			],
+			"changes": {
+				"constructors": {
+					"added": [],
+					"removed": [
+						{
+							"name": "account.simBindChallenge",
+							"id": "7a0a14f5",
+							"type": "account.SimBindChallenge",
+							"text": "account.simBindChallenge#7a0a14f5 token:string expires:int numbers:Vector<string> = account.SimBindChallenge;"
+						},
+						{
+							"name": "null",
+							"id": "56730bcc",
+							"type": "Null",
+							"text": "null#56730bcc = Null;"
+						}
+					],
+					"changed": [
+						{
+							"name": "authorization",
+							"type": "Authorization",
+							"before": {
+								"id": "ad01d61d",
+								"text": "authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true sim_bind_primary:flags.6?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization;"
+							},
+							"after": {
+								"id": "ad01d61d",
+								"text": "authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization;"
+							}
+						},
+						{
+							"name": "updateChannelTooLong",
+							"type": "Update",
+							"before": {
+								"id": "0f4e4e5a",
+								"text": "updateChannelTooLong#f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update;"
+							},
+							"after": {
+								"id": "97926e24",
+								"text": "updateChannelTooLong#97926e24 flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int last_message:flags.2?Message = Update;"
+							}
+						},
+						{
+							"name": "walletStakingInfo",
+							"type": "wallet.StakingInfo",
+							"before": {
+								"id": "77f36bf3",
+								"text": "walletStakingInfo#77f36bf3 flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo;"
+							},
+							"after": {
+								"id": "d90a0d4a",
+								"text": "walletStakingInfo#d90a0d4a flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int daily_profit:flags.2?long monthly_profit:flags.3?long earned_total:flags.4?long = wallet.StakingInfo;"
+							}
+						}
+					]
+				},
+				"methods": {
+					"added": [],
+					"removed": [
+						{
+							"name": "account.confirmSimBind",
+							"id": "6dbb3e3e",
+							"type": "Updates",
+							"text": "account.confirmSimBind#6dbb3e3e flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo = Updates;"
+						},
+						{
+							"name": "account.confirmSimBindOutbound",
+							"id": "f5e5a683",
+							"type": "Updates",
+							"text": "account.confirmSimBindOutbound#f5e5a683 token:string = Updates;"
+						},
+						{
+							"name": "account.getSimBindState",
+							"id": "4e8a6aad",
+							"type": "Updates",
+							"text": "account.getSimBindState#4e8a6aad = Updates;"
+						},
+						{
+							"name": "account.reportSimState",
+							"id": "03e968b8",
+							"type": "Updates",
+							"text": "account.reportSimState#3e968b8 flags:# sim_present:flags.0?true sim_changed:flags.1?true sim:flags.2?InputSimInfo = Updates;"
+						},
+						{
+							"name": "account.requestSimBind",
+							"id": "8fc93f87",
+							"type": "auth.SentCode",
+							"text": "account.requestSimBind#8fc93f87 settings:CodeSettings = auth.SentCode;"
+						},
+						{
+							"name": "account.requestSimBindOutbound",
+							"id": "e4c9dede",
+							"type": "account.SimBindChallenge",
+							"text": "account.requestSimBindOutbound#e4c9dede = account.SimBindChallenge;"
+						}
+					],
+					"changed": []
+				},
+				"types": {
+					"added": [],
+					"removed": [
+						"Null",
+						"account.SimBindChallenge"
+					]
 				}
 			}
 		}

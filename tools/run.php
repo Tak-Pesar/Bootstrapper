@@ -12,17 +12,7 @@ ini_set('memory_limit','-1');
 
 set_error_handler(fn(int $level,string $message,string $file,int $line) : bool => (error_reporting() & $level) ? throw new \ErrorException($message,0,$level,$file,$line) : false);
 
-spl_autoload_register(function(string $class) : void {
-	foreach(array(__NAMESPACE__.chr(92)=>__DIR__,'Tak\\Liveproto\\'=>dirname(__DIR__).DIRECTORY_SEPARATOR.'src') as $prefix => $folder):
-		if(str_starts_with($class,$prefix)):
-			$file = $folder.DIRECTORY_SEPARATOR.str_replace(chr(92),DIRECTORY_SEPARATOR,substr($class,strlen($prefix))).'.php';
-			if(is_file($file)):
-				require $file;
-			endif;
-			return;
-		endif;
-	endforeach;
-});
+require dirname(__DIR__).DIRECTORY_SEPARATOR.'vendor'.DIRECTORY_SEPARATOR.'autoload.php';
 
 function output(array $values) : void {
 	$file = getenv('GITHUB_OUTPUT');
@@ -101,8 +91,8 @@ try {
 			break;
 		case 'apply':
 			$result = $release->apply();
-			echo $result['changed'] ? $result['snapshot']->label().' passed the compiler and was written to '.Release::TARGET.( is_null($result['from']) ? strval(null) : ' , the installed layer was '.$result['from']) : Release::TARGET.' already holds '.$result['snapshot']->label(),PHP_EOL;
-			output(array('changed'=>$result['changed'],'layer'=>$result['layer'],'revision'=>$result['snapshot']->revision,'from'=>strval($result['from']),'label'=>$result['snapshot']->label()));
+			echo $result['changed'] ? $result['snapshot']->label().' of '.$result['snapshot']->repository.' passed the compiler and was written to '.Release::TARGET.(is_null($result['from']) ? strval(null) : ' , the installed layer was '.$result['from']) : Release::TARGET.' already holds '.$result['snapshot']->label().' of '.$result['snapshot']->repository,PHP_EOL;
+			output(array('changed'=>$result['changed'],'layer'=>$result['layer'],'revision'=>$result['snapshot']->revision,'from'=>strval($result['from']),'label'=>$result['snapshot']->label(),'source'=>$result['snapshot']->repository));
 			break;
 		case 'changelog':
 			echo new Changelog($archive)->write() ? 'The changelog was written' : 'The changelog is up to date',PHP_EOL;

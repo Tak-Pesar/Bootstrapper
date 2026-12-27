@@ -30,6 +30,9 @@ jobs:
           extensions: mbstring, gmp
           coverage: none
 
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
       - name: Check schemas
         run: php bin/tl.php check
 
