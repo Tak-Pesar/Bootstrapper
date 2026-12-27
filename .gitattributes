@@ -2,3 +2,6 @@
 docs/ export-ignore
 tests/ export-ignore
 benchmarks/ export-ignore
+schemas/layers/** -text
+schemas/ export-ignore
+tools/ export-ignore
