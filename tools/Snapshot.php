@@ -30,8 +30,14 @@ final readonly class Snapshot {
 	public function main() : string {
 		return current($this->contents());
 	}
+	public function format() : string {
+		return strval($this->metadata['format'] ?? 'tl');
+	}
+	public function sources() : array {
+		return $this->format() === 'json' ? array_map(Json::convert(...),$this->contents()) : $this->contents();
+	}
 	public function documents() : array {
-		return Compiler::parse($this->contents());
+		return Compiler::parse($this->sources());
 	}
 	public function label() : string {
 		return 'Layer '.$this->layer.($this->revision > 1 ? ' ( revision '.$this->revision.' )' : strval(null));

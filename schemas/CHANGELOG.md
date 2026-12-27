@@ -4,8 +4,8 @@ Every layer of the Telegram API schema that is preserved in [`schemas/layers`](l
 
 This file is generated from the archived schema files by `php tools/run.php changelog` , the complete declarations of every change are in [`changelog.json`](changelog.json)
 
-* Archived layers : 208 , from layer 14 to layer 238
-* Layers without an official source : 1 - 13 , 16 - 17 , 21 , 23 - 24 , 26 , 30 , 35 , 39 , 60 , 63 - 64 , 69 , 94 , 141 , 153 , 157
+* Archived layers : 238 , from layer 1 to layer 238
+* Layers without an official source : none
 
 | Layer | Date | Source | Constructors | Methods | Types |
 |---|---|---|---|---|---|
@@ -89,10 +89,12 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 161](#layer-161) | 2023-08-14 | telegramdesktop/tdesktop | +7 ~8 | +3 ~6 | +3 |
 | [Layer 160](#layer-160) | 2023-07-20 | telegramdesktop/tdesktop | +24 ~8 | +20 ~8 | +11 |
 | [Layer 159](#layer-159) | 2023-07-20 | telegramdesktop/tdesktop | +6 -3 ~6 | +2 -1 ~1 | +2 -1 |
-| [Layer 158](#layer-158) | 2023-04-11 | telegramdesktop/tdesktop | +13 ~7 | +14 -1 ~5 | +8 |
+| [Layer 158](#layer-158) | 2023-04-11 | telegramdesktop/tdesktop | +12 ~3 | +14 ~5 | +7 |
+| [Layer 157](#layer-157) | unknown | DrKLO/Telegram | ~1 | 0 | 0 |
 | [Layer 156](#layer-156) | 2023-03-18 | tdlib/td | -1 ~1 | +1 | -1 |
 | [Layer 155](#layer-155) | 2023-03-12 | telegramdesktop/tdesktop | +1 ~1 | 0 | 0 |
-| [Layer 154](#layer-154) | 2023-03-07 | telegramdesktop/tdesktop | +10 -1 ~5 | +7 ~6 | +7 |
+| [Layer 154](#layer-154) | 2023-03-07 | telegramdesktop/tdesktop | +9 -1 ~4 | +4 ~3 | +6 |
+| [Layer 153](#layer-153) | unknown | DrKLO/Telegram | +2 ~1 | +3 ~2 | +1 |
 | [Layer 152](#layer-152) | 2023-02-02 | telegramdesktop/tdesktop | +20 -2 ~9 | +12 ~4 | +8 |
 | [Layer 151](#layer-151) | 2022-12-26 | telegramdesktop/tdesktop | +4 -1 ~14 | +2 ~3 | 0 |
 | [Layer 150](#layer-150) | 2022-12-04 | telegramdesktop/tdesktop | +5 ~5 | +7 ~3 | +2 |
@@ -103,7 +105,8 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 145](#layer-145) | 2022-09-02 | telegramdesktop/tdesktop | +31 ~11 | +8 -1 ~12 | +10 |
 | [Layer 144](#layer-144) | 2022-08-03 | telegramdesktop/tdesktop | +13 ~5 | +3 -1 ~6 | +3 |
 | [Layer 143](#layer-143) | 2022-06-08 | telegramdesktop/tdesktop | +4 ~12 | +8 ~7 | +2 |
-| [Layer 142](#layer-142) | 2022-05-19 | telegramdesktop/tdesktop | +9 ~11 | +4 ~5 | +3 |
+| [Layer 142](#layer-142) | 2022-05-19 | telegramdesktop/tdesktop | ~1 | 0 | 0 |
+| [Layer 141](#layer-141) | unknown | DrKLO/Telegram | 0 | 0 | 0 |
 | [Layer 140](#layer-140) | 2022-04-07 | telegramdesktop/tdesktop | +28 ~7 | +15 ~1 | +12 |
 | [Layer 139](#layer-139) | 2022-02-27 | telegramdesktop/tdesktop | +5 ~2 | +4 ~2 | +3 |
 | [Layer 138](#layer-138) | 2022-01-28 | telegramdesktop/tdesktop | +3 -1 ~4 | +3 ~1 | +2 -1 |
@@ -149,7 +152,8 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 98](#layer-98) | 2019-03-29 | telegramdesktop/tdesktop | +5 -2 ~13 | +1 ~2 | +1 |
 | [Layer 97](#layer-97) | 2019-03-24 | telegramdesktop/tdesktop | +8 ~2 | +3 ~1 | +3 |
 | [Layer 96](#layer-96) | 2019-03-24 | telegramdesktop/tdesktop | +2 ~1 | +2 ~2 | +2 |
-| [Layer 95](#layer-95) | 2019-03-12 | telegramdesktop/tdesktop | +2 ~2 | +1 ~8 | +2 |
+| [Layer 95](#layer-95) | 2019-03-12 | telegramdesktop/tdesktop | +1 ~1 | +4 | +1 |
+| [Layer 94](#layer-94) | unknown | DrKLO/Telegram | +1 | ~4 | +1 |
 | [Layer 93](#layer-93) | 2019-01-17 | telegramdesktop/tdesktop | +10 -4 ~7 | +6 -4 ~4 | +4 -2 |
 | [Layer 92](#layer-92) | 2019-01-17 | telegramdesktop/tdesktop | +1 ~1 | 0 | 0 |
 | [Layer 91](#layer-91) | 2018-12-21 | telegramdesktop/tdesktop | +9 ~5 | +5 -1 ~3 | +6 |
@@ -173,13 +177,17 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 73](#layer-73) | 2017-12-05 | telegramdesktop/tdesktop | +1 ~6 | +2 ~1 | +1 |
 | [Layer 72](#layer-72) | 2017-11-20 | telegramdesktop/tdesktop | +17 -1 ~9 | +5 ~4 | +2 |
 | [Layer 71](#layer-71) | 2017-08-25 | telegramdesktop/tdesktop | +7 ~5 | +6 ~3 | +1 |
-| [Layer 70](#layer-70) | 2017-07-23 | telegramdesktop/tdesktop | +3 -1 ~13 | +2 ~3 | +2 |
+| [Layer 70](#layer-70) | 2017-07-23 | telegramdesktop/tdesktop | +2 -1 ~11 | +2 ~1 | +1 |
+| [Layer 69](#layer-69) | unknown | DrKLO/Telegram | +1 ~1 | 0 | +1 |
 | [Layer 68](#layer-68) | 2017-06-29 | telegramdesktop/tdesktop | +25 -6 ~7 | +5 -1 ~4 | +6 -1 |
 | [Layer 67](#layer-67) | 2017-06-29 | telegramdesktop/tdesktop | +9 ~1 | +6 ~1 | +5 |
 | [Layer 66](#layer-66) | 2017-04-21 | telegramdesktop/tdesktop | +10 ~3 | +3 | +3 |
-| [Layer 65](#layer-65) | 2017-03-31 | telegramdesktop/tdesktop | +31 -2 ~4 | +16 ~4 | +19 -1 |
+| [Layer 65](#layer-65) | 2017-03-31 | telegramdesktop/tdesktop | +13 -2 | +8 ~1 | +5 -1 |
+| [Layer 64](#layer-64) | unknown | DrKLO/Telegram | +28 | +15 | +19 |
+| [Layer 63](#layer-63) | unknown | DrKLO/Telegram | ~1 | 0 | 0 |
 | [Layer 62](#layer-62) | 2017-03-16 | telegramdesktop/tdesktop | +5 | +2 ~1 | +1 |
-| [Layer 61](#layer-61) | 2016-12-30 | telegramdesktop/tdesktop | +21 -3 ~10 | +7 ~4 | +6 -1 |
+| [Layer 61](#layer-61) | 2016-12-30 | telegramdesktop/tdesktop | +6 ~4 | +3 ~1 | +1 |
+| [Layer 60](#layer-60) | unknown | DrKLO/Telegram | +3 ~1 | 0 | 0 |
 | [Layer 59](#layer-59) | 2016-12-30 | telegramdesktop/tdesktop | +34 ~2 | +1 | +4 |
 | [Layer 58](#layer-58) | 2016-12-30 | telegramdesktop/tdesktop | +3 -2 ~3 | +3 ~3 | 0 |
 | [Layer 57](#layer-57) | 2016-09-30 | telegramdesktop/tdesktop | +11 ~4 | +2 ~3 | +4 |
@@ -199,24 +207,46 @@ This file is generated from the archived schema files by `php tools/run.php chan
 | [Layer 43](#layer-43) | 2015-12-02 | telegramdesktop/tdesktop | +8 ~1 | +3 ~1 | +2 |
 | [Layer 42](#layer-42) | 2015-11-19 | telegramdesktop/tdesktop | ~1 | ~2 | 0 |
 | [Layer 41](#layer-41) | 2015-11-13 | telegramdesktop/tdesktop | +3 ~6 | +2 ~2 | 0 |
-| [Layer 40](#layer-40) | 2015-10-29 | telegramdesktop/tdesktop | +7 ~20 | +2 ~7 | +2 |
+| [Layer 40](#layer-40) | 2015-10-29 | telegramdesktop/tdesktop | +4 ~1 | +2 ~2 | 0 |
+| [Layer 39](#layer-39) | unknown | DrKLO/Telegram | 0 | 0 | 0 |
 | [Layer 38](#layer-38) | 2015-09-21 | telegramdesktop/tdesktop | +40 -1 ~8 | +27 ~5 | +11 -1 |
 | [Layer 37](#layer-37) | 2015-09-10 | telegramdesktop/tdesktop | ~3 | +1 | 0 |
-| [Layer 36](#layer-36) | 2015-08-30 | telegramdesktop/tdesktop | +1 -16 ~4 | -12 ~1 | -7 |
+| [Layer 36](#layer-36) | 2015-08-30 | telegramdesktop/tdesktop | +1 -2 ~3 | ~1 | -1 |
+| [Layer 35](#layer-35) | unknown | DrKLO/Telegram | ~1 | 0 | 0 |
 | [Layer 34](#layer-34) | 2015-08-14 | telegramdesktop/tdesktop | +11 -1 ~4 | ~1 | +1 -1 |
 | [Layer 33](#layer-33) | 2015-08-12 | telegramdesktop/tdesktop | +5 -4 ~3 | +1 ~1 | +1 |
 | [Layer 32](#layer-32) | 2015-06-28 | telegramdesktop/tdesktop | ~3 | ~1 | 0 |
-| [Layer 31](#layer-31) | 2015-06-22 | telegramdesktop/tdesktop | +10 -5 ~5 | +2 ~2 | +5 |
+| [Layer 31](#layer-31) | 2015-06-22 | telegramdesktop/tdesktop | +9 -5 ~4 | +1 ~2 | +5 |
+| [Layer 30](#layer-30) | unknown | DrKLO/Telegram | ~1 | 0 | 0 |
 | [Layer 29](#layer-29) | 2015-05-11 | telegramdesktop/tdesktop | +5 ~2 | +3 | +3 |
 | [Layer 28](#layer-28) | 2015-04-30 | telegramdesktop/tdesktop | +9 -1 ~15 | +4 ~1 | +3 |
-| [Layer 27](#layer-27) | 2015-04-07 | telegramdesktop/tdesktop | +12 -4 ~5 | +7 -1 ~10 | +8 -2 |
-| [Layer 25](#layer-25) | 2015-03-19 | telegramdesktop/tdesktop | +13 -11 ~22 | +6 -1 ~9 | +5 -3 |
-| [Layer 22](#layer-22) | 2015-01-02 | telegramdesktop/tdesktop | +9 ~3 | +2 | +3 |
+| [Layer 27](#layer-27) | 2015-04-07 | telegramdesktop/tdesktop | +5 | +6 | +4 |
+| [Layer 26](#layer-26) | unknown | DrKLO/Telegram | +7 -4 ~3 | +3 ~8 | +3 -2 |
+| [Layer 25](#layer-25) | 2015-03-19 | telegramdesktop/tdesktop | -1 ~4 | ~2 | 0 |
+| [Layer 24](#layer-24) | unknown | DrKLO/Telegram | +8 -6 ~19 | +1 ~4 | +2 -2 |
+| [Layer 23](#layer-23) | unknown | DrKLO/Telegram | +1 ~1 | 0 | +1 |
+| [Layer 22](#layer-22) | 2015-01-02 | telegramdesktop/tdesktop | +11 ~3 | +3 | +4 |
+| [Layer 21](#layer-21) | unknown | DrKLO/Telegram | 0 | 0 | 0 |
 | [Layer 20](#layer-20) | 2014-12-03 | telegramdesktop/tdesktop | +2 | +3 | +1 |
 | [Layer 19](#layer-19) | 2014-11-15 | telegramdesktop/tdesktop | +20 ~1 | +5 | +6 |
-| [Layer 18](#layer-18) | 2014-10-22 | telegramdesktop/tdesktop | +12 -16 ~11 | +7 ~2 | +1 -4 |
+| [Layer 18](#layer-18) | 2014-10-22 | telegramdesktop/tdesktop | +3 ~6 | +4 -1 | +2 |
+| [Layer 17](#layer-17) | unknown | DrKLO/Telegram | +10 ~5 | +2 -1 ~2 | +1 |
+| [Layer 16](#layer-16) | unknown | DrKLO/Telegram | +1 | +1 -1 | 0 |
 | [Layer 15](#layer-15) | 2014-07-04 | telegramdesktop/tdesktop | +1 | 0 | 0 |
-| [Layer 14](#layer-14) | 2014-05-30 | telegramdesktop/tdesktop | +298 | +100 | +123 |
+| [Layer 14](#layer-14) | 2014-05-30 | telegramdesktop/tdesktop | +6 ~1 | +1 -1 | +1 |
+| [Layer 13](#layer-13) | unknown | DrKLO/Telegram | ~6 | +1 -1 | 0 |
+| [Layer 12](#layer-12) | unknown | DrKLO/Telegram | +1 ~2 | +2 -1 | +1 |
+| [Layer 11](#layer-11) | unknown | DrKLO/Telegram | ~2 | +1 -1 | 0 |
+| [Layer 10](#layer-10) | unknown | DrKLO/Telegram | +20 | +1 -1 | +4 |
+| [Layer 9](#layer-9) | unknown | DrKLO/Telegram | +2 | +3 -1 | 0 |
+| [Layer 8](#layer-8) | unknown | DrKLO/Telegram | +22 ~3 | +12 -1 ~1 | +7 |
+| [Layer 7](#layer-7) | unknown | DrKLO/Telegram | +1 -1 | +1 | -1 |
+| [Layer 6](#layer-6) | unknown | DrKLO/Telegram | +1 | -1 | +1 |
+| [Layer 5](#layer-5) | unknown | DrKLO/Telegram | 0 | +1 ~2 | 0 |
+| [Layer 4](#layer-4) | unknown | DrKLO/Telegram | 0 | -1 | 0 |
+| [Layer 3](#layer-3) | unknown | DrKLO/Telegram | +3 | +1 -1 | 0 |
+| [Layer 2](#layer-2) | unknown | DrKLO/Telegram | ~4 | +2 -1 | 0 |
+| [Layer 1](#layer-1) | unknown | DrKLO/Telegram | +187 | +66 | +78 |
 
 ## Layer 238
 
@@ -2644,31 +2674,25 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 158
 
-2023-04-11 , [telegramdesktop/tdesktop@c3f20c59](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c3f20c59b59a27c89b06338e1aeacd357e1b9c1f/Telegram/Resources/tl/api.tl) , compared with layer 156 ( 157 not archived )
+2023-04-11 , [telegramdesktop/tdesktop@c3f20c59](https://raw.githubusercontent.com/telegramdesktop/tdesktop/c3f20c59b59a27c89b06338e1aeacd357e1b9c1f/Telegram/Resources/tl/api.tl) , compared with layer 157
 
-The two layers come from different sources ( tdlib/td and telegramdesktop/tdesktop ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer
+Layer 157 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 13 | 0 | 7 |
-| Methods | 14 | 1 | 5 |
-| Types | 8 | 0 |  |
+| Constructors | 12 | 0 | 3 |
+| Methods | 14 | 0 | 5 |
+| Types | 7 | 0 |  |
 
-**Added constructors** : `bots.botInfo` , `chatlists.chatlistInvite` , `chatlists.chatlistInviteAlready` , `chatlists.chatlistUpdates` , `chatlists.exportedChatlistInvite` , `chatlists.exportedInvites` , `dialogFilterChatlist` , `exportedChatlistInvite` , `inlineQueryPeerTypeBotPM` , `inputChatlistDialogFilter` , `messageActionSetChatWallPaper` , `messageActionSetSameChatWallPaper` , `null`
+**Added constructors** : `bots.botInfo` , `chatlists.chatlistInvite` , `chatlists.chatlistInviteAlready` , `chatlists.chatlistUpdates` , `chatlists.exportedChatlistInvite` , `chatlists.exportedInvites` , `dialogFilterChatlist` , `exportedChatlistInvite` , `inlineQueryPeerTypeBotPM` , `inputChatlistDialogFilter` , `messageActionSetChatWallPaper` , `messageActionSetSameChatWallPaper`
 
 **Changed constructors**
 
 * `channelAdminLogEventActionParticipantJoinByInvite` : id `5cdada77` → `fe9fc158` , added `flags:#` , added `via_chatlist:flags.0?true`
-* `chatInviteImporter` : added `via_chatlist:flags.3?true`
 * `keyboardButtonSwitchInline` : id `0568a748` → `93b9fbb5` , added `peer_types:flags.1?Vector<InlineQueryPeerType>`
-* `messageActionGiftPremium` : id `aba0f5c6` → `c83d6aec` , added `flags:#` , added `crypto_currency:flags.0?string` , added `crypto_amount:flags.0?long`
-* `updateChannelParticipant` : added `via_chatlist:flags.3?true`
-* `user` : added `bot_can_edit:flags2.1?true`
 * `userFull` : id `f8d32aed` → `93eadb53` , added `wallpaper:flags.24?WallPaper`
 
 **Added methods** : `bots.reorderUsernames` , `bots.toggleUsername` , `chatlists.checkChatlistInvite` , `chatlists.deleteExportedInvite` , `chatlists.editExportedInvite` , `chatlists.exportChatlistInvite` , `chatlists.getChatlistUpdates` , `chatlists.getExportedInvites` , `chatlists.getLeaveChatlistSuggestions` , `chatlists.hideChatlistUpdates` , `chatlists.joinChatlistInvite` , `chatlists.joinChatlistUpdates` , `chatlists.leaveChatlist` , `messages.setChatWallPaper`
-
-**Removed methods** : `folders.deleteFolder`
 
 **Changed methods**
 
@@ -2678,7 +2702,23 @@ The two layers come from different sources ( tdlib/td and telegramdesktop/tdeskt
 * `photos.updateProfilePhoto` : id `1c3d5956` → `09e82039` , added `bot:flags.1?InputUser`
 * `photos.uploadProfilePhoto` : id `093c9a51` → `0388a3b5` , added `bot:flags.5?InputUser`
 
-**Added types** : `ExportedChatlistInvite` , `InputChatlist` , `Null` , `bots.BotInfo` , `chatlists.ChatlistInvite` , `chatlists.ChatlistUpdates` , `chatlists.ExportedChatlistInvite` , `chatlists.ExportedInvites`
+**Added types** : `ExportedChatlistInvite` , `InputChatlist` , `bots.BotInfo` , `chatlists.ChatlistInvite` , `chatlists.ChatlistUpdates` , `chatlists.ExportedChatlistInvite` , `chatlists.ExportedInvites`
+
+## Layer 157
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/157.json) , compared with layer 156
+
+Layer 157 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 0 | 0 |  |
+
+**Changed constructors**
+
+* `messageActionGiftPremium` : id `aba0f5c6` → `c83d6aec` , added `flags:#` , added `crypto_currency:flags.0?string` , added `crypto_amount:flags.0?long`
 
 ## Layer 156
 
@@ -2720,38 +2760,63 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 154
 
-2023-03-07 , [telegramdesktop/tdesktop@34c1bd95](https://raw.githubusercontent.com/telegramdesktop/tdesktop/34c1bd950e93fa580d5e4f211145041a86702d21/Telegram/Resources/tl/api.tl) , compared with layer 152 ( 153 not archived )
+2023-03-07 , [telegramdesktop/tdesktop@34c1bd95](https://raw.githubusercontent.com/telegramdesktop/tdesktop/34c1bd950e93fa580d5e4f211145041a86702d21/Telegram/Resources/tl/api.tl) , compared with layer 153
+
+Layer 153 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 10 | 1 | 5 |
-| Methods | 7 | 0 | 6 |
-| Types | 7 | 0 |  |
+| Constructors | 9 | 1 | 4 |
+| Methods | 4 | 0 | 3 |
+| Types | 6 | 0 |  |
 
-**Added constructors** : `appWebViewResultUrl` , `botApp` , `botAppNotModified` , `help.appConfig` , `help.appConfigNotModified` , `inlineBotWebView` , `inputBotAppID` , `inputBotAppShortName` , `messages.botApp` , `readParticipantDate`
+**Added constructors** : `appWebViewResultUrl` , `botApp` , `botAppNotModified` , `inlineBotWebView` , `inputBotAppID` , `inputBotAppShortName` , `messages.botApp` , `readParticipantDate` , `updateGroupInvitePrivacyForbidden`
 
 **Removed constructors** : `messageActionAttachMenuBotAllowed`
 
 **Changed constructors**
 
 * `config` : id `232566ac` → `cc1a241e` , added `autologin_token:flags.16?string` , removed `phonecalls_enabled:flags.1?true` , removed `ignore_phone_entities:flags.5?true` , removed `pfs_enabled:flags.13?true` , removed `saved_gifs_limit:int` , removed `stickers_faved_limit:int` , removed `pinned_dialogs_count_max:int` , removed `pinned_infolder_count_max:int`
-* `inputStickerSetItem` : id `ffa0a496` → `32da9e9c` , added `keywords:flags.1?string`
 * `messageActionBotAllowed` : id `abe9affe` → `c516d679` , added `flags:#` , added `attach_menu:flags.1?true` , added `app:flags.2?BotApp` , `domain` from `string` to `flags.0?string`
 * `messages.botResults` : id `947ca848` → `e021f2f6` , added `switch_webview:flags.3?InlineBotWebView`
 * `sponsoredMessage` : id `3a836df8` → `fc25b828` , added `sponsor_info:flags.7?string` , added `additional_info:flags.8?string`
 
-**Added methods** : `bots.getBotInfo` , `bots.setBotInfo` , `messages.getBotApp` , `messages.requestAppWebView` , `stickers.changeSticker` , `stickers.deleteStickerSet` , `stickers.renameStickerSet`
+**Added methods** : `bots.getBotInfo` , `bots.setBotInfo` , `messages.getBotApp` , `messages.requestAppWebView`
+
+**Changed methods**
+
+* `messages.getMessageReadParticipants` : id `2c6f97b7` → `31c1c44f` , result from `Vector<long>` to `Vector<ReadParticipantDate>`
+* `messages.requestSimpleWebView` : added `from_switch_webview:flags.1?true`
+* `messages.setInlineBotResults` : id `eb5ea206` → `bb12a419` , added `switch_webview:flags.4?InlineBotWebView`
+
+**Added types** : `AppWebViewResult` , `BotApp` , `InlineBotWebView` , `InputBotApp` , `ReadParticipantDate` , `messages.BotApp`
+
+## Layer 153
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/153.json) , compared with layer 152
+
+Layer 153 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 2 | 0 | 1 |
+| Methods | 3 | 0 | 2 |
+| Types | 1 | 0 |  |
+
+**Added constructors** : `help.appConfig` , `help.appConfigNotModified`
+
+**Changed constructors**
+
+* `inputStickerSetItem` : id `ffa0a496` → `32da9e9c` , added `keywords:flags.1?string`
+
+**Added methods** : `stickers.changeSticker` , `stickers.deleteStickerSet` , `stickers.renameStickerSet`
 
 **Changed methods**
 
 * `help.getAppConfig` : id `98914110` → `61e3f854` , added `hash:int` , result from `JSONValue` to `help.AppConfig`
-* `messages.getMessageReadParticipants` : id `2c6f97b7` → `31c1c44f` , result from `Vector<long>` to `Vector<ReadParticipantDate>`
-* `messages.requestSimpleWebView` : added `from_switch_webview:flags.1?true`
-* `messages.setInlineBotResults` : id `eb5ea206` → `bb12a419` , added `switch_webview:flags.4?InlineBotWebView`
-* `stickers.createStickerSet` : added `emojis:flags.5?true` , added `text_color:flags.6?true`
 * `stickers.setStickerSetThumb` : id `9a364e30` → `a76a5392` , added `flags:#` , added `thumb_document_id:flags.1?long` , `thumb` from `InputDocument` to `flags.0?InputDocument`
 
-**Added types** : `AppWebViewResult` , `BotApp` , `InlineBotWebView` , `InputBotApp` , `ReadParticipantDate` , `help.AppConfig` , `messages.BotApp`
+**Added types** : `help.AppConfig`
 
 ## Layer 152
 
@@ -3101,41 +3166,27 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 142
 
-2022-05-19 , [telegramdesktop/tdesktop@4665ea28](https://raw.githubusercontent.com/telegramdesktop/tdesktop/4665ea28544cdf8dfa5ac91f184997291ba038a8/Telegram/Resources/tl/api.tl) , compared with layer 140 ( 141 not archived )
+2022-05-19 , [telegramdesktop/tdesktop@4665ea28](https://raw.githubusercontent.com/telegramdesktop/tdesktop/4665ea28544cdf8dfa5ac91f184997291ba038a8/Telegram/Resources/tl/api.tl) , compared with layer 141
+
+Layer 141 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 9 | 0 | 11 |
-| Methods | 4 | 0 | 5 |
-| Types | 3 | 0 |  |
-
-**Added constructors** : `attachMenuPeerTypeBotPM` , `attachMenuPeerTypeBroadcast` , `attachMenuPeerTypeChat` , `attachMenuPeerTypePM` , `attachMenuPeerTypeSameBotPM` , `chatInvitePublicJoinRequests` , `inputInvoiceMessage` , `inputInvoiceSlug` , `payments.exportedInvoice`
+| Constructors | 0 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 0 | 0 |  |
 
 **Changed constructors**
 
-* `attachMenuBot` : id `e93cb772` → `c8aa2cd2` , added `peer_types:Vector<AttachMenuPeerType>`
-* `availableReaction` : added `premium:flags.2?true`
-* `botInfo` : id `e4169b5d` → `8f300b57` , added `flags:#` , added `description_photo:flags.4?Photo` , added `description_document:flags.5?Document` , `user_id` from `long` to `flags.0?long` , `description` from `string` to `flags.1?string` , `commands` from `Vector<BotCommand>` to `flags.2?Vector<BotCommand>` , `menu_button` from `BotMenuButton` to `flags.3?BotMenuButton`
-* `channel` : added `join_to_send:flags.28?true` , added `join_request:flags.29?true`
-* `config` : added `force_try_ipv6:flags.14?true`
-* `dcOption` : added `this_port_only:flags.5?true`
-* `messageReplyHeader` : added `reply_to_scheduled:flags.2?true`
-* `payments.paymentForm` : id `1694761b` → `b0133b37` , added `test:flags.6?true` , added `title:string` , added `description:string` , added `photo:flags.5?WebDocument`
 * `phoneConnection` : id `9d4c17c0` → `9cc123c7` , added `flags:#` , added `tcp:flags.0?true`
-* `sponsoredMessage` : added `recommended:flags.5?true`
-* `user` : added `premium:flags.28?true`
 
-**Added methods** : `channels.toggleJoinRequest` , `channels.toggleJoinToSend` , `payments.exportInvoice` , `phone.saveCallLog`
+## Layer 141
 
-**Changed methods**
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/141.json) , compared with layer 140
 
-* `messages.prolongWebView` : id `d22ad148` → `ea5fbcce` , added `send_as:flags.13?InputPeer`
-* `messages.requestWebView` : id `0fa04dff` → `91b15831` , added `send_as:flags.13?InputPeer`
-* `payments.getPaymentForm` : id `8a333c8d` → `37148dbb` , added `invoice:InputInvoice` , removed `peer:InputPeer` , removed `msg_id:int`
-* `payments.sendPaymentForm` : id `30c3bc9d` → `2d03522f` , added `invoice:InputInvoice` , removed `peer:InputPeer` , removed `msg_id:int`
-* `payments.validateRequestedInfo` : id `db103170` → `b6c8f12b` , added `invoice:InputInvoice` , removed `peer:InputPeer` , removed `msg_id:int`
+Layer 141 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
-**Added types** : `AttachMenuPeerType` , `InputInvoice` , `payments.ExportedInvoice`
+No declaration changed
 
 ## Layer 140
 
@@ -4645,35 +4696,48 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 95
 
-2019-03-12 , [telegramdesktop/tdesktop@13a9b967](https://raw.githubusercontent.com/telegramdesktop/tdesktop/13a9b967e99192d52e2b9663d60a9e25804af362/Telegram/Resources/scheme.tl) , compared with layer 93 ( 94 not archived )
+2019-03-12 , [telegramdesktop/tdesktop@13a9b967](https://raw.githubusercontent.com/telegramdesktop/tdesktop/13a9b967e99192d52e2b9663d60a9e25804af362/Telegram/Resources/scheme.tl) , compared with layer 94
+
+Layer 94 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 2 | 0 | 2 |
-| Methods | 1 | 0 | 8 |
-| Types | 2 | 0 |  |
+| Constructors | 1 | 0 | 1 |
+| Methods | 4 | 0 | 0 |
+| Types | 1 | 0 |  |
 
-**Added constructors** : `codeSettings` , `wallPaperSettings`
+**Added constructors** : `wallPaperSettings`
 
 **Changed constructors**
 
-* `user` : added `support:flags.23?true`
-* `wallPaper` : id `f04f91ec` → `a437c3ed` , added `pattern:flags.3?true` , added `dark:flags.4?true` , added `settings:flags.2?WallPaperSettings`
+* `wallPaper` : id `f04f8e04` → `a437c3ed` , added `pattern:flags.3?true` , added `dark:flags.4?true` , added `settings:flags.2?WallPaperSettings`
 
-**Added methods** : `account.resetWallPapers`
+**Added methods** : `account.installWallPaper` , `account.resetWallPapers` , `account.saveWallPaper` , `account.uploadWallPaper`
+
+**Added types** : `WallPaperSettings`
+
+## Layer 94
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/94.json) , compared with layer 93
+
+Layer 94 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 1 | 0 | 0 |
+| Methods | 0 | 0 | 4 |
+| Types | 1 | 0 |  |
+
+**Added constructors** : `codeSettings`
 
 **Changed methods**
 
-* `account.installWallPaper` : id `4a0378ce` → `feed5769` , added `settings:WallPaperSettings`
-* `account.saveWallPaper` : id `189581b3` → `6c5a5b37` , added `settings:WallPaperSettings`
 * `account.sendChangePhoneCode` : id `08e57deb` → `82574ae5` , added `settings:CodeSettings` , removed `flags:#` , removed `allow_flashcall:flags.0?true` , removed `current_number:flags.0?Bool`
 * `account.sendConfirmPhoneCode` : id `1516d7bd` → `1b3faa88` , added `settings:CodeSettings` , removed `flags:#` , removed `allow_flashcall:flags.0?true` , removed `current_number:flags.0?Bool`
-* `account.sendVerifyPhoneCode` : id `823380b4` → `a5a356f9` , added `settings:CodeSettings` , removed `flags:#` , removed `allow_flashcall:flags.0?true` , removed `current_number:flags.0?Bool`
-* `account.uploadWallPaper` : id `c7ba9b4d` → `dd853661` , added `settings:WallPaperSettings`
+* `account.sendVerifyPhoneCode` : id `823380b4` → `a5a35695` , added `settings:CodeSettings` , removed `flags:#` , removed `allow_flashcall:flags.0?true` , removed `current_number:flags.0?Bool`
 * `auth.sendCode` : id `86aef0ec` → `a677244f` , added `settings:CodeSettings` , removed `flags:#` , removed `allow_flashcall:flags.0?true` , removed `current_number:flags.0?Bool`
-* `langpack.getDifference` : id `9d51e814` → `cd984aa5` , added `lang_pack:string`
 
-**Added types** : `CodeSettings` , `WallPaperSettings`
+**Added types** : `CodeSettings`
 
 ## Layer 93
 
@@ -5354,27 +5418,27 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 70
 
-2017-07-23 , [telegramdesktop/tdesktop@cf02a4cc](https://raw.githubusercontent.com/telegramdesktop/tdesktop/cf02a4cc3173871a6dbb2bb1725ded2f4a5c0e42/Telegram/Resources/scheme.tl) , compared with layer 68 ( 69 not archived )
+2017-07-23 , [telegramdesktop/tdesktop@cf02a4cc](https://raw.githubusercontent.com/telegramdesktop/tdesktop/cf02a4cc3173871a6dbb2bb1725ded2f4a5c0e42/Telegram/Resources/scheme.tl) , compared with layer 69
+
+Layer 69 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 3 | 1 | 13 |
-| Methods | 2 | 0 | 3 |
-| Types | 2 | 0 |  |
+| Constructors | 2 | 1 | 11 |
+| Methods | 2 | 0 | 1 |
+| Types | 1 | 0 |  |
 
-**Added constructors** : `cdnFileHash` , `messageActionScreenshotTaken` , `popularContact`
+**Added constructors** : `cdnFileHash` , `messageActionScreenshotTaken`
 
 **Removed constructors** : `inputMediaUploadedThumbDocument`
 
 **Changed constructors**
 
-* `channel` : added `editor:flags.3?true`
-* `contacts.importedContacts` : id `ad524315` → `77d01c3b` , added `popular_invites:Vector<PopularContact>`
 * `inputMediaDocument` : id `1a77f29c` → `5acb668e` , added `flags:#` , added `ttl_seconds:flags.0?int`
 * `inputMediaDocumentExternal` : id `e5e9607c` → `b6f74335` , added `flags:#` , added `ttl_seconds:flags.0?int`
 * `inputMediaPhoto` : id `e9bfb4f3` → `81fa373a` , added `flags:#` , added `ttl_seconds:flags.0?int`
 * `inputMediaPhotoExternal` : id `b55f4f18` → `0922aec1` , added `flags:#` , added `ttl_seconds:flags.0?int`
-* `inputMediaUploadedDocument` : id `d070f1e9` → `e39621fd` , added `thumb:flags.2?InputFile` , added `ttl_seconds:flags.1?int`
+* `inputMediaUploadedDocument` : id `d070f1e9` → `e39621fd` , added `nosound_video:flags.3?true` , added `thumb:flags.2?InputFile` , added `ttl_seconds:flags.1?int`
 * `inputMediaUploadedPhoto` : id `630c9af1` → `2f37e231` , added `ttl_seconds:flags.1?int`
 * `message` : id `c09be45f` → `90dddc11` , added `post_author:flags.16?string`
 * `messageFwdHeader` : id `c786ddcb` → `fadff4ac` , added `post_author:flags.3?string`
@@ -5386,11 +5450,29 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 **Changed methods**
 
-* `stickers.changeStickerPosition` : id `4ed705ca` → `ffb6d4ca` , result from `Bool` to `messages.StickerSet`
-* `stickers.removeStickerFromSet` : id `04255934` → `f7760f51` , result from `Bool` to `messages.StickerSet`
 * `upload.reuploadCdnFile` : id `2e7a2020` → `1af91c09` , result from `Bool` to `Vector<CdnFileHash>`
 
-**Added types** : `CdnFileHash` , `PopularContact`
+**Added types** : `CdnFileHash`
+
+## Layer 69
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/69.json) , compared with layer 68
+
+Layer 69 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 1 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 1 | 0 |  |
+
+**Added constructors** : `popularContact`
+
+**Changed constructors**
+
+* `contacts.importedContacts` : id `ad524315` → `77d01c3b` , added `popular_invites:Vector<PopularContact>`
+
+**Added types** : `PopularContact`
 
 ## Layer 68
 
@@ -5479,37 +5561,61 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 65
 
-2017-03-31 , [telegramdesktop/tdesktop@df6972ee](https://raw.githubusercontent.com/telegramdesktop/tdesktop/df6972eeba0960de920ab733f032e3c75ad97def/Telegram/Resources/scheme.tl) , compared with layer 62 ( 63 - 64 not archived )
+2017-03-31 , [telegramdesktop/tdesktop@df6972ee](https://raw.githubusercontent.com/telegramdesktop/tdesktop/df6972eeba0960de920ab733f032e3c75ad97def/Telegram/Resources/scheme.tl) , compared with layer 64
+
+Layer 64 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 31 | 2 | 4 |
-| Methods | 16 | 0 | 4 |
-| Types | 19 | 1 |  |
+| Constructors | 13 | 2 | 0 |
+| Methods | 8 | 0 | 1 |
+| Types | 5 | 1 |  |
 
-**Added constructors** : `account.tmpPassword` , `dataJSON` , `inputMediaInvoice` , `inputPaymentCredentials` , `inputPaymentCredentialsSaved` , `inputWebDocument` , `inputWebFileLocation` , `invoice` , `keyboardButtonBuy` , `labeledPrice` , `messageActionPaymentSent` , `messageActionPaymentSentMe` , `messageMediaInvoice` , `paymentCharge` , `paymentRequestedInfo` , `paymentSavedCredentialsCard` , `payments.paymentForm` , `payments.paymentReceipt` , `payments.paymentResult` , `payments.paymentVerficationNeeded` , `payments.savedInfo` , `payments.validatedRequestedInfo` , `phoneCallAccepted` , `postAddress` , `shippingOption` , `updateBotPrecheckoutQuery` , `updateBotShippingQuery` , `updateBotWebhookJSON` , `updateBotWebhookJSONQuery` , `upload.webFile` , `webDocument`
+**Added constructors** : `inputMessagesFilterPhoneCalls` , `inputPhoneCall` , `messageActionPhoneCall` , `phone.phoneCall` , `phoneCall` , `phoneCallAccepted` , `phoneCallDiscarded` , `phoneCallEmpty` , `phoneCallProtocol` , `phoneCallRequested` , `phoneCallWaiting` , `phoneConnection` , `updatePhoneCall`
 
 **Removed constructors** : `help.appChangelog` , `help.appChangelogEmpty`
 
-**Changed constructors**
-
-* `config` : id `3af6fb5f` → `cb601684` , added `me_url_prefix:string`
-* `phoneCallDiscarded` : added `need_rating:flags.2?true` , added `need_debug:flags.3?true`
-* `phoneCallRequested` : id `6c448ae8` → `83761ce4` , added `g_a_hash:bytes` , removed `g_a:bytes`
-* `userFull` : added `phone_calls_private:flags.5?true`
-
-**Added methods** : `account.getTmpPassword` , `bots.answerWebhookJSONQuery` , `bots.sendCustomRequest` , `messages.setBotPrecheckoutResults` , `messages.setBotShippingResults` , `payments.clearSavedInfo` , `payments.getPaymentForm` , `payments.getPaymentReceipt` , `payments.getSavedInfo` , `payments.sendPaymentForm` , `payments.validateRequestedInfo` , `phone.confirmCall` , `phone.getCallConfig` , `phone.saveCallDebug` , `phone.setCallRating` , `upload.getWebFile`
+**Added methods** : `phone.acceptCall` , `phone.confirmCall` , `phone.discardCall` , `phone.getCallConfig` , `phone.receivedCall` , `phone.requestCall` , `phone.saveCallDebug` , `phone.setCallRating`
 
 **Changed methods**
 
 * `help.getAppChangelog` : id `b921197a` → `9010ef6f` , added `prev_app_version:string` , result from `help.AppChangelog` to `Updates`
-* `phone.acceptCall` : id `220f0b20` → `3bd2b4a0` , removed `key_fingerprint:long`
-* `phone.discardCall` : id `5dfbcddc` → `78d413a6` , result from `Bool` to `Updates`
-* `phone.requestCall` : id `a41aa5e4` → `5b95b3d4` , added `g_a_hash:bytes` , removed `g_a:bytes`
 
-**Added types** : `DataJSON` , `InputPaymentCredentials` , `InputWebDocument` , `InputWebFileLocation` , `Invoice` , `LabeledPrice` , `PaymentCharge` , `PaymentRequestedInfo` , `PaymentSavedCredentials` , `PostAddress` , `ShippingOption` , `WebDocument` , `account.TmpPassword` , `payments.PaymentForm` , `payments.PaymentReceipt` , `payments.PaymentResult` , `payments.SavedInfo` , `payments.ValidatedRequestedInfo` , `upload.WebFile`
+**Added types** : `InputPhoneCall` , `PhoneCall` , `PhoneCallProtocol` , `PhoneConnection` , `phone.PhoneCall`
 
 **Removed types** : `help.AppChangelog`
+
+## Layer 64
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/64.json) , compared with layer 63
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 28 | 0 | 0 |
+| Methods | 15 | 0 | 0 |
+| Types | 19 | 0 |  |
+
+**Added constructors** : `account.tmpPassword` , `inputMediaInvoice` , `inputPaymentCredentials` , `inputPaymentCredentialsSaved` , `inputStickerSetItem` , `inputWebDocument` , `inputWebFileLocation` , `invoice` , `keyboardButtonBuy` , `labeledPrice` , `messageActionPaymentSent` , `messageActionPaymentSentMe` , `messageMediaInvoice` , `paymentCharge` , `paymentRequestedInfo` , `paymentSavedCredentialsCard` , `payments.paymentForm` , `payments.paymentReceipt` , `payments.paymentResult` , `payments.paymentVerficationNeeded` , `payments.savedInfo` , `payments.validatedRequestedInfo` , `postAddress` , `shippingOption` , `updateBotPrecheckoutQuery` , `updateBotShippingQuery` , `upload.webFile` , `webDocument`
+
+**Added methods** : `account.getTmpPassword` , `messages.setBotPrecheckoutResults` , `messages.setBotShippingResults` , `messages.uploadMedia` , `payments.clearSavedInfo` , `payments.getPaymentForm` , `payments.getPaymentReceipt` , `payments.getSavedInfo` , `payments.sendPaymentForm` , `payments.validateRequestedInfo` , `stickers.addStickerToSet` , `stickers.changeStickerPosition` , `stickers.createStickerSet` , `stickers.removeStickerFromSet` , `upload.getWebFile`
+
+**Added types** : `InputPaymentCredentials` , `InputStickerSetItem` , `InputWebDocument` , `InputWebFileLocation` , `Invoice` , `LabeledPrice` , `PaymentCharge` , `PaymentRequestedInfo` , `PaymentSavedCredentials` , `PostAddress` , `ShippingOption` , `WebDocument` , `account.TmpPassword` , `payments.PaymentForm` , `payments.PaymentReceipt` , `payments.PaymentResult` , `payments.SavedInfo` , `payments.ValidatedRequestedInfo` , `upload.WebFile`
+
+## Layer 63
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/63.json) , compared with layer 62
+
+Layer 63 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 0 | 0 |  |
+
+**Changed constructors**
+
+* `config` : id `3af6fb5f` → `cb601684` , added `me_url_prefix:string`
 
 ## Layer 62
 
@@ -5533,43 +5639,50 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 61
 
-2016-12-30 , [telegramdesktop/tdesktop@85b434be](https://raw.githubusercontent.com/telegramdesktop/tdesktop/85b434bee4758ada2c9ba095faaba82bf06036db/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 59 ( 60 not archived )
+2016-12-30 , [telegramdesktop/tdesktop@85b434be](https://raw.githubusercontent.com/telegramdesktop/tdesktop/85b434bee4758ada2c9ba095faaba82bf06036db/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 60
+
+Layer 60 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 21 | 3 | 10 |
-| Methods | 7 | 0 | 4 |
-| Types | 6 | 1 |  |
+| Constructors | 6 | 0 | 4 |
+| Methods | 3 | 0 | 1 |
+| Types | 1 | 0 |  |
 
-**Added constructors** : `inputPhoneCall` , `inputPrivacyKeyPhoneCall` , `pageBlockAnchor` , `pageBlockCollage` , `pageBlockUnsupported` , `phone.phoneCall` , `phoneCall` , `phoneCallDiscardReasonBusy` , `phoneCallDiscardReasonDisconnect` , `phoneCallDiscardReasonHangup` , `phoneCallDiscardReasonMissed` , `phoneCallDiscarded` , `phoneCallEmpty` , `phoneCallProtocol` , `phoneCallRequested` , `phoneCallWaiting` , `phoneConnection` , `privacyKeyPhoneCall` , `updateDialogPinned` , `updatePhoneCall` , `updatePinnedDialogs`
-
-**Removed constructors** : `embedPostPhoto` , `embedPostVideo` , `updateNewAuthorization`
+**Added constructors** : `phoneCallDiscardReasonBusy` , `phoneCallDiscardReasonDisconnect` , `phoneCallDiscardReasonHangup` , `phoneCallDiscardReasonMissed` , `updateDialogPinned` , `updatePinnedDialogs`
 
 **Changed constructors**
 
-* `config` : id `9a6b2e2a` → `3af6fb5f` , added `phonecalls_enabled:flags.1?true` , added `pinned_dialogs_count_max:int` , added `call_receive_timeout_ms:int` , added `call_ring_timeout_ms:int` , added `call_connect_timeout_ms:int` , added `call_packet_timeout_ms:int`
+* `config` : id `b6735d71` → `3af6fb5f` , added `pinned_dialogs_count_max:int`
 * `dialog` : added `pinned:flags.2?true`
-* `help.appChangelog` : id `4668e6bd` → `2a137e7c` , added `message:string` , added `media:MessageMedia` , added `entities:Vector<MessageEntity>` , removed `text:string`
-* `messages.chatsSlice` : id `78f69146` → `9cd81144` , removed `users:Vector<User>`
 * `pageBlockAuthorDate` : id `3d5b64f2` → `baafe5e0` , `author` from `string` to `RichText`
-* `pageBlockEmbed` : id `036b0816` → `cde200d1` , added `flags:#` , added `full_width:flags.0?true` , added `allow_scrolling:flags.3?true` , added `html:flags.2?string` , added `poster_photo_id:flags.4?long` , `url` from `string` to `flags.1?string`
-* `pageBlockEmbedPost` : id `7ff81db7` → `292c7be9` , added `blocks:Vector<PageBlock>` , removed `flags:#` , removed `text:flags.1?RichText` , removed `medias:flags.2?Vector<EmbedPostMedia>` , `author_photo_id` from `flags.3?long` to `long` , parameters reordered
-* `pageBlockVideo` : `autoplay` from `flags.1?true` to `flags.0?true` , `loop` from `flags.2?true` to `flags.1?true`
-* `updateServiceNotification` : id `382dd3e4` → `ebe46819` , added `flags:#` , added `inbox_date:flags.1?int` , added `entities:Vector<MessageEntity>` , `popup` from `Bool` to `flags.0?true` , parameters reordered
-* `userFull` : added `phone_calls_available:flags.4?true`
+* `pageBlockEmbed` : id `d935d8fb` → `cde200d1` , added `poster_photo_id:flags.4?long`
 
-**Added methods** : `messages.getPinnedDialogs` , `messages.reorderPinnedDialogs` , `messages.toggleDialogPin` , `phone.acceptCall` , `phone.discardCall` , `phone.receivedCall` , `phone.requestCall`
+**Added methods** : `messages.getPinnedDialogs` , `messages.reorderPinnedDialogs` , `messages.toggleDialogPin`
 
 **Changed methods**
 
 * `messages.getDialogs` : id `6b47f94d` → `191ba9c5` , added `flags:#` , added `exclude_pinned:flags.0?true`
-* `messages.getWebPage` : id `061203e2` → `32ca8f91` , added `url:string` , removed `id:long`
-* `messages.setGameScore` : added `force:flags.1?true`
-* `messages.setInlineGameScore` : added `force:flags.1?true`
 
-**Added types** : `InputPhoneCall` , `PhoneCall` , `PhoneCallDiscardReason` , `PhoneCallProtocol` , `PhoneConnection` , `phone.PhoneCall`
+**Added types** : `PhoneCallDiscardReason`
 
-**Removed types** : `EmbedPostMedia`
+## Layer 60
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/60.json) , compared with layer 59
+
+Layer 60 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 3 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 0 | 0 |  |
+
+**Added constructors** : `inputPrivacyKeyPhoneCall` , `privacyKeyPhoneCall` , `sendMessageGamePlayAction`
+
+**Changed constructors**
+
+* `config` : id `9a6b2e2a` → `b6735d71` , added `phonecalls_enabled:flags.1?true` , added `call_receive_timeout_ms:int` , added `call_ring_timeout_ms:int` , added `call_connect_timeout_ms:int` , added `call_packet_timeout_ms:int`
 
 ## Layer 59
 
@@ -6137,52 +6250,36 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 40
 
-2015-10-29 , [telegramdesktop/tdesktop@69f6a1ee](https://raw.githubusercontent.com/telegramdesktop/tdesktop/69f6a1ee79bbd4582c58e5d288d5b5e65da7c11b/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 38 ( 39 not archived )
+2015-10-29 , [telegramdesktop/tdesktop@69f6a1ee](https://raw.githubusercontent.com/telegramdesktop/tdesktop/69f6a1ee79bbd4582c58e5d288d5b5e65da7c11b/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 39
+
+Layer 39 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 7 | 0 | 20 |
-| Methods | 2 | 0 | 7 |
-| Types | 2 | 0 |  |
+| Constructors | 4 | 0 | 1 |
+| Methods | 2 | 0 | 2 |
+| Types | 0 | 0 |  |
 
-**Added constructors** : `boolFalse` , `boolTrue` , `chatParticipantAdmin` , `chatParticipantCreator` , `true` , `updateChatAdmins` , `updateChatParticipantAdmin`
+**Added constructors** : `chatParticipantAdmin` , `chatParticipantCreator` , `updateChatAdmins` , `updateChatParticipantAdmin`
 
 **Changed constructors**
 
-* `channel` : added `creator:flags.0?true` , added `kicked:flags.1?true` , added `left:flags.2?true` , added `editor:flags.3?true` , added `moderator:flags.4?true` , added `broadcast:flags.5?true` , added `verified:flags.7?true`
-* `channelFull` : added `can_view_participants:flags.3?true`
-* `channelMessagesFilter` : added `important_only:flags.0?true`
-* `chat` : added `creator:flags.0?true` , added `kicked:flags.1?true` , added `left:flags.2?true` , added `admins_enabled:flags.3?true` , added `admin:flags.4?true`
-* `chatInvite` : added `channel:flags.0?true` , added `broadcast:flags.1?true` , added `public:flags.2?true`
 * `chatParticipants` : id `7841b415` → `3f460fed` , removed `admin_id:int`
-* `dcOption` : added `ipv6:flags.0?true` , added `media_only:flags.1?true`
-* `message` : added `unread:flags.0?true` , added `out:flags.1?true` , added `mentioned:flags.4?true` , added `media_unread:flags.5?true`
-* `messageService` : added `unread:flags.0?true` , added `out:flags.1?true` , added `mentioned:flags.4?true` , added `media_unread:flags.5?true`
-* `replyKeyboardForceReply` : added `single_use:flags.1?true` , added `selective:flags.2?true`
-* `replyKeyboardHide` : added `selective:flags.2?true`
-* `replyKeyboardMarkup` : added `resize:flags.0?true` , added `single_use:flags.1?true` , added `selective:flags.2?true`
-* `stickerSet` : added `installed:flags.0?true` , added `disabled:flags.1?true` , added `official:flags.2?true`
-* `updateShortChatMessage` : added `unread:flags.0?true` , added `out:flags.1?true` , added `mentioned:flags.4?true` , added `media_unread:flags.5?true`
-* `updateShortMessage` : added `unread:flags.0?true` , added `out:flags.1?true` , added `mentioned:flags.4?true` , added `media_unread:flags.5?true`
-* `updateShortSentMessage` : added `unread:flags.0?true` , added `out:flags.1?true`
-* `updates.channelDifference` : added `final:flags.0?true`
-* `updates.channelDifferenceEmpty` : added `final:flags.0?true`
-* `updates.channelDifferenceTooLong` : added `final:flags.0?true`
-* `user` : added `self:flags.10?true` , added `contact:flags.11?true` , added `mutual_contact:flags.12?true` , added `deleted:flags.13?true` , added `bot:flags.14?true` , added `bot_chat_history:flags.15?true` , added `bot_nochats:flags.16?true` , added `verified:flags.17?true`
 
 **Added methods** : `messages.editChatAdmin` , `messages.toggleChatAdmins`
 
 **Changed methods**
 
-* `channels.createChannel` : added `broadcast:flags.0?true`
 * `messages.deleteHistory` : id `f4f8fb61` → `b7c13bd9` , added `max_id:int` , removed `offset:int`
-* `messages.forwardMessages` : added `broadcast:flags.4?true`
 * `messages.readHistory` : id `b04f2510` → `0e306d3a` , removed `offset:int` , result from `messages.AffectedHistory` to `messages.AffectedMessages`
-* `messages.search` : added `important_only:flags.0?true`
-* `messages.sendMedia` : added `broadcast:flags.4?true`
-* `messages.sendMessage` : added `no_webpage:flags.1?true` , added `broadcast:flags.4?true`
 
-**Added types** : `Bool` , `True`
+## Layer 39
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/39.json) , compared with layer 38
+
+Layer 39 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+No declaration changed
 
 ## Layer 38
 
@@ -6243,32 +6340,47 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 36
 
-2015-08-30 , [telegramdesktop/tdesktop@84436a34](https://raw.githubusercontent.com/telegramdesktop/tdesktop/84436a34b02a0c9453a86d2b4fc5f81f77b27dc6/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 34 ( 35 not archived )
+2015-08-30 , [telegramdesktop/tdesktop@84436a34](https://raw.githubusercontent.com/telegramdesktop/tdesktop/84436a34b02a0c9453a86d2b4fc5f81f77b27dc6/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 35
+
+Layer 35 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 1 | 16 | 4 |
-| Methods | 0 | 12 | 1 |
-| Types | 0 | 7 |  |
+| Constructors | 1 | 2 | 3 |
+| Methods | 0 | 0 | 1 |
+| Types | 0 | 1 |  |
 
 **Added constructors** : `updateShortSentMessage`
 
-**Removed constructors** : `chatLocated` , `geoChat` , `geoChatMessage` , `geoChatMessageEmpty` , `geoChatMessageService` , `geochats.located` , `geochats.messages` , `geochats.messagesSlice` , `geochats.statedMessage` , `inputGeoChat` , `inputNotifyGeoChatPeer` , `messageActionGeoChatCheckin` , `messageActionGeoChatCreate` , `messages.sentMessage` , `messages.sentMessageLink` , `updateNewGeoChatMessage`
+**Removed constructors** : `messages.sentMessage` , `messages.sentMessageLink`
 
 **Changed constructors**
 
 * `inputMediaUploadedThumbVideo` : id `96fb97dc` → `7780ddf9` , added `mime_type:string`
 * `inputMediaUploadedVideo` : id `e13fd4bc` → `82713fdf` , added `mime_type:string`
 * `message` : id `f07814c8` → `2bebfa86` , `media` from `MessageMedia` to `flags.9?MessageMedia`
-* `webPage` : id `a31ea0b5` → `ca820ed7` , added `document:flags.9?Document`
-
-**Removed methods** : `geochats.checkin` , `geochats.createGeoChat` , `geochats.editChatPhoto` , `geochats.editChatTitle` , `geochats.getFullChat` , `geochats.getHistory` , `geochats.getLocated` , `geochats.getRecents` , `geochats.search` , `geochats.sendMedia` , `geochats.sendMessage` , `geochats.setTyping`
 
 **Changed methods**
 
-* `messages.sendMessage` : id `0df12390` → `fa88427a` , result from `messages.SentMessage` to `Updates`
+* `messages.sendMessage` : id `0df12390` → `fa88427a` , added `broadcast:flags.4?true` , result from `messages.SentMessage` to `Updates`
 
-**Removed types** : `ChatLocated` , `GeoChatMessage` , `InputGeoChat` , `geochats.Located` , `geochats.Messages` , `geochats.StatedMessage` , `messages.SentMessage`
+**Removed types** : `messages.SentMessage`
+
+## Layer 35
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/35.json) , compared with layer 34
+
+Layer 35 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 0 | 0 |  |
+
+**Changed constructors**
+
+* `webPage` : id `a31ea0b5` → `ca820ed7` , added `document:flags.9?Document`
 
 ## Layer 34
 
@@ -6349,15 +6461,17 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 31
 
-2015-06-22 , [telegramdesktop/tdesktop@607169cb](https://raw.githubusercontent.com/telegramdesktop/tdesktop/607169cbda9fbe6f2c79413309306ee88854c6f1/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 29 ( 30 not archived )
+2015-06-22 , [telegramdesktop/tdesktop@607169cb](https://raw.githubusercontent.com/telegramdesktop/tdesktop/607169cbda9fbe6f2c79413309306ee88854c6f1/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 30
+
+Layer 30 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 10 | 5 | 5 |
-| Methods | 2 | 0 | 2 |
+| Constructors | 9 | 5 | 4 |
+| Methods | 1 | 0 | 2 |
 | Types | 5 | 0 |  |
 
-**Added constructors** : `botCommand` , `botInfo` , `botInfoEmpty` , `inputMessagesFilterAudioDocuments` , `keyboardButton` , `keyboardButtonRow` , `replyKeyboardForceReply` , `replyKeyboardHide` , `replyKeyboardMarkup` , `user`
+**Added constructors** : `botCommand` , `botInfo` , `botInfoEmpty` , `keyboardButton` , `keyboardButtonRow` , `replyKeyboardForceReply` , `replyKeyboardHide` , `replyKeyboardMarkup` , `user`
 
 **Removed constructors** : `userContact` , `userDeleted` , `userForeign` , `userRequest` , `userSelf`
 
@@ -6365,18 +6479,33 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 * `auth.authorization` : id `f6b673a4` → `ff036af1` , removed `expires:int`
 * `chatFull` : id `cade0791` → `2e02a614` , added `bot_info:Vector<BotInfo>`
-* `dcOption` : id `2ec2a43c` → `05d8c6cc` , added `flags:#` , removed `hostname:string`
-* `message` : id `a7ab1991` → `c3060325` , added `reply_markup:flags.6?ReplyMarkup`
+* `message` : id `a7ab1991` → `c3060325` , added `media_unread:flags.5?true` , added `reply_markup:flags.6?ReplyMarkup`
 * `userFull` : id `771095da` → `5a89ac5b` , added `bot_info:BotInfo` , removed `real_first_name:string` , removed `real_last_name:string`
 
-**Added methods** : `auth.importBotAuthorization` , `messages.startBot`
+**Added methods** : `messages.startBot`
 
 **Changed methods**
 
-* `messages.sendMedia` : id `2d7923b1` → `c8f16791` , added `reply_markup:flags.2?ReplyMarkup`
+* `messages.sendMedia` : id `2d7923b1` → `c8f16791` , added `broadcast:flags.4?true` , added `reply_markup:flags.2?ReplyMarkup`
 * `messages.sendMessage` : id `9add8f26` → `fc55e6b5` , added `reply_markup:flags.2?ReplyMarkup`
 
 **Added types** : `BotCommand` , `BotInfo` , `KeyboardButton` , `KeyboardButtonRow` , `ReplyMarkup`
+
+## Layer 30
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/30.json) , compared with layer 29
+
+Layer 30 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 0 | 0 |  |
+
+**Changed constructors**
+
+* `dcOption` : id `2ec2a43c` → `05d8c6cc` , added `flags:#` , added `ipv6:flags.0?true` , added `media_only:flags.1?true` , removed `hostname:string`
 
 ## Layer 29
 
@@ -6441,29 +6570,45 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 27
 
-2015-04-07 , [telegramdesktop/tdesktop@9ede565a](https://raw.githubusercontent.com/telegramdesktop/tdesktop/9ede565a005311f54f77eb1c63d72aa03527d22a/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 25 ( 26 not archived )
+2015-04-07 , [telegramdesktop/tdesktop@9ede565a](https://raw.githubusercontent.com/telegramdesktop/tdesktop/9ede565a005311f54f77eb1c63d72aa03527d22a/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 26
+
+Layer 26 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 12 | 4 | 5 |
-| Methods | 7 | 1 | 10 |
-| Types | 8 | 2 |  |
+| Constructors | 5 | 0 | 0 |
+| Methods | 6 | 0 | 0 |
+| Types | 4 | 0 |  |
 
-**Added constructors** : `account.authorizations` , `account.passwordInputSettings` , `account.passwordSettings` , `auth.passwordRecovery` , `authorization` , `error` , `messageMediaWebPage` , `null` , `updateWebPage` , `webPage` , `webPageEmpty` , `webPagePending`
+**Added constructors** : `account.noPassword` , `account.password` , `account.passwordInputSettings` , `account.passwordSettings` , `auth.passwordRecovery`
+
+**Added methods** : `account.getPassword` , `account.getPasswordSettings` , `account.updatePasswordSettings` , `auth.checkPassword` , `auth.recoverPassword` , `auth.requestPasswordRecovery`
+
+**Added types** : `account.Password` , `account.PasswordInputSettings` , `account.PasswordSettings` , `auth.PasswordRecovery`
+
+## Layer 26
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/26.json) , compared with layer 25
+
+Layer 26 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 7 | 4 | 3 |
+| Methods | 3 | 0 | 8 |
+| Types | 3 | 2 |  |
+
+**Added constructors** : `account.authorizations` , `authorization` , `messageMediaWebPage` , `updateWebPage` , `webPage` , `webPageEmpty` , `webPagePending`
 
 **Removed constructors** : `messages.statedMessage` , `messages.statedMessageLink` , `messages.statedMessages` , `messages.statedMessagesLinks`
 
 **Changed constructors**
 
-* `account.noPassword` : id `5770e7a9` → `96dabc18` , added `email_unconfirmed_pattern:string`
-* `account.password` : id `739e5f72` → `7c18141c` , added `has_recovery:Bool` , added `email_unconfirmed_pattern:string`
 * `config` : id `3e6f732a` → `68bac247` , added `forwarded_count_max:int`
 * `messages.sentMessage` : id `900eac40` → `4c3d47f3` , added `media:MessageMedia`
 * `messages.sentMessageLink` : id `e923400d` → `35a1a663` , added `media:MessageMedia`
 
-**Added methods** : `account.getAuthorizations` , `account.getPasswordSettings` , `account.resetAuthorization` , `account.updatePasswordSettings` , `auth.recoverPassword` , `auth.requestPasswordRecovery` , `messages.getWebPagePreview`
-
-**Removed methods** : `account.setPassword`
+**Added methods** : `account.getAuthorizations` , `account.resetAuthorization` , `messages.getWebPagePreview`
 
 **Changed methods**
 
@@ -6472,39 +6617,60 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 * `messages.deleteChatUser` : id `c3c5cd23` → `e0611f16` , result from `messages.StatedMessage` to `Updates`
 * `messages.editChatPhoto` : id `d881821d` → `ca4c79d8` , result from `messages.StatedMessage` to `Updates`
 * `messages.editChatTitle` : id `b4bc68b5` → `dc452855` , result from `messages.StatedMessage` to `Updates`
-* `messages.forwardMessage` : id `03f3f4f2` → `33963bf9` , result from `messages.StatedMessage` to `Updates`
 * `messages.forwardMessages` : id `ded42045` → `55e1728d` , result from `messages.StatedMessages` to `Updates`
-* `messages.sendBroadcast` : id `41bb0972` → `bf73f4da` , added `random_id:Vector<long>` , result from `messages.StatedMessages` to `Updates`
 * `messages.sendMedia` : id `fcee7fc0` → `2d7923b1` , added `flags:#` , `reply_to_msg_id` from `int` to `flags.0?int` , result from `messages.StatedMessage` to `Updates`
-* `messages.sendMessage` : id `1ca852a1` → `9add8f26` , added `flags:#` , `reply_to_msg_id` from `int` to `flags.0?int`
+* `messages.sendMessage` : id `1ca852a1` → `9add8f26` , added `flags:#` , added `no_webpage:flags.1?true` , `reply_to_msg_id` from `int` to `flags.0?int`
 
-**Added types** : `Authorization` , `Error` , `Null` , `WebPage` , `account.Authorizations` , `account.PasswordInputSettings` , `account.PasswordSettings` , `auth.PasswordRecovery`
+**Added types** : `Authorization` , `WebPage` , `account.Authorizations`
 
 **Removed types** : `messages.StatedMessage` , `messages.StatedMessages`
 
 ## Layer 25
 
-2015-03-19 , [telegramdesktop/tdesktop@1f7e39e1](https://raw.githubusercontent.com/telegramdesktop/tdesktop/1f7e39e184e0df2097bd42f772c4f58343c57980/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 22 ( 23 - 24 not archived )
+2015-03-19 , [telegramdesktop/tdesktop@1f7e39e1](https://raw.githubusercontent.com/telegramdesktop/tdesktop/1f7e39e184e0df2097bd42f772c4f58343c57980/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 24
+
+Layer 24 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 13 | 11 | 22 |
-| Methods | 6 | 1 | 9 |
-| Types | 5 | 3 |  |
+| Constructors | 0 | 1 | 4 |
+| Methods | 0 | 0 | 2 |
+| Types | 0 | 0 |  |
 
-**Added constructors** : `account.noPassword` , `account.password` , `contactLinkContact` , `contactLinkHasPhone` , `contactLinkNone` , `contactLinkUnknown` , `disabledFeature` , `inputMessagesFilterPhotoVideoDocuments` , `messages.affectedMessages` , `messages.stickers` , `messages.stickersNotModified` , `updateReadHistoryInbox` , `updateReadHistoryOutbox`
+**Removed constructors** : `messageForwarded`
 
-**Removed constructors** : `contacts.foreignLinkMutual` , `contacts.foreignLinkRequested` , `contacts.foreignLinkUnknown` , `contacts.myLinkContact` , `contacts.myLinkEmpty` , `contacts.myLinkRequested` , `messageForwarded` , `messages.chat` , `messages.message` , `updateActivation` , `updateRestoreMessages`
+**Changed constructors**
+
+* `documentAttributeSticker` : id `fb0a5727` → `994c9882` , added `alt:string`
+* `message` : id `567699b3` → `a7ab1991` , added `unread:flags.0?true` , added `out:flags.1?true` , added `mentioned:flags.4?true` , added `fwd_from_id:flags.2?int` , added `fwd_date:flags.2?int` , added `reply_to_msg_id:flags.3?int` , `flags` from `int` to `#`
+* `updateShortChatMessage` : id `20e85ded` → `52238b3c` , added `flags:#` , added `unread:flags.0?true` , added `out:flags.1?true` , added `mentioned:flags.4?true` , added `fwd_from_id:flags.2?int` , added `fwd_date:flags.2?int` , added `reply_to_msg_id:flags.3?int`
+* `updateShortMessage` : id `b87da3b1` → `ed5c2127` , added `flags:#` , added `unread:flags.0?true` , added `out:flags.1?true` , added `mentioned:flags.4?true` , added `user_id:int` , added `fwd_from_id:flags.2?int` , added `fwd_date:flags.2?int` , added `reply_to_msg_id:flags.3?int` , removed `from_id:int`
+
+**Changed methods**
+
+* `messages.sendMedia` : id `a3c85d76` → `fcee7fc0` , added `reply_to_msg_id:int`
+* `messages.sendMessage` : id `4cde0aab` → `1ca852a1` , added `reply_to_msg_id:int`
+
+## Layer 24
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/24.json) , compared with layer 23
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 8 | 6 | 19 |
+| Methods | 1 | 0 | 4 |
+| Types | 2 | 2 |  |
+
+**Added constructors** : `contactLinkContact` , `contactLinkHasPhone` , `contactLinkNone` , `contactLinkUnknown` , `messageMediaUnsupported` , `messages.affectedMessages` , `updateReadHistoryInbox` , `updateReadHistoryOutbox`
+
+**Removed constructors** : `contacts.foreignLinkMutual` , `contacts.foreignLinkRequested` , `contacts.foreignLinkUnknown` , `contacts.myLinkContact` , `contacts.myLinkEmpty` , `contacts.myLinkRequested`
 
 **Changed constructors**
 
 * `auth.checkedPhone` : id `e300cc3b` → `811ea28e` , removed `phone_invited:Bool`
-* `config` : id `2e54dd74` → `3e6f732a` , added `expires:int` , added `online_update_period_ms:int` , added `offline_blur_timeout_ms:int` , added `offline_idle_timeout_ms:int` , added `online_cloud_timeout_ms:int` , added `notify_cloud_delay_ms:int` , added `notify_default_delay_ms:int` , added `chat_big_size:int` , added `disabled_features:Vector<DisabledFeature>`
-* `contacts.link` : id `eccea3f5` → `3ace484c` , `my_link` from `contacts.MyLink` to `ContactLink` , `foreign_link` from `contacts.ForeignLink` to `ContactLink`
+* `config` : id `7dae33e0` → `3e6f732a` , added `online_update_period_ms:int` , added `offline_blur_timeout_ms:int` , added `offline_idle_timeout_ms:int` , added `online_cloud_timeout_ms:int` , added `notify_cloud_delay_ms:int` , added `notify_default_delay_ms:int` , parameters reordered
+* `contacts.link` : id `eccd1d55` → `3ace484c` , `my_link` from `contacts.MyLink` to `ContactLink` , `foreign_link` from `contacts.ForeignLink` to `ContactLink`
 * `dialog` : id `ab3a99ac` → `c1dd804a` , added `read_inbox_max_id:int`
-* `documentAttributeSticker` : id `fb0a5727` → `994c9882` , added `alt:string`
-* `message` : id `567699b3` → `a7ab1991` , added `fwd_from_id:flags.2?int` , added `fwd_date:flags.2?int` , added `reply_to_msg_id:flags.3?int` , `flags` from `int` to `#`
-* `messageMediaUnsupported` : id `29632a36` → `9f84f49e` , removed `bytes:bytes`
 * `messages.affectedHistory` : id `b7de36f2` → `b45c69d1` , added `pts_count:int` , removed `seq:int`
 * `messages.chats` : id `8150cbd8` → `64ff9fd5` , removed `users:Vector<User>`
 * `messages.sentMessage` : id `d1f4d35c` → `900eac40` , added `pts_count:int` , removed `seq:int`
@@ -6517,41 +6683,56 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 * `updateDeleteMessages` : id `a92bfe26` → `a20db0e5` , added `pts_count:int`
 * `updateNewMessage` : id `013abdb3` → `1f2b0afd` , added `pts_count:int`
 * `updateReadMessages` : id `c6649e31` → `2e5ab668` , added `pts_count:int`
-* `updateShortChatMessage` : id `2b2fbd4e` → `52238b3c` , added `flags:#` , added `pts_count:int` , added `fwd_from_id:flags.2?int` , added `fwd_date:flags.2?int` , added `reply_to_msg_id:flags.3?int` , removed `seq:int`
-* `updateShortMessage` : id `d3f45784` → `ed5c2127` , added `flags:#` , added `user_id:int` , added `pts_count:int` , added `fwd_from_id:flags.2?int` , added `fwd_date:flags.2?int` , added `reply_to_msg_id:flags.3?int` , removed `from_id:int` , removed `seq:int`
+* `updateShortChatMessage` : id `2b2fbd4e` → `20e85ded` , added `pts_count:int` , removed `seq:int`
+* `updateShortMessage` : id `d3f45784` → `b87da3b1` , added `pts_count:int` , removed `seq:int`
 * `userSelf` : id `7007b451` → `1c60e608` , removed `inactive:Bool`
 
-**Added methods** : `account.getPassword` , `account.setPassword` , `account.updateDeviceLocked` , `auth.checkPassword` , `invokeWithLayer` , `messages.getStickers`
-
-**Removed methods** : `messages.restoreMessages`
+**Added methods** : `auth.importBotAuthorization`
 
 **Changed methods**
 
-* `initConnection` : declaration rewritten
-* `invokeAfterMsg` : declaration rewritten
-* `invokeAfterMsgs` : declaration rewritten
 * `messages.deleteMessages` : id `14f2dd0a` → `a5f18925` , result from `Vector<int>` to `messages.AffectedMessages`
 * `messages.forwardMessages` : id `514cd10f` → `ded42045` , added `random_id:Vector<long>`
 * `messages.readHistory` : id `eed884c6` → `b04f2510` , removed `read_contents:Bool`
 * `messages.readMessageContents` : id `354b5bc2` → `36a73f77` , result from `Vector<int>` to `messages.AffectedMessages`
-* `messages.sendMedia` : id `a3c85d76` → `fcee7fc0` , added `reply_to_msg_id:int`
-* `messages.sendMessage` : id `4cde0aab` → `1ca852a1` , added `reply_to_msg_id:int`
 
-**Added types** : `ContactLink` , `DisabledFeature` , `account.Password` , `messages.AffectedMessages` , `messages.Stickers`
+**Added types** : `ContactLink` , `messages.AffectedMessages`
 
-**Removed types** : `contacts.ForeignLink` , `contacts.MyLink` , `messages.Chat`
+**Removed types** : `contacts.ForeignLink` , `contacts.MyLink`
 
-## Layer 22
+## Layer 23
 
-2015-01-02 , [telegramdesktop/tdesktop@091bba0f](https://raw.githubusercontent.com/telegramdesktop/tdesktop/091bba0fc57d565538e474fcd10da043431d07fc/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 20 ( 21 not archived )
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/23.json) , compared with layer 22
+
+Layer 23 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 9 | 0 | 3 |
-| Methods | 2 | 0 | 0 |
-| Types | 3 | 0 |  |
+| Constructors | 1 | 0 | 1 |
+| Methods | 0 | 0 | 0 |
+| Types | 1 | 0 |  |
 
-**Added constructors** : `documentAttributeAnimated` , `documentAttributeAudio` , `documentAttributeFilename` , `documentAttributeImageSize` , `documentAttributeSticker` , `documentAttributeVideo` , `messages.allStickers` , `messages.allStickersNotModified` , `stickerPack`
+**Added constructors** : `disabledFeature`
+
+**Changed constructors**
+
+* `config` : id `2e54dd74` → `7dae33e0` , added `expires:int` , added `chat_big_size:int` , added `disabled_features:Vector<DisabledFeature>`
+
+**Added types** : `DisabledFeature`
+
+## Layer 22
+
+2015-01-02 , [telegramdesktop/tdesktop@091bba0f](https://raw.githubusercontent.com/telegramdesktop/tdesktop/091bba0fc57d565538e474fcd10da043431d07fc/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 21
+
+Layer 21 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 11 | 0 | 3 |
+| Methods | 3 | 0 | 0 |
+| Types | 4 | 0 |  |
+
+**Added constructors** : `documentAttributeAnimated` , `documentAttributeAudio` , `documentAttributeFilename` , `documentAttributeImageSize` , `documentAttributeSticker` , `documentAttributeVideo` , `messages.allStickers` , `messages.allStickersNotModified` , `messages.stickers` , `messages.stickersNotModified` , `stickerPack`
 
 **Changed constructors**
 
@@ -6559,9 +6740,17 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 * `inputMediaUploadedDocument` : id `34e794bd` → `ffe76b78` , added `attributes:Vector<DocumentAttribute>` , removed `file_name:string`
 * `inputMediaUploadedThumbDocument` : id `3e46de5d` → `41481486` , added `attributes:Vector<DocumentAttribute>` , removed `file_name:string`
 
-**Added methods** : `messages.getAllStickers` , `photos.deletePhotos`
+**Added methods** : `account.updateDeviceLocked` , `messages.getAllStickers` , `messages.getStickers`
 
-**Added types** : `DocumentAttribute` , `StickerPack` , `messages.AllStickers`
+**Added types** : `DocumentAttribute` , `StickerPack` , `messages.AllStickers` , `messages.Stickers`
+
+## Layer 21
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/21.json) , compared with layer 20
+
+Layer 21 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+No declaration changed
 
 ## Layer 20
 
@@ -6601,17 +6790,44 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 18
 
-2014-10-22 , [telegramdesktop/tdesktop@30ae0730](https://raw.githubusercontent.com/telegramdesktop/tdesktop/30ae07308075d119b21060697231f99cbef8f89c/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 15 ( 16 - 17 not archived )
+2014-10-22 , [telegramdesktop/tdesktop@30ae0730](https://raw.githubusercontent.com/telegramdesktop/tdesktop/30ae07308075d119b21060697231f99cbef8f89c/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 17
+
+Layer 17 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
 
 | | Added | Removed | Changed |
 |---|---|---|---|
-| Constructors | 12 | 16 | 11 |
-| Methods | 7 | 0 | 2 |
-| Types | 1 | 4 |  |
+| Constructors | 3 | 0 | 6 |
+| Methods | 4 | 1 | 0 |
+| Types | 2 | 0 |  |
 
-**Added constructors** : `auth.sentAppCode` , `sendMessageCancelAction` , `sendMessageChooseContactAction` , `sendMessageGeoLocationAction` , `sendMessageRecordAudioAction` , `sendMessageRecordVideoAction` , `sendMessageTypingAction` , `sendMessageUploadAudioAction` , `sendMessageUploadDocumentAction` , `sendMessageUploadPhotoAction` , `sendMessageUploadVideoAction` , `updateServiceNotification`
+**Added constructors** : `contactFound` , `contacts.found` , `updateServiceNotification`
 
-**Removed constructors** : `decryptedMessage` , `decryptedMessageActionDeleteMessages` , `decryptedMessageActionFlushHistory` , `decryptedMessageActionNotifyLayer` , `decryptedMessageActionReadMessages` , `decryptedMessageActionScreenshotMessages` , `decryptedMessageActionSetMessageTTL` , `decryptedMessageLayer` , `decryptedMessageMediaAudio` , `decryptedMessageMediaContact` , `decryptedMessageMediaDocument` , `decryptedMessageMediaEmpty` , `decryptedMessageMediaGeoPoint` , `decryptedMessageMediaPhoto` , `decryptedMessageMediaVideo` , `decryptedMessageService`
+**Changed constructors**
+
+* `updateUserName` : id `da22d9ad` → `a7332b73` , added `username:string`
+* `userContact` : id `f2fb8319` → `cab35e18` , added `username:string`
+* `userDeleted` : id `b29ad7cc` → `d6016d7a` , added `username:string`
+* `userForeign` : id `5214c89d` → `075cf7a8` , added `username:string`
+* `userRequest` : id `22e8ceb0` → `d9ccc4ef` , added `username:string`
+* `userSelf` : id `720535ec` → `7007b451` , added `username:string`
+
+**Added methods** : `account.checkUsername` , `account.updateUsername` , `contacts.search` , `invokeWithLayer18`
+
+**Removed methods** : `invokeWithLayer17`
+
+**Added types** : `ContactFound` , `contacts.Found`
+
+## Layer 17
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/17.json) , compared with layer 16
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 10 | 0 | 5 |
+| Methods | 2 | 1 | 2 |
+| Types | 1 | 0 |  |
+
+**Added constructors** : `sendMessageCancelAction` , `sendMessageChooseContactAction` , `sendMessageGeoLocationAction` , `sendMessageRecordAudioAction` , `sendMessageRecordVideoAction` , `sendMessageTypingAction` , `sendMessageUploadAudioAction` , `sendMessageUploadDocumentAction` , `sendMessageUploadPhotoAction` , `sendMessageUploadVideoAction`
 
 **Changed constructors**
 
@@ -6619,15 +6835,11 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 * `messageForwarded` : id `05f46804` → `a367e716` , added `flags:int` , removed `out:Bool` , removed `unread:Bool`
 * `messageService` : id `9f8d60bb` → `1d86f70e` , added `flags:int` , removed `out:Bool` , removed `unread:Bool`
 * `updateChatUserTyping` : id `3c46cfe6` → `9a65ea1f` , added `action:SendMessageAction`
-* `updateUserName` : id `da22d9ad` → `a7332b73` , added `username:string`
 * `updateUserTyping` : id `6baa8508` → `5c486927` , added `action:SendMessageAction`
-* `userContact` : id `f2fb8319` → `cab35e18` , added `username:string`
-* `userDeleted` : id `b29ad7cc` → `d6016d7a` , added `username:string`
-* `userForeign` : id `5214c89d` → `075cf7a8` , added `username:string`
-* `userRequest` : id `22e8ceb0` → `d9ccc4ef` , added `username:string`
-* `userSelf` : id `720535ec` → `7007b451` , added `username:string`
 
-**Added methods** : `account.checkUsername` , `account.updateUsername` , `auth.bindTempAuthKey` , `auth.sendSms` , `contacts.exportCard` , `contacts.importCard` , `messages.readMessageContents`
+**Added methods** : `invokeWithLayer17` , `messages.readMessageContents`
+
+**Removed methods** : `invokeWithLayer16`
 
 **Changed methods**
 
@@ -6636,7 +6848,23 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 **Added types** : `SendMessageAction`
 
-**Removed types** : `DecryptedMessage` , `DecryptedMessageAction` , `DecryptedMessageLayer` , `DecryptedMessageMedia`
+## Layer 16
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/16.json) , compared with layer 15
+
+Layer 16 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 1 | 0 | 0 |
+| Methods | 1 | 1 | 0 |
+| Types | 0 | 0 |  |
+
+**Added constructors** : `auth.sentAppCode`
+
+**Added methods** : `invokeWithLayer16`
+
+**Removed methods** : `invokeWithLayer15`
 
 ## Layer 15
 
@@ -6652,6 +6880,257 @@ The two layers come from different sources ( telegramdesktop/tdesktop and tdlib/
 
 ## Layer 14
 
-2014-05-30 , [telegramdesktop/tdesktop@4221fe66](https://raw.githubusercontent.com/telegramdesktop/tdesktop/4221fe666f13f1d83c27c5f64e83d9bc8b3cfb51/Telegram/SourceFiles/mtproto/scheme.tl)
+2014-05-30 , [telegramdesktop/tdesktop@4221fe66](https://raw.githubusercontent.com/telegramdesktop/tdesktop/4221fe666f13f1d83c27c5f64e83d9bc8b3cfb51/Telegram/SourceFiles/mtproto/scheme.tl) , compared with layer 13
 
-The first archived layer , 298 constructors and 100 methods
+Layer 13 is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 6 | 0 | 1 |
+| Methods | 1 | 1 | 0 |
+| Types | 1 | 0 |  |
+
+**Added constructors** : `notifyAll` , `notifyChats` , `notifyPeer` , `notifyUsers` , `updateNotifySettings` , `updateUserBlocked`
+
+**Changed constructors**
+
+* `dialog` : id `214a8cdf` → `ab3a99ac` , added `notify_settings:PeerNotifySettings`
+
+**Added methods** : `invokeWithLayer14`
+
+**Removed methods** : `invokeWithLayer13`
+
+**Added types** : `NotifyPeer`
+
+## Layer 13
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/13.json) , compared with layer 12
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 6 |
+| Methods | 1 | 1 | 0 |
+| Types | 0 | 0 |  |
+
+**Changed constructors**
+
+* `audio` : id `427425e7` → `c7ac6496` , added `mime_type:string`
+* `contacts.importedContacts` : id `d1cd0a4c` → `ad524315` , added `retry_contacts:Vector<long>`
+* `inputMediaUploadedAudio` : id `61a6d436` → `4e498cab` , added `mime_type:string`
+* `inputMediaUploadedThumbVideo` : id `e628a145` → `9912dabf` , added `mime_type:string`
+* `inputMediaUploadedVideo` : id `4847d92a` → `133ad6f6` , added `mime_type:string`
+* `video` : id `5a04a49f` → `388fa391` , added `mime_type:string`
+
+**Added methods** : `invokeWithLayer13`
+
+**Removed methods** : `invokeWithLayer12`
+
+## Layer 12
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/12.json) , compared with layer 11
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 1 | 0 | 2 |
+| Methods | 2 | 1 | 0 |
+| Types | 1 | 0 |  |
+
+**Added constructors** : `help.support`
+
+**Changed constructors**
+
+* `auth.sentCode` : id `2215bcbd` → `efed51d9` , added `send_call_timeout:int` , added `is_password:Bool`
+* `config` : id `232d5905` → `2e54dd74` , added `broadcast_size_max:int`
+
+**Added methods** : `help.getSupport` , `invokeWithLayer12`
+
+**Removed methods** : `invokeWithLayer11`
+
+**Added types** : `help.Support`
+
+## Layer 11
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/11.json) , compared with layer 10
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 2 |
+| Methods | 1 | 1 | 0 |
+| Types | 0 | 0 |  |
+
+**Changed constructors**
+
+* `encryptedChat` : id `6601d14f` → `fa56ce36` , removed `nonce:bytes`
+* `encryptedChatRequested` : id `fda9a7b7` → `c878527e` , removed `nonce:bytes`
+
+**Added methods** : `invokeWithLayer11`
+
+**Removed methods** : `invokeWithLayer10`
+
+## Layer 10
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/10.json) , compared with layer 9
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 20 | 0 | 0 |
+| Methods | 1 | 1 | 0 |
+| Types | 4 | 0 |  |
+
+**Added constructors** : `audio` , `audioEmpty` , `document` , `documentEmpty` , `inputAudio` , `inputAudioEmpty` , `inputAudioFileLocation` , `inputDocument` , `inputDocumentEmpty` , `inputDocumentFileLocation` , `inputMediaAudio` , `inputMediaDocument` , `inputMediaUploadedAudio` , `inputMediaUploadedDocument` , `inputMediaUploadedThumbDocument` , `messageMediaAudio` , `messageMediaDocument` , `updateChatParticipantAdd` , `updateChatParticipantDelete` , `updateDcOptions`
+
+**Added methods** : `invokeWithLayer10`
+
+**Removed methods** : `invokeWithLayer9`
+
+**Added types** : `Audio` , `Document` , `InputAudio` , `InputDocument`
+
+## Layer 9
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/9.json) , compared with layer 8
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 2 | 0 | 0 |
+| Methods | 3 | 1 | 0 |
+| Types | 0 | 0 |  |
+
+**Added constructors** : `inputEncryptedFileBigUploaded` , `inputFileBig`
+
+**Added methods** : `initConnection` , `invokeWithLayer9` , `upload.saveBigFilePart`
+
+**Removed methods** : `invokeWithLayer8`
+
+## Layer 8
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/8.json) , compared with layer 7
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 22 | 0 | 3 |
+| Methods | 12 | 1 | 1 |
+| Types | 7 | 0 |  |
+
+**Added constructors** : `encryptedChat` , `encryptedChatDiscarded` , `encryptedChatEmpty` , `encryptedChatRequested` , `encryptedChatWaiting` , `encryptedFile` , `encryptedFileEmpty` , `encryptedMessage` , `encryptedMessageService` , `inputEncryptedChat` , `inputEncryptedFile` , `inputEncryptedFileEmpty` , `inputEncryptedFileLocation` , `inputEncryptedFileUploaded` , `messages.dhConfig` , `messages.dhConfigNotModified` , `messages.sentEncryptedFile` , `messages.sentEncryptedMessage` , `updateEncryptedChatTyping` , `updateEncryptedMessagesRead` , `updateEncryption` , `updateNewEncryptedMessage`
+
+**Changed constructors**
+
+* `updates.difference` : id `8adb0077` → `00f49ca0` , added `new_encrypted_messages:Vector<EncryptedMessage>`
+* `updates.differenceSlice` : id `c5e839b4` → `a8fb1981` , added `new_encrypted_messages:Vector<EncryptedMessage>`
+* `updates.state` : id `0a0d9c0c` → `a56c2a3e` , added `qts:int`
+
+**Added methods** : `invokeWithLayer8` , `messages.acceptEncryption` , `messages.discardEncryption` , `messages.getDhConfig` , `messages.readEncryptedHistory` , `messages.receivedQueue` , `messages.reportEncryptedSpam` , `messages.requestEncryption` , `messages.sendEncrypted` , `messages.sendEncryptedFile` , `messages.sendEncryptedService` , `messages.setEncryptedTyping`
+
+**Removed methods** : `invokeWithLayer7`
+
+**Changed methods**
+
+* `updates.getDifference` : id `5b36855a` → `0a041495` , added `qts:int`
+
+**Added types** : `EncryptedChat` , `EncryptedFile` , `EncryptedMessage` , `InputEncryptedChat` , `InputEncryptedFile` , `messages.DhConfig` , `messages.SentEncryptedMessage`
+
+## Layer 7
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/7.json) , compared with layer 6
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 1 | 1 | 0 |
+| Methods | 1 | 0 | 0 |
+| Types | 0 | 1 |  |
+
+**Added constructors** : `wallPaperSolid`
+
+**Removed constructors** : `invokeWithLayer6`
+
+**Added methods** : `invokeWithLayer7`
+
+**Removed types** : `X`
+
+## Layer 6
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/6.json) , compared with layer 5
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 1 | 0 | 0 |
+| Methods | 0 | 1 | 0 |
+| Types | 1 | 0 |  |
+
+**Added constructors** : `invokeWithLayer6`
+
+**Removed methods** : `invokeWithLayer5`
+
+**Added types** : `X`
+
+## Layer 5
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/5.json) , compared with layer 4
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 0 |
+| Methods | 1 | 0 | 2 |
+| Types | 0 | 0 |  |
+
+**Added methods** : `invokeWithLayer5`
+
+**Changed methods**
+
+* `account.registerDevice` : id `a28557ac` → `446c712c` , added `lang_code:string`
+* `auth.sendCode` : id `d16ff372` → `768d5f4d` , added `lang_code:string`
+
+## Layer 4
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/4.json) , compared with layer 3
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 0 |
+| Methods | 0 | 1 | 0 |
+| Types | 0 | 0 |  |
+
+**Removed methods** : `invokeWithLayer3`
+
+## Layer 3
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/3.json) , compared with layer 2
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 3 | 0 | 0 |
+| Methods | 1 | 1 | 0 |
+| Types | 0 | 0 |  |
+
+**Added constructors** : `messages.sentMessageLink` , `messages.statedMessageLink` , `messages.statedMessagesLinks`
+
+**Added methods** : `invokeWithLayer3`
+
+**Removed methods** : `invokeWithLayer2`
+
+## Layer 2
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/2.json) , compared with layer 1
+
+| | Added | Removed | Changed |
+|---|---|---|---|
+| Constructors | 0 | 0 | 4 |
+| Methods | 2 | 1 | 0 |
+| Types | 0 | 0 |  |
+
+**Changed constructors**
+
+* `inputPeerNotifySettings` : id `3cf4b1be` → `46a2ce98` , added `events_mask:int` , removed `events:InputPeerNotifyEvents`
+* `peerNotifySettings` : id `ddbcd4a5` → `8d5e11ee` , added `events_mask:int` , removed `events:PeerNotifyEvents`
+* `updateUserPhoto` : id `bb8ba607` → `95313b0c` , added `date:int` , added `previous:Bool`
+* `userProfilePhoto` : id `990d1493` → `d559d8c8` , added `photo_id:long`
+
+**Added methods** : `invokeWithLayer2` , `photos.getUserPhotos`
+
+**Removed methods** : `invokeWithLayer1`
+
+## Layer 1
+
+JSON schema of Telegram Android , [DrKLO/Telegram@21bdbae7](https://raw.githubusercontent.com/DrKLO/Telegram/21bdbae716ea9dc8f6fddad2a1833d75dbe5c523/TMessagesProj_AppTests/tlscheme/1.json)
+
+The first archived layer , 187 constructors and 66 methods

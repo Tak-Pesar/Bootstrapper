@@ -10,6 +10,7 @@ use Tak\Liveproto\Compiler\SyntaxError;
 
 final class Sync {
 	public array $rejected = array();
+	public array $references = array();
 
 	private array $temporary = array();
 	private readonly string $imported;
@@ -51,10 +52,12 @@ final class Sync {
 			endforeach;
 		endforeach;
 		$ceiling = max(array(0,...array_map(fn(Origin $origin) : int => $this->archive->latest($origin->repository)?->layer ?? 0,array_filter($origins,fn(Origin $origin) : bool => $origin->primary))));
-		foreach(array_filter($origins,fn(Origin $origin) : bool => $origin->primary === false) as $origin):
+		$limit = $ceiling;
+		foreach(array_filter($origins,fn(Origin $origin) : bool => $origin->primary === false and is_null($origin->catalog)) as $origin):
 			$gaps = array_filter($this->archive->missing(),fn(int $layer) : bool => $layer > min($floor,$this->archive->latest($origin->repository)?->layer ?? 0) and $layer < $ceiling);
 			$miner = new Miner($this->git($origin),$origin);
 			$current = $miner->current();
+			$limit = min($limit,$current ?? $limit);
 			foreach($miner->scan($this->archive->latest($origin->repository)?->metadata['commit']) as $layer => $state):
 				$known = $this->archive->layers()[$layer] ?? null;
 				if(is_null($known) ? ($layer > $ceiling or (in_array($layer,$gaps,true) and $layer < $current)) : ($known->repository === $origin->repository and $state['mainline'])):
@@ -64,6 +67,9 @@ final class Sync {
 					endif;
 				endif;
 			endforeach;
+		endforeach;
+		foreach(array_filter($origins,fn(Origin $origin) : bool => is_null($origin->catalog) === false) as $origin):
+			$added = array_merge($added,$this->fill($origin,$limit));
 		endforeach;
 		$this->archive->write();
 		usort($added,fn(Snapshot $first,Snapshot $second) : int => array($first->layer,$first->revision) <=> array($second->layer,$second->revision));
@@ -78,6 +84,57 @@ final class Sync {
 		}
 		unset($this->rejected[$metadata['layer']]);
 		return array($this->archive->store($metadata,$contents,$this->imported));
+	}
+	private function fill(Origin $origin,int $limit) : array {
+		$gaps = array_values(array_filter($this->archive->missing(),fn(int $layer) : bool => $layer < $limit));
+		if(empty($gaps) and empty($this->archive->unreferenced())):
+			return array();
+		endif;
+		$git = $this->git($origin);
+		$head = $git->head();
+		$git->resolve(array($head),array_map($origin->file(...),array(...$gaps,...array_keys($this->archive->layers()))));
+		$added = array_values(array_filter(array_map(fn(int $layer) : ? Snapshot => $this->take($git,$origin,$head,$layer,false),$gaps)));
+		$this->references = array_values(array_filter(array_map(fn(int $layer) : ? Snapshot => $this->take($git,$origin,$head,$layer,true),$this->archive->unreferenced())));
+		return $added;
+	}
+	private function take(Git $git,Origin $origin,string $head,int $layer,bool $reference) : ? Snapshot {
+		$path = $origin->file($layer);
+		$blob = $git->blob($head,$path);
+		if(is_null($blob)):
+			return null;
+		endif;
+		$git->fetch(array($blob));
+		$content = $git->content($blob);
+		$last = $git->last($head,$path);
+		$file = array(
+			'name'=>basename($path),
+			'path'=>$path,
+			'commit'=>$last['commit'],
+			'date'=>$last['date'],
+			'url'=>$origin->raw($last['commit'],$path),
+			'blob'=>$blob,
+			'sha256'=>hash('sha256',$content),
+			'size'=>strlen($content)
+		);
+		$metadata = array(
+			'layer'=>$layer,
+			'repository'=>$origin->repository,
+			'branch'=>$origin->branch,
+			'commit'=>$last['commit'],
+			'date'=>$last['date'],
+			'format'=>'json',
+			'evidence'=>array('path'=>$path,'commit'=>$last['commit'],'url'=>$file['url'],'match'=>basename($path)),
+			'files'=>array($file)
+		);
+		try {
+			Compiler::parse(array($file['name']=>Json::convert($content)));
+		} catch(SyntaxError | \RuntimeException $error){
+			if($reference === false):
+				$this->rejected[$layer] = 'Layer '.$layer.' of '.$origin->repository.chr(64).substr($last['commit'],0,8).' was rejected : '.$error->getMessage();
+			endif;
+			return null;
+		}
+		return $this->archive->store($metadata,array($file['name']=>$content),$this->imported,$reference);
 	}
 	private function git(Origin $origin) : Git {
 		if(array_key_exists($origin->repository,$this->clones) === false):

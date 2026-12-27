@@ -14,6 +14,8 @@ use Tak\Liveproto\Tools\Changelog;
 
 use Tak\Liveproto\Tools\Git;
 
+use Tak\Liveproto\Tools\Json;
+
 use Tak\Liveproto\Tools\Release;
 
 use Tak\Liveproto\Tools\Snapshot;
@@ -232,8 +234,11 @@ test('sync : new layers , revisions , gaps and layers that TDLib has first are a
 	$schema = fn(int $layer,string ...$lines) : string => implode(chr(10),array('boolFalse#bc799737 = Bool;',...$lines)).chr(10).chr(10).'// LAYER '.$layer.chr(10);
 	$desktop = upstream('tdesktop');
 	$library = upstream('td');
+	$android = upstream('android');
+	push($android,array('README.md'=>'Telegram'.chr(10)),'first');
+	$clones = array('telegramdesktop/tdesktop'=>$desktop->folder,'tdlib/td'=>$library->folder,'DrKLO/Telegram'=>$android->folder);
 	$archive = new Archive(Suite::folder().DIRECTORY_SEPARATOR.'sync'.DIRECTORY_SEPARATOR.'schemas');
-	$sync = fn() : array => array_map(fn(Snapshot $snapshot) : string => $snapshot->path,new Sync($archive,array('telegramdesktop/tdesktop'=>$desktop->folder,'tdlib/td'=>$library->folder),'2026-01-02T00:00:00+00:00')->run());
+	$sync = fn() : array => array_map(fn(Snapshot $snapshot) : string => $snapshot->path,new Sync($archive,$clones,'2026-01-02T00:00:00+00:00')->run());
 	push($library,array('td/telegram/Version.h'=>'constexpr int32 MTPROTO_LAYER = 300;','td/generate/scheme/telegram_api.tl'=>'boolFalse#bc799737 = Bool;'.chr(10)),'layer 300');
 	push($desktop,array($api=>$schema(300),$mtproto=>'ping#7abe77ec ping_id:long = Pong;'.chr(10)),'layer 300');
 	$early = push($desktop,array($api=>$schema(301,'one#00000001 = One;')),'layer 301');
@@ -271,7 +276,7 @@ test('sync : new layers , revisions , gaps and layers that TDLib has first are a
 	same(array(),$sync());
 	same(array(300,301,302,303,304),array_keys($archive->layers()));
 	push($desktop,array($api=>'broken#zz = ;'.chr(10).'// LAYER 305'.chr(10)),'layer 305');
-	$broken = new Sync($archive,array('telegramdesktop/tdesktop'=>$desktop->folder,'tdlib/td'=>$library->folder));
+	$broken = new Sync($archive,$clones);
 	same(array(),$broken->run());
 	truthy(str_contains($broken->rejected[305] ?? strval(null),'Layer 305 of telegramdesktop/tdesktop') and str_contains($broken->rejected[305],'was rejected'));
 	same(false,is_dir($archive->folder(305)));
@@ -282,6 +287,93 @@ test('sync : new layers , revisions , gaps and layers that TDLib has first are a
 	same(305,$archive->latest('telegramdesktop/tdesktop')->layer);
 	same(array(),$archive->verify());
 	same(9,count($archive->index()['layers']));
+});
+
+test('json : a JSON schema becomes the same declarations in TL',function() : void {
+	$schema = array(
+		'constructors'=>array(
+			array('id'=>'-1132882121','predicate'=>'boolFalse','params'=>array(),'type'=>'Bool'),
+			array('id'=>'481674261','predicate'=>'vector','params'=>array(),'type'=>'Vector t'),
+			array('id'=>'245435213','predicate'=>'account.simBindState','params'=>array(array('name'=>'flags','type'=>'#'),array('name'=>'bound','type'=>'flags.0?true'),array('name'=>'until_date','type'=>'flags.3?int')),'type'=>'account.SimBindState')
+		),
+		'methods'=>array(
+			array('id'=>'-878758099','method'=>'invokeAfterMsg','params'=>array(array('name'=>'msg_id','type'=>'long'),array('name'=>'query','type'=>'!X')),'type'=>'X'),
+			array('id'=>'1978405606','method'=>'bots.getBotInfo','params'=>array(array('name'=>'lang_code','type'=>'string')),'type'=>'Vector<string>')
+		)
+	);
+	$expected = implode(chr(10),array(
+		'boolFalse#bc799737 = Bool;',
+		'vector#1cb5c415 {t:Type} # [ t ] = Vector t;',
+		'account.simBindState#ea10b4d flags:# bound:flags.0?true until_date:flags.3?int = account.SimBindState;',
+		strval(null),
+		'---functions---',
+		strval(null),
+		'invokeAfterMsg#cb9f372d {X:Type} msg_id:long query:!X = X;',
+		'bots.getBotInfo#75ec12e6 lang_code:string = Vector<string>;'
+	)).chr(10);
+	same($expected,Json::convert(json_encode($schema)));
+	$list = Changelog::declarations(array('1.json'=>$expected));
+	same(array(array('boolFalse','account.simBindState'),array('invokeAfterMsg','bots.getBotInfo')),array(array_keys($list['constructors']),array_keys($list['methods'])));
+	same('0ea10b4d',$list['constructors']['account.simBindState']['id']);
+	throws(\RuntimeException::class,fn() : string => Json::convert('[]'),'no constructors and methods');
+	throws(\RuntimeException::class,fn() : string => Json::convert(json_encode(array('constructors'=>array(array('predicate'=>'one')),'methods'=>array()))),'malformed predicate');
+});
+
+test('sync : a layer that only Telegram Android holds is archived once as JSON with the JSON of its neighbours',function() : void {
+	$api = 'Telegram/SourceFiles/mtproto/scheme/api.tl';
+	$tl = fn(int $layer,string ...$lines) : string => implode(chr(10),array('boolFalse#bc799737 = Bool;',...$lines)).chr(10).chr(10).'// LAYER '.$layer.chr(10);
+	$json = fn(string ...$names) : string => json_encode(array('constructors'=>array_map(fn(string $name) : array => array('id'=>strval(crc32($name)),'predicate'=>$name,'params'=>array(),'type'=>ucfirst($name)),$names),'methods'=>array()));
+	$file = fn(int $layer) : string => 'TMessagesProj_AppTests/tlscheme/'.$layer.'.json';
+	$desktop = upstream('tdesktop');
+	$library = upstream('td');
+	$android = upstream('android');
+	$clones = array('telegramdesktop/tdesktop'=>$desktop->folder,'tdlib/td'=>$library->folder,'DrKLO/Telegram'=>$android->folder);
+	$archive = new Archive(Suite::folder().DIRECTORY_SEPARATOR.'android'.DIRECTORY_SEPARATOR.'schemas');
+	$run = function() use($archive,$clones) : array {
+		$sync = new Sync($archive,$clones,'2026-01-02T00:00:00+00:00');
+		return array(array_map(fn(Snapshot $snapshot) : string => $snapshot->path,$sync->run()),array_map(fn(Snapshot $snapshot) : string => $snapshot->path,$sync->references),array_keys($sync->rejected));
+	};
+	push($library,array('td/telegram/Version.h'=>'constexpr int32 MTPROTO_LAYER = 300;','td/generate/scheme/telegram_api.tl'=>'boolFalse#bc799737 = Bool;'.chr(10)),'layer 300');
+	push($desktop,array($api=>$tl(300,'one#00000001 = One;')),'layer 300');
+	push($desktop,array($api=>$tl(302,'one#00000001 = One;','two#00000002 = Two;','three#00000003 = Three;')),'layer 302');
+	$first = push($android,array($file(300)=>$json('one','legacy'),$file(301)=>$json('one','legacy','two'),$file(302)=>$json('one','legacy','two','three'),$file(303)=>$json('one','four')),'schemes');
+	same(array(array('schemas/layers/300','schemas/layers/302'),array(),array()),$run());
+	same(array(300,302),array_keys($archive->layers()));
+	push($library,array('td/telegram/Version.h'=>'constexpr int32 MTPROTO_LAYER = 303;','td/generate/scheme/telegram_api.tl'=>'boolFalse#bc799737 = Bool;'.chr(10).'four#00000004 = Four;'.chr(10)),'layer 303');
+	same(array(array('schemas/layers/301','schemas/layers/303'),array('schemas/references/300','schemas/references/302'),array()),$run());
+	same(array(array(),array(),array()),$run());
+	$layer = $archive->layers()[301];
+	same(array('json','DrKLO/Telegram',$first,'301.json',array('301.json'),$json('one','legacy','two')),array($layer->format(),$layer->repository,$layer->metadata['commit'],$layer->metadata['evidence']['match'],$layer->names(),$layer->main()));
+	same(array('tl','tdlib/td'),array($archive->layers()[303]->format(),$archive->layers()[303]->repository));
+	same(array(300,302),array_keys($archive->references()));
+	same(array(),$archive->unreferenced());
+	same(array(),$archive->verify());
+	$entries = array_column(new Changelog($archive)->build()['layers'],null,'layer');
+	same(array('json','json',null,array('two')),array($entries[301]['format'],$entries[301]['compared'],$entries[301]['date'],array_column($entries[301]['changes']['constructors']['added'],'name')));
+	same(array('tl','json','2026',array('three'),array()),array($entries[302]['format'],$entries[302]['compared'],substr($entries[302]['date'],0,4),array_column($entries[302]['changes']['constructors']['added'],'name'),$entries[302]['changes']['constructors']['removed']));
+	same(array('tl','tl'),array($entries[300]['compared'],$entries[303]['compared']));
+	$document = new Changelog($archive)->markdown(new Changelog($archive)->build());
+	truthy(str_contains($document,'Layer 301 is only archived as the JSON schema that Telegram Android ships') and str_contains($document,'JSON schema of Telegram Android , [DrKLO/Telegram@'.substr($first,0,8).']'));
+	push($android,array($file(301)=>$json('one','two'),$file(300)=>$json('one')),'schemes again');
+	same(array(array(),array(),array()),$run());
+	same($json('one','legacy','two'),$archive->layers()[301]->main());
+	push($desktop,array($api=>$tl(305,'five#00000005 = Five;')),'layer 305');
+	push($android,array($file(304)=>'{"constructors":[{"predicate":"broken"}],"methods":[]}'),'broken scheme');
+	same(array(array('schemas/layers/305'),array(),array()),$run());
+	push($library,array('td/telegram/Version.h'=>'constexpr int32 MTPROTO_LAYER = 306;','td/generate/scheme/telegram_api.tl'=>'boolFalse#bc799737 = Bool;'.chr(10).'six#00000006 = Six;'.chr(10)),'layer 306');
+	same(array(array('schemas/layers/306'),array(),array(304)),$run());
+	same(false,array_key_exists(304,$archive->layers()));
+	push($android,array($file(304)=>$json('one','four','five')),'scheme 304');
+	same(array(array('schemas/layers/304'),array('schemas/references/303'),array()),$run());
+	same(array(array(),array(),array()),$run());
+	same(array(array(300,302,303),array(305)),array(array_keys($archive->references()),$archive->unreferenced()));
+	same(array(),$archive->verify());
+	file_put_contents($archive->locate($archive->reference(300)).DIRECTORY_SEPARATOR.'300.json',$json('one'));
+	truthy(in_array('schemas/references/300/300.json does not match its checksums',new Archive($archive->root)->verify(),true));
+	$only = new Archive(Suite::folder().DIRECTORY_SEPARATOR.'only'.DIRECTORY_SEPARATOR.'schemas');
+	list($metadata,$contents,$imported) = snapshot(7,array('7.json'=>$json('one')),'DrKLO/Telegram');
+	$only->store($metadata + array('format'=>'json'),$contents,$imported);
+	throws(\RuntimeException::class,fn() : array => new Release($only,dirname($only->root))->apply(),'can not be installed');
 });
 
 ?>

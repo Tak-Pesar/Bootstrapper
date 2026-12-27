@@ -65,19 +65,28 @@ final class Changelog {
 		$entries = array();
 		$previous = null;
 		$before = array_fill_keys(array_keys(self::KINDS),array());
+		$references = $this->archive->references();
 		foreach($this->archive->layers() as $layer => $snapshot):
-			$after = self::declarations($snapshot->contents());
+			$after = self::declarations($snapshot->sources());
 			$main = $snapshot->metadata['files'][0];
 			$mixed = (is_null($previous) === false and $previous->repository !== $snapshot->repository);
+			$pair = ($mixed and $previous->format() !== $snapshot->format()) ? array_map(fn(Snapshot $side) : ? Snapshot => $side->format() === 'json' ? $side : ($references[$side->layer] ?? null),array($previous,$snapshot)) : array();
+			$json = count(array_filter($pair)) === 2;
 			$entries []= array(
 				'layer'=>$layer,
 				'previous'=>$previous?->layer,
 				'revision'=>$snapshot->revision,
-				'date'=>substr($snapshot->metadata['date'],0,10),
+				'date'=>$snapshot->format() === 'json' ? null : substr($snapshot->metadata['date'],0,10),
 				'path'=>$snapshot->path,
+				'format'=>$snapshot->format(),
+				'compared'=>$json ? 'json' : $snapshot->format(),
 				'source'=>array('repository'=>$snapshot->repository,'path'=>$main['path'],'commit'=>$main['commit'],'url'=>$main['url']),
 				'files'=>$snapshot->names(),
-				'changes'=>$mixed ? self::compare(self::scope($previous,$before,$snapshot),self::scope($snapshot,$after,$previous)) : self::compare($before,$after)
+				'changes'=>match(true){
+					$json => self::compare(...array_map(fn(Snapshot $side) : array => self::declarations($side->sources()),$pair)),
+					$mixed => self::compare(self::scope($previous,$before,$snapshot),self::scope($snapshot,$after,$previous)),
+					default => self::compare($before,$after)
+				}
 			);
 			$previous = $snapshot;
 			$before = $after;
@@ -99,7 +108,7 @@ final class Changelog {
 		$lines []= '| Layer | Date | Source | Constructors | Methods | Types |';
 		$lines []= '|---|---|---|---|---|---|';
 		foreach($entries as $entry):
-			$lines []= '| [Layer '.$entry['layer'].'](#layer-'.$entry['layer'].') | '.$entry['date'].' | '.$entry['source']['repository'].' | '.implode(' | ',array_map(self::tally(...),$entry['changes'])).' |';
+			$lines []= '| [Layer '.$entry['layer'].'](#layer-'.$entry['layer'].') | '.($entry['date'] ?? 'unknown').' | '.$entry['source']['repository'].' | '.implode(' | ',array_map(self::tally(...),$entry['changes'])).' |';
 		endforeach;
 		foreach($entries as $index => $entry):
 			$previous = $entries[$index + 1] ?? null;
@@ -118,7 +127,7 @@ final class Changelog {
 		return @file_get_contents($this->archive->root.DIRECTORY_SEPARATOR.'changelog.json') === Archive::encode($data) and @file_get_contents($this->archive->root.DIRECTORY_SEPARATOR.'CHANGELOG.md') === $this->markdown($data);
 	}
 	static private function api(Snapshot $snapshot) : array {
-		$content = $snapshot->main();
+		$content = current($snapshot->sources());
 		$primary = Origin::all()[$snapshot->repository]->primary;
 		$position = $primary ? false : strrpos($content,'---types---');
 		return self::declarations(array(current($snapshot->names())=>$position === false ? $content : substr($content,$position)));
@@ -196,7 +205,7 @@ final class Changelog {
 	}
 	static private function origin(array $entry,? array $previous) : array {
 		$lines = array();
-		$line = $entry['date'].(empty($entry['source']['commit']) ? strval(null) : ' , ['.$entry['source']['repository'].'@'.substr($entry['source']['commit'],0,8).']('.$entry['source']['url'].')');
+		$line = ($entry['date'] ?? 'JSON schema of Telegram Android').(empty($entry['source']['commit']) ? strval(null) : ' , ['.$entry['source']['repository'].'@'.substr($entry['source']['commit'],0,8).']('.$entry['source']['url'].')');
 		$line .= $entry['revision'] > 1 ? ' , revision '.$entry['revision'] : strval(null);
 		if(is_null($previous) === false):
 			$line .= $previous['layer'] === $entry['layer'] ? ' , compared with the revision before it' : ' , compared with layer '.$previous['layer'];
@@ -204,7 +213,10 @@ final class Changelog {
 			$line .= empty($skipped) ? strval(null) : ' ( '.self::ranges($skipped).' not archived )';
 		endif;
 		$lines []= $line;
-		if(is_null($previous) === false and $previous['source']['repository'] !== $entry['source']['repository']):
+		$formats = array_map(fn(? array $side) : string => $side['format'] ?? 'tl',array($previous,$entry));
+		if(is_null($previous) === false and in_array('json',$formats,true) and $formats[0] !== $formats[1] and ($entry['compared'] ?? null) === 'json'):
+			array_push($lines,strval(null),'Layer '.($formats[1] === 'json' ? $entry['layer'] : $previous['layer']).' is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema');
+		elseif(is_null($previous) === false and $previous['source']['repository'] !== $entry['source']['repository']):
 			array_push($lines,strval(null),'The two layers come from different sources ( '.$previous['source']['repository'].' and '.$entry['source']['repository'].' ) , only their API declarations are compared and a few of the differences can be specific to the client and not to the layer');
 		endif;
 		return $lines;

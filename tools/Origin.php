@@ -7,7 +7,7 @@ namespace Tak\Liveproto\Tools;
 final readonly class Origin {
 	public const string COMMENT = '~^//\s*LAYER\s+(\d+)\s*$~m';
 
-	public function __construct(public string $repository,public string $branch,public bool $primary,public array $sets,public array $rules){
+	public function __construct(public string $repository,public string $branch,public bool $primary,public array $sets,public array $rules,public ? string $catalog = null){
 	}
 	static public function all() : array {
 		return array(
@@ -28,7 +28,8 @@ final readonly class Origin {
 			),array(
 				array('td/telegram/Version.h','~\bMTPROTO_LAYER\s*=\s*(\d+)~'),
 				array('td/telegram/net/MtprotoHeader.cpp','~\bLAYER\s*=\s*(\d+)~')
-			))
+			)),
+			'DrKLO/Telegram'=>new self('DrKLO/Telegram','master',false,array(),array(),'TMessagesProj_AppTests/tlscheme')
 		);
 	}
 	public function url() : string {
@@ -36,6 +37,9 @@ final readonly class Origin {
 	}
 	public function raw(string $commit,string $path) : string {
 		return 'https://raw.githubusercontent.com/'.$this->repository.chr(47).$commit.chr(47).$path;
+	}
+	public function file(int $layer) : string {
+		return $this->catalog.chr(47).$layer.'.json';
 	}
 	public function paths() : array {
 		return array_values(array_unique(array_merge(array_merge(...array_map(array_values(...),$this->sets)),array_filter(array_column($this->rules,0)))));
