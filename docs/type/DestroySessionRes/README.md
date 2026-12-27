@@ -27,10 +27,4 @@ destroy_session_none#62d350c9 session_id:long = DestroySessionRes;
 
 ## Layer history
 
-* [Layer 195](../../layer/195/README.md) : Added
-* [Layer 194](../../layer/194/README.md) : Removed
-* [Layer 158](../../layer/158/README.md) : Added
-* [Layer 156](../../layer/156/README.md) : Removed
-* [Layer 148](../../layer/148/README.md) : Added
-* [Layer 147](../../layer/147/README.md) : Removed
 * [Layer 14](../../layer/14/README.md) : Added

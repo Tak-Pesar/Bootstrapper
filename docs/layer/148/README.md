@@ -11,9 +11,9 @@ Compared with layer 147
 * Next : [Layer 149](../../layer/149/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/148/](https://tl.liveproto.dev/layer/148/)
 
-## Methods `+15 ~15 -1`
+## Methods `+12 ~15`
 
-### Added 15
+### Added 12
 
 ```diff
 + account.reorderUsernames#ef500eab order:Vector<string> = Bool;
@@ -28,12 +28,9 @@ Compared with layer 147
 + channels.toggleForum#a4298b29 channel:InputChannel enabled:Bool = Updates;
 + channels.toggleUsername#50f24105 channel:InputChannel username:string active:Bool = Bool;
 + channels.updatePinnedForumTopic#6c2d9026 channel:InputChannel topic_id:int pinned:Bool = Updates;
-+ destroy_session#e7512126 session_id:long = DestroySessionRes;
-+ ping#7abe77ec ping_id:long = Pong;
-+ req_pq#60469778 nonce:int128 = ResPQ;
 ```
 
-[`account.reorderUsernames`](../../method/account.reorderUsernames/README.md) , [`account.toggleUsername`](../../method/account.toggleUsername/README.md) , [`channels.deactivateAllUsernames`](../../method/channels.deactivateAllUsernames/README.md) , [`channels.reorderUsernames`](../../method/channels.reorderUsernames/README.md) , [`channels.toggleForum`](../../method/channels.toggleForum/README.md) , [`channels.toggleUsername`](../../method/channels.toggleUsername/README.md) , [`destroy_session`](../../method/destroy_session/README.md) , [`ping`](../../method/ping/README.md) , [`req_pq`](../../method/req_pq/README.md)
+[`account.reorderUsernames`](../../method/account.reorderUsernames/README.md) , [`account.toggleUsername`](../../method/account.toggleUsername/README.md) , [`channels.deactivateAllUsernames`](../../method/channels.deactivateAllUsernames/README.md) , [`channels.reorderUsernames`](../../method/channels.reorderUsernames/README.md) , [`channels.toggleForum`](../../method/channels.toggleForum/README.md) , [`channels.toggleUsername`](../../method/channels.toggleUsername/README.md)
 
 ### Changed 15
 
@@ -72,15 +69,9 @@ Compared with layer 147
 
 [`account.getTheme`](../../method/account.getTheme/README.md) , [`messages.forwardMessages`](../../method/messages.forwardMessages/README.md) , [`messages.getSearchCounters`](../../method/messages.getSearchCounters/README.md) , [`messages.getUnreadMentions`](../../method/messages.getUnreadMentions/README.md) , [`messages.getUnreadReactions`](../../method/messages.getUnreadReactions/README.md) , [`messages.prolongWebView`](../../method/messages.prolongWebView/README.md) , [`messages.readMentions`](../../method/messages.readMentions/README.md) , [`messages.readReactions`](../../method/messages.readReactions/README.md) , [`messages.requestWebView`](../../method/messages.requestWebView/README.md) , [`messages.saveDraft`](../../method/messages.saveDraft/README.md) , [`messages.sendInlineBotResult`](../../method/messages.sendInlineBotResult/README.md) , [`messages.sendMedia`](../../method/messages.sendMedia/README.md) , [`messages.sendMessage`](../../method/messages.sendMessage/README.md) , [`messages.sendMultiMedia`](../../method/messages.sendMultiMedia/README.md) , [`messages.unpinAllMessages`](../../method/messages.unpinAllMessages/README.md)
 
-### Removed 1
+## Constructors `+18 ~12`
 
-```diff
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
-```
-
-## Constructors `+24 ~12 -3`
-
-### Added 24
+### Added 18
 
 ```diff
 + channelAdminLogEventActionChangeUsernames#f04fb3a9 prev_value:Vector<string> new_value:Vector<string> = ChannelAdminLogEventAction;
@@ -89,11 +80,8 @@ Compared with layer 147
 + channelAdminLogEventActionEditTopic#f06fe208 prev_topic:ForumTopic new_topic:ForumTopic = ChannelAdminLogEventAction;
 + channelAdminLogEventActionPinTopic#5d8d353b flags:# prev_topic:flags.0?ForumTopic new_topic:flags.1?ForumTopic = ChannelAdminLogEventAction;
 + channelAdminLogEventActionToggleForum#2cc6383 new_value:Bool = ChannelAdminLogEventAction;
-+ destroy_session_none#62d350c9 session_id:long = DestroySessionRes;
-+ destroy_session_ok#e22045fc session_id:long = DestroySessionRes;
 + forumTopic#71701da9 flags:# my:flags.1?true closed:flags.2?true pinned:flags.3?true id:int date:int title:string icon_color:int icon_emoji_id:flags.0?long top_message:int read_inbox_max_id:int read_outbox_max_id:int unread_count:int unread_mentions_count:int unread_reactions_count:int from_id:Peer notify_settings:PeerNotifySettings draft:flags.4?DraftMessage = ForumTopic;
 + forumTopicDeleted#23f109b id:int = ForumTopic;
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 + inputNotifyForumTopic#5c467992 peer:InputPeer top_msg_id:int = InputNotifyPeer;
 + inputStickerSetEmojiDefaultTopicIcons#44c1f8e9 = InputStickerSet;
 + messageActionTopicCreate#d999256 flags:# title:string icon_color:int icon_emoji_id:flags.0?long = MessageAction;
@@ -102,14 +90,11 @@ Compared with layer 147
 + messages.sponsoredMessagesEmpty#1839490f = messages.SponsoredMessages;
 + notifyForumTopic#226e6308 peer:Peer top_msg_id:int = NotifyPeer;
 + null#56730bcc = Null;
-+ p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;
-+ p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;
-+ server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;
 + updateChannelPinnedTopic#f694b0ae flags:# channel_id:long topic_id:flags.0?int = Update;
 + username#b4073647 flags:# editable:flags.0?true active:flags.1?true username:string = Username;
 ```
 
-[`channelAdminLogEventActionChangeUsernames`](../../constructor/channelAdminLogEventActionChangeUsernames/README.md) , [`channelAdminLogEventActionCreateTopic`](../../constructor/channelAdminLogEventActionCreateTopic/README.md) , [`channelAdminLogEventActionDeleteTopic`](../../constructor/channelAdminLogEventActionDeleteTopic/README.md) , [`channelAdminLogEventActionEditTopic`](../../constructor/channelAdminLogEventActionEditTopic/README.md) , [`channelAdminLogEventActionPinTopic`](../../constructor/channelAdminLogEventActionPinTopic/README.md) , [`channelAdminLogEventActionToggleForum`](../../constructor/channelAdminLogEventActionToggleForum/README.md) , [`destroy_session_none`](../../constructor/destroy_session_none/README.md) , [`destroy_session_ok`](../../constructor/destroy_session_ok/README.md) , [`forumTopic`](../../constructor/forumTopic/README.md) , [`forumTopicDeleted`](../../constructor/forumTopicDeleted/README.md) , [`http_wait`](../../constructor/http_wait/README.md) , [`inputNotifyForumTopic`](../../constructor/inputNotifyForumTopic/README.md) , [`inputStickerSetEmojiDefaultTopicIcons`](../../constructor/inputStickerSetEmojiDefaultTopicIcons/README.md) , [`messageActionTopicCreate`](../../constructor/messageActionTopicCreate/README.md) , [`messageActionTopicEdit`](../../constructor/messageActionTopicEdit/README.md) , [`messages.forumTopics`](../../constructor/messages.forumTopics/README.md) , [`messages.sponsoredMessagesEmpty`](../../constructor/messages.sponsoredMessagesEmpty/README.md) , [`notifyForumTopic`](../../constructor/notifyForumTopic/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md) , [`server_DH_params_fail`](../../constructor/server_DH_params_fail/README.md) , [`username`](../../constructor/username/README.md)
+[`channelAdminLogEventActionChangeUsernames`](../../constructor/channelAdminLogEventActionChangeUsernames/README.md) , [`channelAdminLogEventActionCreateTopic`](../../constructor/channelAdminLogEventActionCreateTopic/README.md) , [`channelAdminLogEventActionDeleteTopic`](../../constructor/channelAdminLogEventActionDeleteTopic/README.md) , [`channelAdminLogEventActionEditTopic`](../../constructor/channelAdminLogEventActionEditTopic/README.md) , [`channelAdminLogEventActionPinTopic`](../../constructor/channelAdminLogEventActionPinTopic/README.md) , [`channelAdminLogEventActionToggleForum`](../../constructor/channelAdminLogEventActionToggleForum/README.md) , [`forumTopic`](../../constructor/forumTopic/README.md) , [`forumTopicDeleted`](../../constructor/forumTopicDeleted/README.md) , [`inputNotifyForumTopic`](../../constructor/inputNotifyForumTopic/README.md) , [`inputStickerSetEmojiDefaultTopicIcons`](../../constructor/inputStickerSetEmojiDefaultTopicIcons/README.md) , [`messageActionTopicCreate`](../../constructor/messageActionTopicCreate/README.md) , [`messageActionTopicEdit`](../../constructor/messageActionTopicEdit/README.md) , [`messages.forumTopics`](../../constructor/messages.forumTopics/README.md) , [`messages.sponsoredMessagesEmpty`](../../constructor/messages.sponsoredMessagesEmpty/README.md) , [`notifyForumTopic`](../../constructor/notifyForumTopic/README.md) , [`null`](../../constructor/null/README.md) , [`username`](../../constructor/username/README.md)
 
 ### Changed 12
 
@@ -142,20 +127,8 @@ Compared with layer 147
 
 [`channel`](../../constructor/channel/README.md) , [`channelAdminLogEventsFilter`](../../constructor/channelAdminLogEventsFilter/README.md) , [`chatAdminRights`](../../constructor/chatAdminRights/README.md) , [`chatBannedRights`](../../constructor/chatBannedRights/README.md) , [`messageReplyHeader`](../../constructor/messageReplyHeader/README.md) , [`messages.sponsoredMessages`](../../constructor/messages.sponsoredMessages/README.md) , [`sponsoredMessage`](../../constructor/sponsoredMessage/README.md) , [`updateChannelReadMessagesContents`](../../constructor/updateChannelReadMessagesContents/README.md) , [`updateDraftMessage`](../../constructor/updateDraftMessage/README.md) , [`updateMessageReactions`](../../constructor/updateMessageReactions/README.md) , [`updateUserName`](../../constructor/updateUserName/README.md) , [`user`](../../constructor/user/README.md)
 
-### Removed 3
+## Types `+4`
 
-```diff
-- gzip_packed#3072cfa1 packed_data:string = GzipPacked;
-- inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;
-- inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;
-```
+### Added 4
 
-## Types `+6 -1`
-
-### Added 6
-
-[`DestroySessionRes`](../../type/DestroySessionRes/README.md) , [`ForumTopic`](../../type/ForumTopic/README.md) , [`HttpWait`](../../type/HttpWait/README.md) , [`messages.ForumTopics`](../../type/messages.ForumTopics/README.md) , [`Null`](../../type/Null/README.md) , [`Username`](../../type/Username/README.md)
-
-### Removed 1
-
-`GzipPacked`
+[`ForumTopic`](../../type/ForumTopic/README.md) , [`messages.ForumTopics`](../../type/messages.ForumTopics/README.md) , [`Null`](../../type/Null/README.md) , [`Username`](../../type/Username/README.md)

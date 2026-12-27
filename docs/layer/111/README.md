@@ -11,43 +11,33 @@ Compared with layer 110
 * Next : [Layer 112](../../layer/112/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/111/](https://tl.liveproto.dev/layer/111/)
 
-## Methods `+7 -1`
+## Methods `+6`
 
-### Added 7
+### Added 6
 
 ```diff
 + messages.getDialogFilters#f19ed96d = Vector<DialogFilter>;
 + messages.getSuggestedDialogFilters#a29cd42c = Vector<DialogFilterSuggested>;
 + messages.updateDialogFilter#1ad4a04a flags:# id:int filter:flags.0?DialogFilter = Bool;
 + messages.updateDialogFiltersOrder#c563c1e4 order:Vector<int> = Bool;
-+ req_pq#60469778 nonce:int128 = ResPQ;
 + stats.getBroadcastStats#ab42441a flags:# dark:flags.0?true channel:InputChannel = stats.BroadcastStats;
 + stats.loadAsyncGraph#621d5fa0 flags:# token:string x:flags.0?long = StatsGraph;
 ```
 
-[`messages.getDialogFilters`](../../method/messages.getDialogFilters/README.md) , [`messages.getSuggestedDialogFilters`](../../method/messages.getSuggestedDialogFilters/README.md) , [`messages.updateDialogFilter`](../../method/messages.updateDialogFilter/README.md) , [`messages.updateDialogFiltersOrder`](../../method/messages.updateDialogFiltersOrder/README.md) , [`req_pq`](../../method/req_pq/README.md) , [`stats.getBroadcastStats`](../../method/stats.getBroadcastStats/README.md) , [`stats.loadAsyncGraph`](../../method/stats.loadAsyncGraph/README.md)
+[`messages.getDialogFilters`](../../method/messages.getDialogFilters/README.md) , [`messages.getSuggestedDialogFilters`](../../method/messages.getSuggestedDialogFilters/README.md) , [`messages.updateDialogFilter`](../../method/messages.updateDialogFilter/README.md) , [`messages.updateDialogFiltersOrder`](../../method/messages.updateDialogFiltersOrder/README.md) , [`stats.getBroadcastStats`](../../method/stats.getBroadcastStats/README.md) , [`stats.loadAsyncGraph`](../../method/stats.loadAsyncGraph/README.md)
 
-### Removed 1
+## Constructors `+17 ~4`
 
-```diff
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
-```
-
-## Constructors `+20 ~4 -1`
-
-### Added 20
+### Added 17
 
 ```diff
 + dialogFilter#7438f7e8 flags:# contacts:flags.0?true non_contacts:flags.1?true groups:flags.2?true broadcasts:flags.3?true bots:flags.4?true exclude_muted:flags.11?true exclude_read:flags.12?true exclude_archived:flags.13?true id:int title:string emoticon:flags.25?string pinned_peers:Vector<InputPeer> include_peers:Vector<InputPeer> exclude_peers:Vector<InputPeer> = DialogFilter;
 + dialogFilterSuggested#77744d4a filter:DialogFilter description:string = DialogFilterSuggested;
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 + inputMediaDice#aeffa807 = InputMedia;
 + inputStickerSetDice#79e21a53 = InputStickerSet;
 + messageInteractionCounters#ad4fc9bd msg_id:int views:int forwards:int = MessageInteractionCounters;
 + messageMediaDice#638fe46b value:int = MessageMedia;
 + null#56730bcc = Null;
-+ p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;
-+ p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;
 + stats.broadcastStats#bdf78394 period:StatsDateRangeDays followers:StatsAbsValueAndPrev views_per_post:StatsAbsValueAndPrev shares_per_post:StatsAbsValueAndPrev enabled_notifications:StatsPercentValue growth_graph:StatsGraph followers_graph:StatsGraph mute_graph:StatsGraph top_hours_graph:StatsGraph interactions_graph:StatsGraph iv_interactions_graph:StatsGraph views_by_source_graph:StatsGraph new_followers_by_source_graph:StatsGraph languages_graph:StatsGraph recent_message_interactions:Vector<MessageInteractionCounters> = stats.BroadcastStats;
 + statsAbsValueAndPrev#cb43acde current:double previous:double = StatsAbsValueAndPrev;
 + statsDateRangeDays#b637edaf min_date:int max_date:int = StatsDateRangeDays;
@@ -60,7 +50,7 @@ Compared with layer 110
 + updateDialogFilters#3504914f = Update;
 ```
 
-[`dialogFilter`](../../constructor/dialogFilter/README.md) , [`dialogFilterSuggested`](../../constructor/dialogFilterSuggested/README.md) , [`http_wait`](../../constructor/http_wait/README.md) , [`inputMediaDice`](../../constructor/inputMediaDice/README.md) , [`inputStickerSetDice`](../../constructor/inputStickerSetDice/README.md) , [`messageMediaDice`](../../constructor/messageMediaDice/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md) , [`stats.broadcastStats`](../../constructor/stats.broadcastStats/README.md) , [`statsAbsValueAndPrev`](../../constructor/statsAbsValueAndPrev/README.md) , [`statsDateRangeDays`](../../constructor/statsDateRangeDays/README.md) , [`statsGraph`](../../constructor/statsGraph/README.md) , [`statsGraphAsync`](../../constructor/statsGraphAsync/README.md) , [`statsGraphError`](../../constructor/statsGraphError/README.md) , [`statsPercentValue`](../../constructor/statsPercentValue/README.md) , [`updateDialogFilter`](../../constructor/updateDialogFilter/README.md) , [`updateDialogFilterOrder`](../../constructor/updateDialogFilterOrder/README.md) , [`updateDialogFilters`](../../constructor/updateDialogFilters/README.md)
+[`dialogFilter`](../../constructor/dialogFilter/README.md) , [`dialogFilterSuggested`](../../constructor/dialogFilterSuggested/README.md) , [`inputMediaDice`](../../constructor/inputMediaDice/README.md) , [`inputStickerSetDice`](../../constructor/inputStickerSetDice/README.md) , [`messageMediaDice`](../../constructor/messageMediaDice/README.md) , [`null`](../../constructor/null/README.md) , [`stats.broadcastStats`](../../constructor/stats.broadcastStats/README.md) , [`statsAbsValueAndPrev`](../../constructor/statsAbsValueAndPrev/README.md) , [`statsDateRangeDays`](../../constructor/statsDateRangeDays/README.md) , [`statsGraph`](../../constructor/statsGraph/README.md) , [`statsGraphAsync`](../../constructor/statsGraphAsync/README.md) , [`statsGraphError`](../../constructor/statsGraphError/README.md) , [`statsPercentValue`](../../constructor/statsPercentValue/README.md) , [`updateDialogFilter`](../../constructor/updateDialogFilter/README.md) , [`updateDialogFilterOrder`](../../constructor/updateDialogFilterOrder/README.md) , [`updateDialogFilters`](../../constructor/updateDialogFilters/README.md)
 
 ### Changed 4
 
@@ -77,20 +67,10 @@ Compared with layer 110
 
 [`channelFull`](../../constructor/channelFull/README.md) , [`page`](../../constructor/page/README.md) , [`phoneCallProtocol`](../../constructor/phoneCallProtocol/README.md) , [`webPageNotModified`](../../constructor/webPageNotModified/README.md)
 
-### Removed 1
+## Types `+9`
 
-```diff
-- gzip_packed#3072cfa1 packed_data:string = GzipPacked;
-```
-
-## Types `+10 -1`
-
-### Added 10
+### Added 9
 
 `MessageInteractionCounters`
 
-[`DialogFilter`](../../type/DialogFilter/README.md) , [`DialogFilterSuggested`](../../type/DialogFilterSuggested/README.md) , [`HttpWait`](../../type/HttpWait/README.md) , [`Null`](../../type/Null/README.md) , [`stats.BroadcastStats`](../../type/stats.BroadcastStats/README.md) , [`StatsAbsValueAndPrev`](../../type/StatsAbsValueAndPrev/README.md) , [`StatsDateRangeDays`](../../type/StatsDateRangeDays/README.md) , [`StatsGraph`](../../type/StatsGraph/README.md) , [`StatsPercentValue`](../../type/StatsPercentValue/README.md)
-
-### Removed 1
-
-`GzipPacked`
+[`DialogFilter`](../../type/DialogFilter/README.md) , [`DialogFilterSuggested`](../../type/DialogFilterSuggested/README.md) , [`Null`](../../type/Null/README.md) , [`stats.BroadcastStats`](../../type/stats.BroadcastStats/README.md) , [`StatsAbsValueAndPrev`](../../type/StatsAbsValueAndPrev/README.md) , [`StatsDateRangeDays`](../../type/StatsDateRangeDays/README.md) , [`StatsGraph`](../../type/StatsGraph/README.md) , [`StatsPercentValue`](../../type/StatsPercentValue/README.md)

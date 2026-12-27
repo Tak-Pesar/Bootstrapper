@@ -31,5 +31,3 @@ bind_auth_key_inner#75a3f765 nonce:long temp_auth_key_id:long perm_auth_key_id:l
 ## Layer history
 
 * [Layer 107](../../layer/107/README.md) : Added
-* [Layer 102](../../layer/102/README.md) : Removed
-* [Layer 101](../../layer/101/README.md) : Added

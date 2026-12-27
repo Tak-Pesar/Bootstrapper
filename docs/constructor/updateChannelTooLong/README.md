@@ -34,6 +34,7 @@ Other constructors of this type : [`updateNewMessage`](../../constructor/updateN
 
 ## Layer history
 
+* [Layer 238](../../layer/238/README.md) : Changed
 * [Layer 234](../../layer/234/README.md) : Changed
 * [Layer 133](../../layer/133/README.md) : Changed
 * [Layer 49](../../layer/49/README.md) : Changed

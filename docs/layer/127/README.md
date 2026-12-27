@@ -11,12 +11,11 @@ Compared with layer 126
 * Next : [Layer 128](../../layer/128/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/127/](https://tl.liveproto.dev/layer/127/)
 
-## Methods `+4 ~5 -1`
+## Methods `+3 ~5`
 
-### Added 4
+### Added 3
 
 ```diff
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 + phone.saveDefaultGroupCallJoinAs#575e1f8c peer:InputPeer join_as:InputPeer = Bool;
 + phone.startScheduledGroupCall#5680e342 call:InputGroupCall = Updates;
 + phone.toggleGroupCallStartSubscription#219c34e6 call:InputGroupCall subscribed:Bool = Updates;
@@ -41,21 +40,12 @@ Compared with layer 126
 
 [`payments.getPaymentForm`](../../method/payments.getPaymentForm/README.md) , [`payments.getPaymentReceipt`](../../method/payments.getPaymentReceipt/README.md) , [`payments.sendPaymentForm`](../../method/payments.sendPaymentForm/README.md) , [`payments.validateRequestedInfo`](../../method/payments.validateRequestedInfo/README.md) , [`phone.createGroupCall`](../../method/phone.createGroupCall/README.md)
 
-### Removed 1
+## Constructors `+3 ~9 -1`
 
-```diff
-- req_pq#60469778 nonce:int128 = ResPQ;
-```
-
-[`req_pq`](../../method/req_pq/README.md)
-
-## Constructors `+4 ~9 -4`
-
-### Added 4
+### Added 3
 
 ```diff
 + botInlineMessageMediaInvoice#354a9b09 flags:# shipping_address_requested:flags.1?true test:flags.3?true title:string description:string photo:flags.0?WebDocument currency:string total_amount:long reply_markup:flags.2?ReplyMarkup = BotInlineMessage;
-+ gzip_packed#3072cfa1 packed_data:string = GzipPacked;
 + inputBotInlineMessageMediaInvoice#d7e78225 flags:# title:string description:string photo:flags.0?InputWebDocument invoice:Invoice payload:bytes provider:string provider_data:DataJSON reply_markup:flags.2?ReplyMarkup = InputBotInlineMessage;
 + messageActionGroupCallScheduled#b3a07661 call:InputGroupCall schedule_date:int = MessageAction;
 ```
@@ -87,23 +77,16 @@ Compared with layer 126
 
 [`chatPhoto`](../../constructor/chatPhoto/README.md) , [`groupCall`](../../constructor/groupCall/README.md) , [`groupCallParticipant`](../../constructor/groupCallParticipant/README.md) , [`inputMediaInvoice`](../../constructor/inputMediaInvoice/README.md) , [`invoice`](../../constructor/invoice/README.md) , [`payments.paymentForm`](../../constructor/payments.paymentForm/README.md) , [`payments.paymentReceipt`](../../constructor/payments.paymentReceipt/README.md) , [`stickerSet`](../../constructor/stickerSet/README.md) , [`userProfilePhoto`](../../constructor/userProfilePhoto/README.md)
 
-### Removed 4
+### Removed 1
 
 ```diff
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 - null#56730bcc = Null;
-- p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;
-- p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;
 ```
 
-[`http_wait`](../../constructor/http_wait/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md)
+[`null`](../../constructor/null/README.md)
 
-## Types `+1 -2`
+## Types `-1`
 
-### Added 1
+### Removed 1
 
-`GzipPacked`
-
-### Removed 2
-
-[`HttpWait`](../../type/HttpWait/README.md) , [`Null`](../../type/Null/README.md)
+[`Null`](../../type/Null/README.md)

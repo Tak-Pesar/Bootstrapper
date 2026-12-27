@@ -11,32 +11,11 @@ Compared with layer 146
 * Next : [Layer 148](../../layer/148/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/147/](https://tl.liveproto.dev/layer/147/)
 
-## Methods `+1 -3`
+## Constructors `+1 ~2 -1`
 
 ### Added 1
 
 ```diff
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
-```
-
-### Removed 3
-
-```diff
-- destroy_session#e7512126 session_id:long = DestroySessionRes;
-- ping#7abe77ec ping_id:long = Pong;
-- req_pq#60469778 nonce:int128 = ResPQ;
-```
-
-[`destroy_session`](../../method/destroy_session/README.md) , [`ping`](../../method/ping/README.md) , [`req_pq`](../../method/req_pq/README.md)
-
-## Constructors `+4 ~2 -7`
-
-### Added 4
-
-```diff
-+ gzip_packed#3072cfa1 packed_data:string = GzipPacked;
-+ inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;
-+ inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;
 + stickerKeyword#fcfeb29c document_id:long keyword:Vector<string> = StickerKeyword;
 ```
 
@@ -53,28 +32,20 @@ Compared with layer 146
 
 [`messages.stickerSet`](../../constructor/messages.stickerSet/README.md) , [`stickerSetFullCovered`](../../constructor/stickerSetFullCovered/README.md)
 
-### Removed 7
+### Removed 1
 
 ```diff
-- destroy_session_none#62d350c9 session_id:long = DestroySessionRes;
-- destroy_session_ok#e22045fc session_id:long = DestroySessionRes;
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 - null#56730bcc = Null;
-- p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;
-- p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;
-- server_DH_params_fail#79cb045d nonce:int128 server_nonce:int128 new_nonce_hash:int128 = Server_DH_Params;
 ```
 
-[`destroy_session_none`](../../constructor/destroy_session_none/README.md) , [`destroy_session_ok`](../../constructor/destroy_session_ok/README.md) , [`http_wait`](../../constructor/http_wait/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md) , [`server_DH_params_fail`](../../constructor/server_DH_params_fail/README.md)
+[`null`](../../constructor/null/README.md)
 
-## Types `+2 -3`
+## Types `+1 -1`
 
-### Added 2
-
-`GzipPacked`
+### Added 1
 
 [`StickerKeyword`](../../type/StickerKeyword/README.md)
 
-### Removed 3
+### Removed 1
 
-[`DestroySessionRes`](../../type/DestroySessionRes/README.md) , [`HttpWait`](../../type/HttpWait/README.md) , [`Null`](../../type/Null/README.md)
+[`Null`](../../type/Null/README.md)

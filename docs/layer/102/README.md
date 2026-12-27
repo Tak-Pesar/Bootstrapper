@@ -11,7 +11,7 @@ Compared with layer 101
 * Next : [Layer 103](../../layer/103/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/102/](https://tl.liveproto.dev/layer/102/)
 
-## Methods `+8 ~4 -5`
+## Methods `+8 ~4 -4`
 
 ### Added 8
 
@@ -43,17 +43,16 @@ Compared with layer 101
 
 [`channels.createChannel`](../../method/channels.createChannel/README.md) , [`channels.getAdminedPublicChannels`](../../method/channels.getAdminedPublicChannels/README.md) , [`contacts.deleteContacts`](../../method/contacts.deleteContacts/README.md) , [`messages.searchGlobal`](../../method/messages.searchGlobal/README.md)
 
-### Removed 5
+### Removed 4
 
 ```diff
 - contacts.deleteContact#8e953744 id:InputUser = contacts.Link;
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 - messages.hideReportSpam#a8f1709b peer:InputPeer = Bool;
 - wallet.getKeySecretSalt#b57f346 revoke:Bool = wallet.KeySecretSalt;
 - wallet.sendLiteRequest#e2c9d33e body:bytes = wallet.LiteResponse;
 ```
 
-## Constructors `+12 ~5 -9`
+## Constructors `+12 ~5 -7`
 
 ### Added 12
 
@@ -91,24 +90,19 @@ Compared with layer 101
 
 [`channelFull`](../../constructor/channelFull/README.md) , [`help.appUpdate`](../../constructor/help.appUpdate/README.md) , [`message`](../../constructor/message/README.md) , [`peerSettings`](../../constructor/peerSettings/README.md) , [`userFull`](../../constructor/userFull/README.md)
 
-### Removed 9
+### Removed 7
 
 ```diff
-- bind_auth_key_inner#75a3f765 nonce:long temp_auth_key_id:long perm_auth_key_id:long temp_session_id:long expires_at:int
-= BindAuthKeyInner;
 - contactLinkContact#d502c2d0 = ContactLink;
 - contactLinkNone#feedd3ad = ContactLink;
 - contactLinkUnknown#5f4f9247 = ContactLink;
 - contacts.link#3ace484c my_link:ContactLink foreign_link:ContactLink user:User = contacts.Link;
-- gzip_packed#3072cfa1 packed_data:string = GzipPacked;
 - updateContactLink#9d2e67c5 user_id:int my_link:ContactLink foreign_link:ContactLink = Update;
 - wallet.liteResponse#764386d7 response:bytes = wallet.LiteResponse;
 - wallet.secretSalt#dd484d64 salt:bytes = wallet.KeySecretSalt;
 ```
 
-[`bind_auth_key_inner`](../../constructor/bind_auth_key_inner/README.md)
-
-## Types `+5 -6`
+## Types `+5 -4`
 
 ### Added 5
 
@@ -116,8 +110,6 @@ Compared with layer 101
 
 [`ChannelLocation`](../../type/ChannelLocation/README.md) , [`HttpWait`](../../type/HttpWait/README.md) , [`Null`](../../type/Null/README.md) , [`PeerLocated`](../../type/PeerLocated/README.md)
 
-### Removed 6
+### Removed 4
 
-`ContactLink` , `contacts.Link` , `GzipPacked` , `wallet.KeySecretSalt` , `wallet.LiteResponse`
-
-[`BindAuthKeyInner`](../../type/BindAuthKeyInner/README.md)
+`ContactLink` , `contacts.Link` , `wallet.KeySecretSalt` , `wallet.LiteResponse`

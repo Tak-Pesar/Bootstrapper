@@ -11,15 +11,7 @@ Compared with layer 127
 * Next : [Layer 129](../../layer/129/README.md)
 * LiveProto TL : [tl.liveproto.dev/layer/128/](https://tl.liveproto.dev/layer/128/)
 
-## Methods `+1 ~2 -1`
-
-### Added 1
-
-```diff
-+ req_pq#60469778 nonce:int128 = ResPQ;
-```
-
-[`req_pq`](../../method/req_pq/README.md)
+## Methods `~2`
 
 ### Changed 2
 
@@ -32,24 +24,15 @@ Compared with layer 127
 
 [`phone.editGroupCallParticipant`](../../method/phone.editGroupCallParticipant/README.md) , [`phone.joinGroupCall`](../../method/phone.joinGroupCall/README.md)
 
-### Removed 1
+## Constructors `+1 ~9 -1`
+
+### Added 1
 
 ```diff
-- http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
-```
-
-## Constructors `+4 ~9 -2`
-
-### Added 4
-
-```diff
-+ http_wait#9299359f max_delay:int wait_after:int max_wait:int = HttpWait;
 + null#56730bcc = Null;
-+ p_q_inner_data#83c95aec pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 = P_Q_inner_data;
-+ p_q_inner_data_temp#3c6a84d4 pq:string p:string q:string nonce:int128 server_nonce:int128 new_nonce:int256 expires_in:int = P_Q_inner_data;
 ```
 
-[`http_wait`](../../constructor/http_wait/README.md) , [`null`](../../constructor/null/README.md) , [`p_q_inner_data`](../../constructor/p_q_inner_data/README.md) , [`p_q_inner_data_temp`](../../constructor/p_q_inner_data_temp/README.md)
+[`null`](../../constructor/null/README.md)
 
 ### Changed 9
 
@@ -76,19 +59,18 @@ Compared with layer 127
 
 [`chatPhoto`](../../constructor/chatPhoto/README.md) , [`groupCallParticipant`](../../constructor/groupCallParticipant/README.md) , [`inputPeerPhotoFileLocation`](../../constructor/inputPeerPhotoFileLocation/README.md) , [`inputStickerSetThumb`](../../constructor/inputStickerSetThumb/README.md) , [`photoCachedSize`](../../constructor/photoCachedSize/README.md) , [`photoSize`](../../constructor/photoSize/README.md) , [`photoSizeProgressive`](../../constructor/photoSizeProgressive/README.md) , [`userProfilePhoto`](../../constructor/userProfilePhoto/README.md) , [`videoSize`](../../constructor/videoSize/README.md)
 
-### Removed 2
+### Removed 1
 
 ```diff
 - fileLocationToBeDeprecated#bc7fc6cd volume_id:long local_id:int = FileLocation;
-- gzip_packed#3072cfa1 packed_data:string = GzipPacked;
 ```
 
-## Types `+2 -2`
+## Types `+1 -1`
 
-### Added 2
+### Added 1
 
-[`HttpWait`](../../type/HttpWait/README.md) , [`Null`](../../type/Null/README.md)
+[`Null`](../../type/Null/README.md)
 
-### Removed 2
+### Removed 1
 
-`FileLocation` , `GzipPacked`
+`FileLocation`
