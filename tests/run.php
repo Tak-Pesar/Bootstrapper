@@ -21,6 +21,8 @@ endif;
 
 require current($autoload);
 
+putenv('TLAUTOLOAD='.current($autoload));
+
 require __DIR__.DIRECTORY_SEPARATOR.'Support.php';
 
 foreach(glob(__DIR__.DIRECTORY_SEPARATOR.'*Test.php') as $file):
