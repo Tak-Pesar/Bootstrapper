@@ -1,0 +1,27 @@
+{
+	"layer": 80,
+	"revision": 1,
+	"repository": "telegramdesktop/tdesktop",
+	"branch": "dev",
+	"commit": "ab5f35e9529ef7bdb517bbb81b23bf0446b5795e",
+	"date": "2018-06-03T23:16:38+03:00",
+	"imported": "2026-12-27T03:07:31+00:00",
+	"evidence": {
+		"path": "Telegram/Resources/scheme.tl",
+		"commit": "ab5f35e9529ef7bdb517bbb81b23bf0446b5795e",
+		"url": "https://raw.githubusercontent.com/telegramdesktop/tdesktop/ab5f35e9529ef7bdb517bbb81b23bf0446b5795e/Telegram/Resources/scheme.tl",
+		"match": "// LAYER 80"
+	},
+	"files": [
+		{
+			"name": "scheme.tl",
+			"path": "Telegram/Resources/scheme.tl",
+			"commit": "ab5f35e9529ef7bdb517bbb81b23bf0446b5795e",
+			"date": "2018-06-03T23:16:38+03:00",
+			"url": "https://raw.githubusercontent.com/telegramdesktop/tdesktop/ab5f35e9529ef7bdb517bbb81b23bf0446b5795e/Telegram/Resources/scheme.tl",
+			"blob": "0f79d52056b1e686842d0a18d4db6da3a034a02f",
+			"sha256": "81ba7384da541716d2fa8921a7fc5864b81a1600389d7f507fd3514331333ff4",
+			"size": 91452
+		}
+	]
+}

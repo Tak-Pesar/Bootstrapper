@@ -1,0 +1,2448 @@
+{
+	"version": 1,
+	"latest": 237,
+	"count": 207,
+	"missing": [
+		1,
+		2,
+		3,
+		4,
+		5,
+		6,
+		7,
+		8,
+		9,
+		10,
+		11,
+		12,
+		13,
+		16,
+		17,
+		21,
+		23,
+		24,
+		26,
+		30,
+		35,
+		39,
+		60,
+		63,
+		64,
+		69,
+		94,
+		141,
+		153,
+		157
+	],
+	"layers": [
+		{
+			"layer": 14,
+			"revision": 1,
+			"path": "schemas/layers/14",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "4221fe666f13f1d83c27c5f64e83d9bc8b3cfb51",
+			"date": "2014-05-30T12:53:19+04:00",
+			"files": {
+				"scheme.tl": "2ab68d545993c126185f0fa00ab5f409740384eb6aaa1ab7286c4411ce64fd30"
+			}
+		},
+		{
+			"layer": 15,
+			"revision": 1,
+			"path": "schemas/layers/15",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "29d6bf46c8578ac5dfbd379348d63cf010ec1921",
+			"date": "2014-07-04T15:12:54+04:00",
+			"files": {
+				"scheme.tl": "c2cd3f5f1fbc58a468de77157225ec08a1f22567f2bf55e14be9e6501b1458db"
+			}
+		},
+		{
+			"layer": 18,
+			"revision": 1,
+			"path": "schemas/layers/18",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "30ae07308075d119b21060697231f99cbef8f89c",
+			"date": "2014-10-22T22:39:03+04:00",
+			"files": {
+				"scheme.tl": "dd77b29b71dfbfdf914d1976386df1ea5ccf0c5160067fcb46f1486c79707b19"
+			}
+		},
+		{
+			"layer": 19,
+			"revision": 1,
+			"path": "schemas/layers/19",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "868b9843b03c5eaa1b93c5a32f4a38ca93649d95",
+			"date": "2014-11-15T02:23:35+03:00",
+			"files": {
+				"scheme.tl": "c66bdfa51037061087fa269785c0b770bf7587b4b92a9313a31ab28827fbf5c1"
+			}
+		},
+		{
+			"layer": 20,
+			"revision": 1,
+			"path": "schemas/layers/20",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "27de201bda4457860fd922f4213c7b340bad05c4",
+			"date": "2014-12-03T16:10:32+03:00",
+			"files": {
+				"scheme.tl": "2c586ce51d56e8727ba421d2d6e56a47624a10ab259aaddb046860d36fd06e50"
+			}
+		},
+		{
+			"layer": 22,
+			"revision": 1,
+			"path": "schemas/layers/22",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "091bba0fc57d565538e474fcd10da043431d07fc",
+			"date": "2015-01-02T17:55:24+03:00",
+			"files": {
+				"scheme.tl": "15cc9312de9430138349e5375a9ab0892d009b8a0ab12af28dc06797474fc3e7"
+			}
+		},
+		{
+			"layer": 25,
+			"revision": 1,
+			"path": "schemas/layers/25",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "1f7e39e184e0df2097bd42f772c4f58343c57980",
+			"date": "2015-03-19T12:18:19+03:00",
+			"files": {
+				"scheme.tl": "9d23a9754ce91e74ad8aba1f247b8159470803ed13fea47ce95c0dd8d50d1ac7"
+			}
+		},
+		{
+			"layer": 27,
+			"revision": 1,
+			"path": "schemas/layers/27",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "9ede565a005311f54f77eb1c63d72aa03527d22a",
+			"date": "2015-04-07T01:15:29+03:00",
+			"files": {
+				"scheme.tl": "cc56aa394c60d1ed7834fe493338a2af0b72fcdd83c61f9c07200c67d073f038"
+			}
+		},
+		{
+			"layer": 28,
+			"revision": 1,
+			"path": "schemas/layers/28",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "fb32c5bcd1d70f90529b5b22ea6bbcdc2ae83a30",
+			"date": "2015-04-30T16:53:36+03:00",
+			"files": {
+				"scheme.tl": "c950cebffb73cfd6d169eff8ba60209dc5c1027c32423f1d5b416d1ebdc817bb"
+			}
+		},
+		{
+			"layer": 29,
+			"revision": 1,
+			"path": "schemas/layers/29",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "cfb0de69f0c0a57b29b56a48f92bad672576b948",
+			"date": "2015-05-11T15:44:27+03:00",
+			"files": {
+				"scheme.tl": "3fb19ceead25e5c447e0dd6b7cb2afe268df6e4c8b8f7686c690429276a5f740"
+			}
+		},
+		{
+			"layer": 31,
+			"revision": 1,
+			"path": "schemas/layers/31",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "607169cbda9fbe6f2c79413309306ee88854c6f1",
+			"date": "2015-06-22T11:51:39+03:00",
+			"files": {
+				"scheme.tl": "a3646b48502f4f7edfb90247f32703c311e112a132afaa163f166cf816545a13"
+			}
+		},
+		{
+			"layer": 32,
+			"revision": 1,
+			"path": "schemas/layers/32",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "405dfbebaeb635470941e90d46ded9a13a6388ff",
+			"date": "2015-06-28T15:37:10+03:00",
+			"files": {
+				"scheme.tl": "62ff5d55a36f22363667c6e9c5c6dc88a50e2d7cb5fb4e3babfcadca15ff0f01"
+			}
+		},
+		{
+			"layer": 33,
+			"revision": 1,
+			"path": "schemas/layers/33",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "8511181508d19eab5aea77c88d6f28670f68b482",
+			"date": "2015-08-12T21:01:32+03:00",
+			"files": {
+				"scheme.tl": "9e9944f86c0eff0cf997514921c2b5f2a059dc93537eff98ac204e86ad2a4076"
+			}
+		},
+		{
+			"layer": 34,
+			"revision": 1,
+			"path": "schemas/layers/34",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a95822b2eceaa2818d231c8c47e6badc86403dad",
+			"date": "2015-08-14T18:47:56+03:00",
+			"files": {
+				"scheme.tl": "42d7ab9fb41e4d58d3600a058d81b3be6822ebca1af6766b09133ef5121cf554"
+			}
+		},
+		{
+			"layer": 36,
+			"revision": 1,
+			"path": "schemas/layers/36",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "84436a34b02a0c9453a86d2b4fc5f81f77b27dc6",
+			"date": "2015-08-30T17:57:21+03:00",
+			"files": {
+				"scheme.tl": "6e72a053e5b8c26e1dab2626a42825f52a40129c207080f4c3bcaeb0d873ba76"
+			}
+		},
+		{
+			"layer": 37,
+			"revision": 1,
+			"path": "schemas/layers/37",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "7bc27ba0bf20a7430b77f41155b88d1d3da76317",
+			"date": "2015-09-10T13:30:59+03:00",
+			"files": {
+				"scheme.tl": "ea54f9e63509c6c7c5d057fe2fbc5f06c53899bd7dbddf54986cd4e6e57cb575"
+			}
+		},
+		{
+			"layer": 38,
+			"revision": 1,
+			"path": "schemas/layers/38",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "72d0271e4d0a6b8243d0bd7f46085ec1c8bb8700",
+			"date": "2015-09-21T23:57:42+03:00",
+			"files": {
+				"scheme.tl": "348f2311959e62e4b9441c2bedb2f5eb7bdcf9e530f04e338320d21db2a0bfe7"
+			}
+		},
+		{
+			"layer": 40,
+			"revision": 1,
+			"path": "schemas/layers/40",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "69f6a1ee79bbd4582c58e5d288d5b5e65da7c11b",
+			"date": "2015-10-29T15:10:49-04:00",
+			"files": {
+				"scheme.tl": "7bde4323fea23122794abb158e2b7cc5b5fe7d082a4abbdc0429964992aac130"
+			}
+		},
+		{
+			"layer": 41,
+			"revision": 1,
+			"path": "schemas/layers/41",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "497602f47ef0ba1878b824fd8c5cbebddcd2765f",
+			"date": "2015-11-13T18:14:33+03:00",
+			"files": {
+				"scheme.tl": "e59f120ae2747f8b305daffe1357a2521419bdb8f6d9ddaef0a868c0a7b87294"
+			}
+		},
+		{
+			"layer": 42,
+			"revision": 1,
+			"path": "schemas/layers/42",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "583c0e590459f78508cfc2f793f3db03b80a215b",
+			"date": "2015-11-19T14:28:17+03:00",
+			"files": {
+				"scheme.tl": "1c8907712de87ab878631e4bee21371ef0808995548b8d7e52d51403c9b8d90e"
+			}
+		},
+		{
+			"layer": 43,
+			"revision": 1,
+			"path": "schemas/layers/43",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ed3601f8839077635cf55d1681706b27056edf1c",
+			"date": "2015-12-02T20:17:53+03:00",
+			"files": {
+				"scheme.tl": "07bc3a524a142950c46c9d2837543124097a114534ecd3e690b8704dd8daedf5"
+			}
+		},
+		{
+			"layer": 44,
+			"revision": 1,
+			"path": "schemas/layers/44",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "b23cd9fc11ed93d344b85a02960b2ac658244f1e",
+			"date": "2015-12-28T02:45:02+03:00",
+			"files": {
+				"scheme.tl": "1a6aee0cf42e0e1d770c228362d32f8149d99e830623ae50977278e3e67bd072"
+			}
+		},
+		{
+			"layer": 45,
+			"revision": 1,
+			"path": "schemas/layers/45",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "82fb3f590f8e327fef9a452a2caffdaa7ad31a12",
+			"date": "2016-01-01T02:34:56+08:00",
+			"files": {
+				"scheme.tl": "971cb852135536dadcf8cd9d04055c9780aa4bc7b3fed4e305d02eb923addf95"
+			}
+		},
+		{
+			"layer": 46,
+			"revision": 1,
+			"path": "schemas/layers/46",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "189d0e8de383a22fbc4e397d87b8ff944a6e3dfb",
+			"date": "2016-02-12T19:35:06+03:00",
+			"files": {
+				"scheme.tl": "8ac4701db67d19c292ecf8d40597c54f659adb9c1b594de13b813491fe895d23"
+			}
+		},
+		{
+			"layer": 47,
+			"revision": 1,
+			"path": "schemas/layers/47",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "3579276b49267cc5d012198a112954b93623c3af",
+			"date": "2016-02-12T21:18:32+03:00",
+			"files": {
+				"scheme.tl": "2202ffa7c735f532898c0faf4443365ca382b3538f26d636d8abbbee73c2bd15"
+			}
+		},
+		{
+			"layer": 48,
+			"revision": 1,
+			"path": "schemas/layers/48",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "2a0a3b5cbb4562ba2338fc0ab587d99a6d409b95",
+			"date": "2016-02-22T14:15:24+03:00",
+			"files": {
+				"scheme.tl": "dd2f21bb4095631ab4c9e3364c84d54bd1d64e409391a382e9f53c0d7fb42a81"
+			}
+		},
+		{
+			"layer": 49,
+			"revision": 1,
+			"path": "schemas/layers/49",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5cab9569c3fa1a8f3459679fc325fe9434e908c5",
+			"date": "2016-03-11T15:20:58+03:00",
+			"files": {
+				"scheme.tl": "6aa620ab8693df7147475fd2696a1f4e0464dce24e5d3357dcee641eb223cd33"
+			}
+		},
+		{
+			"layer": 50,
+			"revision": 1,
+			"path": "schemas/layers/50",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "3a8824a9a66dfb6866ad899d315940e6682572d2",
+			"date": "2016-03-14T19:59:18+03:00",
+			"files": {
+				"scheme.tl": "16b6a2e8eae8e2a6f0926987fda9718c4192adef0aadd01a85b7c4c21faf9d58"
+			}
+		},
+		{
+			"layer": 51,
+			"revision": 1,
+			"path": "schemas/layers/51",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ff839bd97872117a6daffc2005a94f51e325f274",
+			"date": "2016-04-08T21:25:20+04:00",
+			"files": {
+				"scheme.tl": "058afb113ee2216c139e07c633d9c72c36a9bd1284c260d114dd618435339bc4"
+			}
+		},
+		{
+			"layer": 52,
+			"revision": 1,
+			"path": "schemas/layers/52",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "af248a6714a112985f5c421401ccd1970815777f",
+			"date": "2016-04-29T15:00:48+03:00",
+			"files": {
+				"scheme.tl": "920aded827dc5d3cd3847eb71dac9334aa336599a48f83b6e270272ee74a055c"
+			}
+		},
+		{
+			"layer": 53,
+			"revision": 1,
+			"path": "schemas/layers/53",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "38c291553366b9ed1bf5cec52a2cc1bdd4b2608b",
+			"date": "2016-06-14T19:26:41+03:00",
+			"files": {
+				"scheme.tl": "5a9a9a04956fbebaee1bf647541b39cb9566219f5c492c6856cacc1c03e3e148"
+			}
+		},
+		{
+			"layer": 54,
+			"revision": 1,
+			"path": "schemas/layers/54",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5df54371b5d847bf302bdb4eca70ab7be8bea5b3",
+			"date": "2016-07-28T20:01:08+03:00",
+			"files": {
+				"scheme.tl": "8114e1bc1a7042a4d53d6b6553d2dc2688f3f9e89bf5e0ab772a3d4999f394ad"
+			}
+		},
+		{
+			"layer": 55,
+			"revision": 1,
+			"path": "schemas/layers/55",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "b0fdddfcf410b4ba8150b77a5314f5b566e3b5bc",
+			"date": "2016-08-12T18:22:11+03:00",
+			"files": {
+				"scheme.tl": "4629f99f0d89e251f42e0c066847710d72818d2d3e0a327215648bf73995190f"
+			}
+		},
+		{
+			"layer": 56,
+			"revision": 1,
+			"path": "schemas/layers/56",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "227aa3662706f2d86f002dc83b237ee47b2b17ff",
+			"date": "2016-09-19T13:18:21+03:00",
+			"files": {
+				"scheme.tl": "80ad66b0dd3d2438deb707394f770b9e97c3093873e62d85a01b5421e9053651"
+			}
+		},
+		{
+			"layer": 57,
+			"revision": 1,
+			"path": "schemas/layers/57",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a18e3e5616a81271a2a8a1cfbc090930292961d8",
+			"date": "2016-09-30T16:40:22+03:00",
+			"files": {
+				"scheme.tl": "9842d7f3528b5fd2bc249a0c806f4cb5783e87d4e0c93a5523a59beff2086a74"
+			}
+		},
+		{
+			"layer": 58,
+			"revision": 1,
+			"path": "schemas/layers/58",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a248cef15d2bdbc75f0045e7c3c855285159befa",
+			"date": "2016-12-30T17:52:44+04:00",
+			"files": {
+				"scheme.tl": "85cdc115be91b6f0be3f9dc3da4a5d03f9d455e396f0f37798450c52a5d3f91e"
+			}
+		},
+		{
+			"layer": 59,
+			"revision": 1,
+			"path": "schemas/layers/59",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "7bb3b4d807dc10ef2083d6a89ba0eb10095402b9",
+			"date": "2016-12-30T17:52:42+04:00",
+			"files": {
+				"scheme.tl": "92b7e1301390b88c00c5df0b60964a20847eaecac148b30a5c7f0fbda3003d0e"
+			}
+		},
+		{
+			"layer": 61,
+			"revision": 1,
+			"path": "schemas/layers/61",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "85b434bee4758ada2c9ba095faaba82bf06036db",
+			"date": "2016-12-30T17:52:53+04:00",
+			"files": {
+				"scheme.tl": "e482567bd2d8be744a187ac29ff8c9388cc55d2a634b10baef0f687e61f9cd53"
+			}
+		},
+		{
+			"layer": 62,
+			"revision": 1,
+			"path": "schemas/layers/62",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "6ad2cd38ed6bab01a60694d698284088c38ab859",
+			"date": "2017-03-16T12:37:56+03:00",
+			"files": {
+				"scheme.tl": "a04715c2d5d4b4e900488cfd9b04a0bfb3683098f115ea7686acbdf259730e84"
+			}
+		},
+		{
+			"layer": 65,
+			"revision": 1,
+			"path": "schemas/layers/65",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "df6972eeba0960de920ab733f032e3c75ad97def",
+			"date": "2017-03-31T13:31:51+03:00",
+			"files": {
+				"scheme.tl": "11e644ca584cdbe028170616a89879ff045407b185d3257483900cbda2d1fcdf"
+			}
+		},
+		{
+			"layer": 66,
+			"revision": 1,
+			"path": "schemas/layers/66",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "9eea4fcf0318a56310d66731367d233ebbe2c621",
+			"date": "2017-04-21T13:45:34+03:00",
+			"files": {
+				"scheme.tl": "ad06e740698d91acd98c378e7d63f37533571559a4cbeef3796102b05a0c07dd"
+			}
+		},
+		{
+			"layer": 67,
+			"revision": 1,
+			"path": "schemas/layers/67",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "8ae159dd66599ee8bea55af854bd126e05a72af4",
+			"date": "2017-06-29T11:40:07+03:00",
+			"files": {
+				"scheme.tl": "d186f00da69285dfc2580a4bc3e4624943ddcd5a268e270c717713af552cc9a6"
+			}
+		},
+		{
+			"layer": 68,
+			"revision": 1,
+			"path": "schemas/layers/68",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "330b4a0b0098ab2b5b18330008a4b42a693e1d82",
+			"date": "2017-06-29T11:40:08+03:00",
+			"files": {
+				"scheme.tl": "1cfe61d4c0ef2ba1a23a32203f9160681d751e8e69df7200ce9ad1a362f4f513"
+			}
+		},
+		{
+			"layer": 70,
+			"revision": 1,
+			"path": "schemas/layers/70",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "cf02a4cc3173871a6dbb2bb1725ded2f4a5c0e42",
+			"date": "2017-07-23T12:34:40+03:00",
+			"files": {
+				"scheme.tl": "889c3636cf7e77d16a4642cacbbd05a2e573e8d166215824b3ac2c15d77ad4d1"
+			}
+		},
+		{
+			"layer": 71,
+			"revision": 1,
+			"path": "schemas/layers/71",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "b0cc61c621c1643c1180921a83540c59be9642a3",
+			"date": "2017-08-25T12:58:12+03:00",
+			"files": {
+				"scheme.tl": "e1d5f86b52d5c7a1286e84b5eef94dee4b51818a1b81ec07d4cfc896b301a259"
+			}
+		},
+		{
+			"layer": 72,
+			"revision": 1,
+			"path": "schemas/layers/72",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "bccd80187489a5a1e94d1adb7de7c72275a62f1a",
+			"date": "2017-11-20T16:33:12+04:00",
+			"files": {
+				"scheme.tl": "6e96e45ab6861467370e86bfbc79c77198691a6c45bf8dcd01b0bbfe989e5116"
+			}
+		},
+		{
+			"layer": 73,
+			"revision": 1,
+			"path": "schemas/layers/73",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "1d85c8a6b6a4bd3bb45cb9a1d5a68e2c473dd8b2",
+			"date": "2017-12-05T12:44:27+04:00",
+			"files": {
+				"scheme.tl": "702708f1dd95e4ee7e41122e657bdf5d712e17a49542d3761bef8a21ad197c5b"
+			}
+		},
+		{
+			"layer": 74,
+			"revision": 1,
+			"path": "schemas/layers/74",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "05e36a064ff038d1a20b4d1ae5a7fc350e4b70ca",
+			"date": "2018-02-08T12:20:45+03:00",
+			"files": {
+				"scheme.tl": "edf9a396d5e99cf331b55ac7e05d5365063650a5cb866dedbf93c337591b9640"
+			}
+		},
+		{
+			"layer": 75,
+			"revision": 1,
+			"path": "schemas/layers/75",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "31234cb487adc363b008aa83085cbed9e29b7c50",
+			"date": "2018-02-08T12:20:45+03:00",
+			"files": {
+				"scheme.tl": "677db18f773dc18d7b321e90eee12d3ed5a1b0ed1cc29772269b5c0f4a138452"
+			}
+		},
+		{
+			"layer": 76,
+			"revision": 1,
+			"path": "schemas/layers/76",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "56fece62166a37d540bc92d7ecc4af1c63d67cb5",
+			"date": "2018-03-08T15:55:05+03:00",
+			"files": {
+				"scheme.tl": "b1c48e972f2323a4df19a37f13df15c25955447da2117f9d4db86056fceaf906"
+			}
+		},
+		{
+			"layer": 77,
+			"revision": 1,
+			"path": "schemas/layers/77",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0f901b3728d604ccc55b0d30d3386fcc447151af",
+			"date": "2018-03-06T16:49:44+03:00",
+			"files": {
+				"scheme.tl": "bb797514b0af83e0844a4bf972d2a04532d60bb9eb603e40c7e6325dbae1c9b8"
+			}
+		},
+		{
+			"layer": 78,
+			"revision": 1,
+			"path": "schemas/layers/78",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "4478c0a1432929340649c3ec5f8434836fe3e2bd",
+			"date": "2018-05-18T10:57:11+03:00",
+			"files": {
+				"scheme.tl": "d063c237654e7d5e8419cc7adfaf1a03ebad70e2224a1624c93ec793ea7291c0"
+			}
+		},
+		{
+			"layer": 79,
+			"revision": 1,
+			"path": "schemas/layers/79",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "734c41087901b974a130c1f053251bb7ae908666",
+			"date": "2018-05-30T18:44:46+03:00",
+			"files": {
+				"scheme.tl": "5c992962288a9f421986724c511431d3d23c489d0ff7268863d2f6dc73350fe8"
+			}
+		},
+		{
+			"layer": 80,
+			"revision": 1,
+			"path": "schemas/layers/80",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ab5f35e9529ef7bdb517bbb81b23bf0446b5795e",
+			"date": "2018-06-03T23:16:38+03:00",
+			"files": {
+				"scheme.tl": "81ba7384da541716d2fa8921a7fc5864b81a1600389d7f507fd3514331333ff4"
+			}
+		},
+		{
+			"layer": 81,
+			"revision": 1,
+			"path": "schemas/layers/81",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "54cab2c5a502c9ea3171cfe029c2bcba5628e995",
+			"date": "2018-06-24T15:44:53+01:00",
+			"files": {
+				"scheme.tl": "9824a501b7fb7e30a54bc917e7f0c5dd777e5070dfa87ee739ec5bba3cc0e0ee"
+			}
+		},
+		{
+			"layer": 82,
+			"revision": 1,
+			"path": "schemas/layers/82",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ff53404d5bd1926d0ceca7f74c5aa47604d939aa",
+			"date": "2018-06-27T22:58:32+01:00",
+			"files": {
+				"scheme.tl": "478d48fa7d1e24691487e1334fd5826ceb1b0d40b9292dc7da48a016b1a83ef2"
+			}
+		},
+		{
+			"layer": 83,
+			"revision": 1,
+			"path": "schemas/layers/83",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "550c159ca8ee1c39bdb3d86f706357b4e4c2fb12",
+			"date": "2018-08-04T23:11:04+03:00",
+			"files": {
+				"scheme.tl": "c382362d7416b40eb3fa6f5226d9c58f684f89a278628a2ce33a0e2f58c60b4b"
+			}
+		},
+		{
+			"layer": 84,
+			"revision": 1,
+			"path": "schemas/layers/84",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "bdab4770409cfa6eb15380ecff0504dd7577105f",
+			"date": "2018-08-11T22:03:34+03:00",
+			"files": {
+				"scheme.tl": "aa2fbcd473dcdce7b9172a7d038d37c228a2d8b5514805e3b432e5d25f66ef3b"
+			}
+		},
+		{
+			"layer": 85,
+			"revision": 1,
+			"path": "schemas/layers/85",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ee16070abe19ee904594871e55053ef84841f912",
+			"date": "2018-08-20T17:26:27+03:00",
+			"files": {
+				"scheme.tl": "e4528ac141e0b04e9cb2e592576d72213837a79f687b02db772c1fc246432a14"
+			}
+		},
+		{
+			"layer": 86,
+			"revision": 1,
+			"path": "schemas/layers/86",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "839885910ca627663329ad3a1737564c787821ec",
+			"date": "2018-08-20T17:26:28+03:00",
+			"files": {
+				"scheme.tl": "1f4e253770147f7c16c20f4dec6a07108689508b99142c2f6ff341ec20d60acf"
+			}
+		},
+		{
+			"layer": 87,
+			"revision": 1,
+			"path": "schemas/layers/87",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "228fb2f80d7218c081cb95fdd839dbfac0253506",
+			"date": "2018-11-16T20:17:58+04:00",
+			"files": {
+				"scheme.tl": "fc4ae7595c5b248aa1dd5c30056b786fe6c191a456ac3433742e3ce5cece5fa8"
+			}
+		},
+		{
+			"layer": 88,
+			"revision": 1,
+			"path": "schemas/layers/88",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5174c002cfd6b5b5d3b9ba461520246583fd6068",
+			"date": "2018-11-16T20:17:58+04:00",
+			"files": {
+				"scheme.tl": "05043611f9dac7bb5dddf7a52559d7d4d71124ec710077c4489f88eee7173f3e"
+			}
+		},
+		{
+			"layer": 89,
+			"revision": 1,
+			"path": "schemas/layers/89",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "155b8f1c45960edefe5c7a40c031dd716aa63f2a",
+			"date": "2018-11-20T19:38:39+04:00",
+			"files": {
+				"scheme.tl": "fb3f4b828d63538086aea5e3d86150add8ef565800dd736114358b5300b1150e"
+			}
+		},
+		{
+			"layer": 90,
+			"revision": 1,
+			"path": "schemas/layers/90",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "7960706e60940dd4b52e302f10de697da0dff063",
+			"date": "2018-12-17T11:01:30+04:00",
+			"files": {
+				"scheme.tl": "e6f640732878a0c1e91e8280d927aa764027040c8defb6499a6ed909316daa2b"
+			}
+		},
+		{
+			"layer": 91,
+			"revision": 1,
+			"path": "schemas/layers/91",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "6d9f40db30c8fb01313fd332960df54a236e681a",
+			"date": "2018-12-21T17:09:30+04:00",
+			"files": {
+				"scheme.tl": "708b01b6df33dcaa4165a746a3a4122bbc876f2ddaa0d0f95ffd2b5bc21b9eee"
+			}
+		},
+		{
+			"layer": 92,
+			"revision": 1,
+			"path": "schemas/layers/92",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "47edb71a683d50ab0382d2d50c841bddcc25a49c",
+			"date": "2019-01-17T12:21:28+04:00",
+			"files": {
+				"scheme.tl": "241d29ef982ad4e954406dfbd589e7b1924799bbb0aef89404e762d8198c01f1"
+			}
+		},
+		{
+			"layer": 93,
+			"revision": 1,
+			"path": "schemas/layers/93",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d2d6b319b649e7e07e172cea18a814e3a17395f3",
+			"date": "2019-01-17T12:21:28+04:00",
+			"files": {
+				"scheme.tl": "6974d8cfd7ef04d1f95071a6b80c6a2726430d4db075f499e03a4c52c4f85461"
+			}
+		},
+		{
+			"layer": 95,
+			"revision": 1,
+			"path": "schemas/layers/95",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "13a9b967e99192d52e2b9663d60a9e25804af362",
+			"date": "2019-03-12T14:38:59+04:00",
+			"files": {
+				"scheme.tl": "ba835e3e188f596aef77bce5c579518b9a79ec3bcbc202e75d2e1f52ab172f6e"
+			}
+		},
+		{
+			"layer": 96,
+			"revision": 1,
+			"path": "schemas/layers/96",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0cd7399dc91240ebbe36c9a2f570e34d26f17787",
+			"date": "2019-03-24T12:12:41+04:00",
+			"files": {
+				"scheme.tl": "ad5e5d2d0366544dee7651f0d3fe9ea68fa30f5f8b3512bc8a3b5f815b965cf5"
+			}
+		},
+		{
+			"layer": 97,
+			"revision": 1,
+			"path": "schemas/layers/97",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "6d1193a751e2b2651d0459a306a25c728ac6fa71",
+			"date": "2019-03-24T12:12:41+04:00",
+			"files": {
+				"scheme.tl": "78201692cbe1e7b98c277f9300cdb9922086511e78ad3a74326b0388695a8824"
+			}
+		},
+		{
+			"layer": 98,
+			"revision": 1,
+			"path": "schemas/layers/98",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d36f6a0322a52a7b46e7905fe694b2a12e3ba2c9",
+			"date": "2019-03-29T14:24:06+04:00",
+			"files": {
+				"scheme.tl": "cea61cd750c302a90575300ceea02576d28b6f4e28b51cc84b4e0960690e3df6"
+			}
+		},
+		{
+			"layer": 99,
+			"revision": 1,
+			"path": "schemas/layers/99",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "905a024aed3a0a94b1939dddf7cdfe2f0a211b9c",
+			"date": "2019-04-25T14:16:29+04:00",
+			"files": {
+				"scheme.tl": "857b86541edc1899355a9456244232dd70c05cdded7f92081d003015aae2f83a"
+			}
+		},
+		{
+			"layer": 100,
+			"revision": 1,
+			"path": "schemas/layers/100",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "c4aac5fa0e39a00212959abbbcdca0667c3436bd",
+			"date": "2019-05-27T15:09:06+02:00",
+			"files": {
+				"scheme.tl": "6e87f560a6b2ec1da9102c368377e720fc15d624e6542a9fbc2397c6958c2722"
+			}
+		},
+		{
+			"layer": 101,
+			"revision": 1,
+			"path": "schemas/layers/101",
+			"repository": "tdlib/td",
+			"commit": "87d875ca81078313888dbe2854bfb486e0d0301e",
+			"date": "2019-09-19T22:07:11+03:00",
+			"files": {
+				"telegram_api.tl": "385e1815413d5e77656d12227b2a5f5b0259ffed33dac613bc71dab8871fa499",
+				"mtproto_api.tl": "d0cac1b70002bbfddace3f52781d500079b49d6777e56668ca82281ed633d470"
+			}
+		},
+		{
+			"layer": 102,
+			"revision": 1,
+			"path": "schemas/layers/102",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "14b82698f8b17ae7ca2ae8c87c618cf06791fbdf",
+			"date": "2019-06-21T11:06:44+02:00",
+			"files": {
+				"scheme.tl": "3ff64fbfed2d886251e7dd82a0cae5f2ec8128a20a103005ff842878ca5d88dc"
+			}
+		},
+		{
+			"layer": 103,
+			"revision": 1,
+			"path": "schemas/layers/103",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "3cda26778758f0b5dd8cb2739b6851df6992a55b",
+			"date": "2019-07-15T15:59:20+02:00",
+			"files": {
+				"scheme.tl": "120f49f91367f9d234ac2e0d577a299a77f936eb3e3bee42035bbe004aa98553"
+			}
+		},
+		{
+			"layer": 104,
+			"revision": 1,
+			"path": "schemas/layers/104",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "b999d873888d8154561317404b290ca402219122",
+			"date": "2019-08-09T11:51:35+01:00",
+			"files": {
+				"api.tl": "2152e198a5f3b9719f399b1af0f416f47e6772eaba758eb546c3f0f66c31d5c7",
+				"mtproto.tl": "dfeb61d1b6a650381e2f1ddb58757124216dbdd88bf0a3e8799bc9abea37921a"
+			}
+		},
+		{
+			"layer": 105,
+			"revision": 1,
+			"path": "schemas/layers/105",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ee210ea701b6182c3c14ddf48e616ca1867d4a4e",
+			"date": "2019-09-05T20:42:45+03:00",
+			"files": {
+				"api.tl": "51c88f30e82ef5fde0bd5c05d162e9238b228b0c3c9942d3ac380bd5e1dcf06e",
+				"mtproto.tl": "eb7de8e9971b5ff41d3b29e5d8612ffae880c19e2433116221ae8df90dbb9589"
+			}
+		},
+		{
+			"layer": 106,
+			"revision": 1,
+			"path": "schemas/layers/106",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "daa33a572695176283a29613f02f88739153351b",
+			"date": "2019-10-13T15:31:44+04:00",
+			"files": {
+				"api.tl": "b4b3bf9d59fa3850fd12bb72a9d49d95c1639bc3ef7c916f80d48ed6d484e3b8",
+				"mtproto.tl": "2bfa1e105fea3228958c59dd2cd027310c902be91f88c040dfe5daf8264ac1be"
+			}
+		},
+		{
+			"layer": 107,
+			"revision": 1,
+			"path": "schemas/layers/107",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "66204bae95f8ba4e9da0495d04ee7f0468531e7b",
+			"date": "2019-12-29T14:41:10+03:00",
+			"files": {
+				"api.tl": "5bb391ce038d175510ede87f274bc847fb79225ef29a5e406806c89079f8c347",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 108,
+			"revision": 1,
+			"path": "schemas/layers/108",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "49129c1529a2c649c31043fa7d5dde9b5c49149e",
+			"date": "2019-12-29T15:28:27+03:00",
+			"files": {
+				"api.tl": "eefba74c5d2dd591475445c4ad3cb9ca2896f2010a35750d2750f3860bd324a9",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 109,
+			"revision": 1,
+			"path": "schemas/layers/109",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d0597407d8828b33c95f23b1dc5ccd2b91cd584b",
+			"date": "2020-01-23T10:09:33+03:00",
+			"files": {
+				"api.tl": "2aadc18bced150dfb3a7da4bd27148d5cfc15edb688a27e511785624a0009f34",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 110,
+			"revision": 1,
+			"path": "schemas/layers/110",
+			"repository": "tdlib/td",
+			"commit": "30eaa49ffdbe03c1d0a788cbb7ecdd991d04b50f",
+			"date": "2020-02-13T18:07:40+03:00",
+			"files": {
+				"telegram_api.tl": "584c2480a917d3e6d09237431155fc0a8507fda902f57dc10755cfdab8f52ad9",
+				"mtproto_api.tl": "d0cac1b70002bbfddace3f52781d500079b49d6777e56668ca82281ed633d470"
+			}
+		},
+		{
+			"layer": 111,
+			"revision": 1,
+			"path": "schemas/layers/111",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ed715fb8100f84ac328e9e022a43869a47da8b8e",
+			"date": "2020-03-27T20:36:01+04:00",
+			"files": {
+				"api.tl": "4beac0ccfd51526921bd259f9b5da6d09aee2a5297025fd16d11b27f4d5c8463",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 112,
+			"revision": 1,
+			"path": "schemas/layers/112",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "53df4d1b10b3674424b775125509f2aafef3fb48",
+			"date": "2020-04-21T18:55:35+04:00",
+			"files": {
+				"api.tl": "cf93e29f8f391dc4f99dd75c7321edc792c498e7adba175b452dfba88f41dc44",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 113,
+			"revision": 1,
+			"path": "schemas/layers/113",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "266c1531ceb61a9b91e7c067ba2702d8295966b3",
+			"date": "2020-04-30T11:35:01+04:00",
+			"files": {
+				"api.tl": "fb1e708887cda0deeb7ba44db3a85936fa282a840827efaa602fda1df25fc282",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 114,
+			"revision": 1,
+			"path": "schemas/layers/114",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "33c1c48ad9abb40454403fda0a0691899a5197d1",
+			"date": "2020-06-01T18:09:31+04:00",
+			"files": {
+				"api.tl": "c392d237c79e8032bbec6f8a2f2757e056e349745238ee3c1ee504c5d5ae5fd1",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 115,
+			"revision": 1,
+			"path": "schemas/layers/115",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "638d4d63c5f897b5f6761a9bf0e3ea40519aa016",
+			"date": "2020-07-25T11:24:11+04:00",
+			"files": {
+				"api.tl": "d51ff03aeb005d9a5dab51a54dd90144859ff6e0fd716a2314660981ceafb344",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 116,
+			"revision": 1,
+			"path": "schemas/layers/116",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "1a9c241b9614aea6792d576689577ec8e06c44b7",
+			"date": "2020-07-25T11:24:11+04:00",
+			"files": {
+				"api.tl": "a9e8b470f509a3dc94fd1e5cc5cec024919184160d4edbb4be7efe460a5db6ed",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 117,
+			"revision": 1,
+			"path": "schemas/layers/117",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "4bf6550e24e46a2d8cab06b533a7e26e0d7da685",
+			"date": "2020-08-11T18:21:40+04:00",
+			"files": {
+				"api.tl": "675b273b8e6746c01c788e14253f5e5940621eea8443377d5f35b2e2fcb839b9",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 118,
+			"revision": 1,
+			"path": "schemas/layers/118",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "49c230b8982b8405bf032c57518c4de88166e832",
+			"date": "2020-09-29T19:03:18+03:00",
+			"files": {
+				"api.tl": "d568f56bffaf30ac86d6283bd9c360fcbbf25f9a83f1c35ce03a62045ef6cabd",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 119,
+			"revision": 1,
+			"path": "schemas/layers/119",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0fb42ed82af61c998a05e5c141b9b268498edbc4",
+			"date": "2020-09-29T19:03:29+03:00",
+			"files": {
+				"api.tl": "b8e6cc9fc12b569a02822219af25b80445c1f432ed2e2d4d50eab6cd3caae2e3",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 120,
+			"revision": 1,
+			"path": "schemas/layers/120",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "cc28ba4284f3d508028b117bea8979ac7cb418c1",
+			"date": "2020-10-30T18:32:17+03:00",
+			"files": {
+				"api.tl": "a1c7e719482723c17f5f6882770685b3080311a4ae0f71a135599ba778b60747",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 121,
+			"revision": 1,
+			"path": "schemas/layers/121",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "62eaa3f22519f477e392a00f69eee90a861236c3",
+			"date": "2020-12-01T09:45:21+03:00",
+			"files": {
+				"api.tl": "2e74f559625459c92580eb3ccee17518f6aabf03aaf4107114dccbbaee68493a",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 122,
+			"revision": 1,
+			"path": "schemas/layers/122",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d16bc36bae712091529645eb8efbeb60f05a4263",
+			"date": "2020-12-22T22:39:30+04:00",
+			"files": {
+				"api.tl": "4b2e953d778fb0bf3f3cdd4c659396cc247df949a3d01dca916948909196a1ef",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 123,
+			"revision": 1,
+			"path": "schemas/layers/123",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "e85394b5209e0ebf281c43023d85a145f3b9beb2",
+			"date": "2021-02-12T14:01:29+04:00",
+			"files": {
+				"api.tl": "84d5c91151898880617be184a335e02c8a1bba0d5fff319243aefc1668baa641",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 124,
+			"revision": 1,
+			"path": "schemas/layers/124",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0a678ae8bdf512038e2bc1293ed66462c3ea30b8",
+			"date": "2021-02-22T23:42:42+04:00",
+			"files": {
+				"api.tl": "684f8d97d54cdaa36e076dcd79cea7fc7101bd3f7e735ab9ed40027b9e61c989",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 125,
+			"revision": 1,
+			"path": "schemas/layers/125",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0684db9bd8a0cf4df28da4ff462b03cf99464d64",
+			"date": "2021-03-17T20:37:55+04:00",
+			"files": {
+				"api.tl": "2432f2442014e8ba5f4e9b99812ec30e8be94300a843d8fffc0473c5543e95c5",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 126,
+			"revision": 1,
+			"path": "schemas/layers/126",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a82d1e863e41d169d2981f6856a01ec595928730",
+			"date": "2021-03-20T18:19:31+04:00",
+			"files": {
+				"api.tl": "9ca5da232cf470ab52bb4ea6dd8aa1af3dc8f05c3f94302306bff41c995d6aec",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 127,
+			"revision": 1,
+			"path": "schemas/layers/127",
+			"repository": "tdlib/td",
+			"commit": "26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c",
+			"date": "2021-03-26T18:15:21+03:00",
+			"files": {
+				"telegram_api.tl": "90669fbc3bf45cdcc40538e3f281cee57f34c0187f3e58a410592848408741a6",
+				"mtproto_api.tl": "d0cac1b70002bbfddace3f52781d500079b49d6777e56668ca82281ed633d470"
+			}
+		},
+		{
+			"layer": 128,
+			"revision": 1,
+			"path": "schemas/layers/128",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "b7f6fc9a2da200780a337b8a0ddcf76ef5ea7409",
+			"date": "2021-05-24T22:45:13+04:00",
+			"files": {
+				"api.tl": "01a2e8857b118dbe8d83607b800777183355043870cbc24ed5ce618e732a5dab",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 129,
+			"revision": 1,
+			"path": "schemas/layers/129",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "70f0cce34035f4469420baba394bc72358debfc8",
+			"date": "2021-06-09T09:19:27+04:00",
+			"files": {
+				"api.tl": "0dbb81906dd35d803385decea91b1e103ba392cd16bff4c772d349735c94587c",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 130,
+			"revision": 1,
+			"path": "schemas/layers/130",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "7f00065bd84cbc61571e218e45dd2a4c834105ef",
+			"date": "2021-07-05T21:12:52+03:00",
+			"files": {
+				"api.tl": "d024dc994b05128e5f6b8770fe30bc3decf310fb5b3f41623c72c214e64ad5b5",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 131,
+			"revision": 1,
+			"path": "schemas/layers/131",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5e2cdde2c8cd377063d051a24f5be649e4343b16",
+			"date": "2021-07-13T22:08:09+03:00",
+			"files": {
+				"api.tl": "0bd2a4fb03ca4f8854ae39135e914ab631e6d46f789c48b1c688200e09125c55",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 132,
+			"revision": 1,
+			"path": "schemas/layers/132",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0cfede984cb33c3d2605b9fb81dcbef0db9034df",
+			"date": "2021-08-30T20:32:56+03:00",
+			"files": {
+				"api.tl": "9ffd3562106760e18256017ded56935021e2659001b4c1155db84dc071cc1f15",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 133,
+			"revision": 1,
+			"path": "schemas/layers/133",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "35356a17363b351f149e68b9e2dce939d7a7302a",
+			"date": "2021-09-17T10:25:35+03:00",
+			"files": {
+				"api.tl": "a7775c73ea4db1f3618a5dca455276e65fb45cbcefb4855f25dcaf55cb884256",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 134,
+			"revision": 1,
+			"path": "schemas/layers/134",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "f839c7f2bb3ad627be437ed067ca5d3bafc9457e",
+			"date": "2021-10-29T18:31:07+04:00",
+			"files": {
+				"api.tl": "dcce1eab8bc31ca35ca85104cf7226aa5e82d42a25c65cd7ff0332412c888175",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 135,
+			"revision": 1,
+			"path": "schemas/layers/135",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "b634ebab78d3e0322faa9927bdcc47f0c2c1e1b9",
+			"date": "2021-11-26T18:00:22+04:00",
+			"files": {
+				"api.tl": "b816b29283bf8d2912fc12d0f75bfb0a5b1d434af5275ac864372d1cb4970d40",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 136,
+			"revision": 1,
+			"path": "schemas/layers/136",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "118072db77553a070fb740a961aedfef323f72ef",
+			"date": "2021-12-29T21:22:33+03:00",
+			"files": {
+				"api.tl": "01c44f593056293ed3ea01389337de379025459110913e3a041362de5c2c8449",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 137,
+			"revision": 1,
+			"path": "schemas/layers/137",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "718ba2d0e379ed065e5c5bc32e2e2048da4c953c",
+			"date": "2022-01-14T21:55:47+03:00",
+			"files": {
+				"api.tl": "dc2233feb0976164571345f011fa531b1560a1c76531866f48bd2e504ad3a015",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 138,
+			"revision": 1,
+			"path": "schemas/layers/138",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "581b84afe07951331c158eaa07f3fb1e8d5dc266",
+			"date": "2022-01-28T19:10:07+03:00",
+			"files": {
+				"api.tl": "e4394d689aae7a56d9b81f444df7f182ec54f5b8eb2a0289a7ef9b19cfecabff",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 139,
+			"revision": 1,
+			"path": "schemas/layers/139",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "40ed4559c4e45774ba3e67943c24cd3e637b5b0f",
+			"date": "2022-02-27T20:26:52+03:00",
+			"files": {
+				"api.tl": "80cbdbe9df4d7a9dda681537ce4ae739567051782b9fb4237d3cab78c1d70384",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 140,
+			"revision": 1,
+			"path": "schemas/layers/140",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "84cd5b927885e2a996a49b6c88016dbe670c3e3a",
+			"date": "2022-04-07T17:30:35+04:00",
+			"files": {
+				"api.tl": "283b3306402528272ff3bcd1bb80089d471f721b3b7618695b6a41378eb90a3e",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 142,
+			"revision": 1,
+			"path": "schemas/layers/142",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "4665ea28544cdf8dfa5ac91f184997291ba038a8",
+			"date": "2022-05-19T17:27:02+04:00",
+			"files": {
+				"api.tl": "bb8073ed0beaa962b0d7fcdb57f402a12b1fe7a0b9b7825d8a0b3c3c707a2e86",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 143,
+			"revision": 1,
+			"path": "schemas/layers/143",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "aaf1383304bb143c1682c424f92f5f3e18748b50",
+			"date": "2022-06-08T16:51:31+04:00",
+			"files": {
+				"api.tl": "d6f4e62f672967f02dadb40526f45fc83302660917c25d54cc582f55a2b0ec36",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 144,
+			"revision": 1,
+			"path": "schemas/layers/144",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "c5702f0887044dd6483dc7f031e66949cff993ee",
+			"date": "2022-08-03T11:43:30+03:00",
+			"files": {
+				"api.tl": "4f7ff5bf96b712b8884b6d220e003e47dc45f00674709adbc9938d3ee34d83c2",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 145,
+			"revision": 1,
+			"path": "schemas/layers/145",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "9bb2bb09b9d1f8f705456a7e8bf7ad17b8f452cd",
+			"date": "2022-09-02T21:14:34+04:00",
+			"files": {
+				"api.tl": "17d2ed0473e0ed2bfc22018d387654b8474b7412b3ba66cfa5a3cb377b4ccaaf",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 146,
+			"revision": 1,
+			"path": "schemas/layers/146",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "2523d6e8d80491d578c001decf2735d73e2d23ed",
+			"date": "2022-09-12T09:06:26+04:00",
+			"files": {
+				"api.tl": "ba16bf92d16a2cdcb07672ac0b463e9fea6bc3d9b5641adced6f9cd9f006ebdc",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 147,
+			"revision": 1,
+			"path": "schemas/layers/147",
+			"repository": "tdlib/td",
+			"commit": "7ccaaf3b706b03fbafb7daec0d1cb5d595c0aa1b",
+			"date": "2022-09-26T20:00:45+03:00",
+			"files": {
+				"telegram_api.tl": "47cb8e53ead8a5c2081561f16a6a06b87ced601badb49c278cb1146dc71592af",
+				"mtproto_api.tl": "9feff70ad5b31cc5e42eef4307859514da5582a53bcac128f40e06b650e45a36"
+			}
+		},
+		{
+			"layer": 148,
+			"revision": 1,
+			"path": "schemas/layers/148",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "6d215d3729f0eb968d994951ae939c25f3f03393",
+			"date": "2022-11-01T19:25:44+04:00",
+			"files": {
+				"api.tl": "19fd5971d04078f793254cd1e591d1e9ad9aed8ace833187bc55edb5c7ffa541",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 149,
+			"revision": 1,
+			"path": "schemas/layers/149",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "983b6af0b4e84718b870dbc9a44d7294022741ce",
+			"date": "2022-11-22T00:26:48+00:00",
+			"files": {
+				"api.tl": "ad5229b179d1350bca43eee099a5c538613f9d4148b7933cd87a4fca02e2cc8f",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 150,
+			"revision": 1,
+			"path": "schemas/layers/150",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a8c230aba3da851fb62a72eda9e6a28ab92d7e9f",
+			"date": "2022-12-04T08:00:20+04:00",
+			"files": {
+				"api.tl": "16379ae5b0f59f8a9aa17d9f8289db7a61869ad5acddf74cd07fcac7e5f91d5e",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 151,
+			"revision": 1,
+			"path": "schemas/layers/151",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "627eba1c5a5daef06081f64e127d1caab02d0557",
+			"date": "2022-12-26T14:24:08+04:00",
+			"files": {
+				"api.tl": "53b88e0873d7e5c9aab54d9d0b8ef4d4eaa15dde37e1df618c361206bf9c53eb",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 152,
+			"revision": 1,
+			"path": "schemas/layers/152",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5b063a18076325d15f75c65b8d654a69d539d092",
+			"date": "2023-02-02T22:12:32+04:00",
+			"files": {
+				"api.tl": "4b47f6761042b98ef531681c9dc89068950fc8e01fed60c69ae92c7d64495e61",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 154,
+			"revision": 1,
+			"path": "schemas/layers/154",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "34c1bd950e93fa580d5e4f211145041a86702d21",
+			"date": "2023-03-07T08:42:29+03:00",
+			"files": {
+				"api.tl": "837aa13de32b168d84ecb00368f2a34a768552d6720d3273b382281f3c6b27ee",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 155,
+			"revision": 1,
+			"path": "schemas/layers/155",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "7682ccf6a72d19e6395ac5db3dcd0ce4f36c0970",
+			"date": "2023-03-12T07:25:39+04:00",
+			"files": {
+				"api.tl": "509400232b134c9e6be6610d12fe34faec9ca9afa2ebc8906401b0d64c7fbb39",
+				"mtproto.tl": "e140c07b3d6dac466e30f3828a82791662d2b84269e366f5a64a48bf17e0c194"
+			}
+		},
+		{
+			"layer": 156,
+			"revision": 1,
+			"path": "schemas/layers/156",
+			"repository": "tdlib/td",
+			"commit": "200b334f49ce8452707f92818de2c30a2b30a975",
+			"date": "2023-03-18T23:30:58+03:00",
+			"files": {
+				"telegram_api.tl": "1ef39387554a5376960bd6bb2bc6a2e0c1553577326e98bb3aa2375409a14e61",
+				"mtproto_api.tl": "9feff70ad5b31cc5e42eef4307859514da5582a53bcac128f40e06b650e45a36"
+			}
+		},
+		{
+			"layer": 158,
+			"revision": 1,
+			"path": "schemas/layers/158",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "c3f20c59b59a27c89b06338e1aeacd357e1b9c1f",
+			"date": "2023-04-11T19:17:39+04:00",
+			"files": {
+				"api.tl": "a90aa726b1ab470dbba749e893626b1dd4795e1053a5c4cc612fa2f3ece3d907",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 159,
+			"revision": 1,
+			"path": "schemas/layers/159",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "29d0c8c2eca5cbb196d8d66910aac0e200a736f1",
+			"date": "2023-07-20T07:20:07+04:00",
+			"files": {
+				"api.tl": "015351f44c6bb456bf5023c950e5439e025f95e101061bf595b526d87fa20df3",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 160,
+			"revision": 1,
+			"path": "schemas/layers/160",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ffd691e5565241b530c9a11f4e4649011184c49d",
+			"date": "2023-07-20T07:20:57+04:00",
+			"files": {
+				"api.tl": "df8012660d09280873b4d9341cc9adda1ee7d6cf32b9b7826947cc81d6ed0b7e",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 161,
+			"revision": 1,
+			"path": "schemas/layers/161",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "dbe7f4288135eeb384024277503a7e0a7fd5413a",
+			"date": "2023-08-14T22:30:38+02:00",
+			"files": {
+				"api.tl": "b874f1afb7b3a142b7f536eb021400b422b30d8ac668137d21080d47a0af1562",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 162,
+			"revision": 1,
+			"path": "schemas/layers/162",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "8255de1ba80ef9d25012e7446e014ed237169f11",
+			"date": "2023-09-04T17:36:55+04:00",
+			"files": {
+				"api.tl": "042e13775257f716afcf769e5e4006bf5c487e3086342a13d3bc72f6fd2a4fde",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 163,
+			"revision": 1,
+			"path": "schemas/layers/163",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "73f31104035084a95ff20e54fe772248df7de67c",
+			"date": "2023-09-12T21:01:11+04:00",
+			"files": {
+				"api.tl": "3bed831de44aa4ead0770bd7018f05e98be45c76c66432537eda3885a5d64528",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 164,
+			"revision": 1,
+			"path": "schemas/layers/164",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d5b429e910a14592f566b01b7fc2d587e72de12a",
+			"date": "2023-09-22T09:43:31+04:00",
+			"files": {
+				"api.tl": "6e8d27f2272e93ffe7a7890e57b6a5aef7b36687850bc4e3a1388582fc22e633",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 165,
+			"revision": 1,
+			"path": "schemas/layers/165",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "4cb5bea69b5b917fae99126308761415d1f57762",
+			"date": "2023-09-28T23:51:29+04:00",
+			"files": {
+				"api.tl": "7bbf14403a05d0a385f4338ebfb196a278521b7f7e90881be20091de11ccd8ab",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 166,
+			"revision": 1,
+			"path": "schemas/layers/166",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "cc8408d11c0de9e252476d88a444936786a1729b",
+			"date": "2023-10-26T21:02:15+04:00",
+			"files": {
+				"api.tl": "4056d76f6bec7a43b31a625278ee24c0a29cbd462dfc4769be1361c0221b96c7",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 167,
+			"revision": 1,
+			"path": "schemas/layers/167",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "23a0413113ad582bc3ee762aa1265e2bae363c29",
+			"date": "2023-11-28T21:55:25+04:00",
+			"files": {
+				"api.tl": "4313c183fe2e60588dc1323061b46db2b105347501d9a5fb33032d2fe58ecfaa",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 168,
+			"revision": 1,
+			"path": "schemas/layers/168",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "60e72768e19a85c3ba535fb2ed09f15b9b5c9127",
+			"date": "2023-12-16T21:26:40+00:00",
+			"files": {
+				"api.tl": "bde3d113a68a00b9b563aa7f49f5a09aa57adcf45e364f6949be266555c91907",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 169,
+			"revision": 1,
+			"path": "schemas/layers/169",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "41ae1f56ed7741d020c6e07d39e996bd54f776ed",
+			"date": "2023-12-22T07:35:02-04:00",
+			"files": {
+				"api.tl": "af77ecca722a36320c78d681dac9a9ccdfa2ba5282c0d7426619c6d866a4865e",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 170,
+			"revision": 1,
+			"path": "schemas/layers/170",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "878b4bb5af78d9028a9f809f99aad94dcf3ab2af",
+			"date": "2023-12-31T19:42:23+04:00",
+			"files": {
+				"api.tl": "8b65a10c0b08104a5e6db51a611e61bc23c6d57d13888de4c941bd251a180e3c",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 171,
+			"revision": 1,
+			"path": "schemas/layers/171",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0faf801de7853ff7a3270e6e4bf3ce23c255d6b7",
+			"date": "2024-01-16T11:16:27+04:00",
+			"files": {
+				"api.tl": "1f6f4c8d13f73d5649ebf26977e0d30503b477db6b95cde88661839c2ee666f8",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 172,
+			"revision": 1,
+			"path": "schemas/layers/172",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "6e31993777f61b795a09beea5041c6aa007e92a6",
+			"date": "2024-01-17T09:39:05+04:00",
+			"files": {
+				"api.tl": "fbaa11d3539fd1f369fb788b89b3e7ff55cf25f5bcc6a9822d0da5f14fbd9433",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 173,
+			"revision": 1,
+			"path": "schemas/layers/173",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "c06699e8e76e45f8d8bb4ee8b2114391e3852688",
+			"date": "2024-02-01T12:47:52+04:00",
+			"files": {
+				"api.tl": "e9fedcc9c68ac53e741e5ea9122fa99f7918d8931635a213217fd4c1e947f7da",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 174,
+			"revision": 1,
+			"path": "schemas/layers/174",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "11f084729556cad68bc4949df2740409b41fb03b",
+			"date": "2024-02-15T13:51:41+04:00",
+			"files": {
+				"api.tl": "0ddea0bde6ac2c064737f407b043fa0ef68eb8d7710f92f8c7e758af19ca65bf",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 175,
+			"revision": 1,
+			"path": "schemas/layers/175",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0c991466f5b1918178d0d878af6b86050b997b7b",
+			"date": "2024-03-08T10:53:58+04:00",
+			"files": {
+				"api.tl": "aa523bc5adf3ee975e45e95902851e93f7ff96e23e7ae3b829eb29fd06a93937",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 176,
+			"revision": 1,
+			"path": "schemas/layers/176",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d5e920e45ae1782e39e9ff4b9c15ba1c0acbfad9",
+			"date": "2024-03-08T10:53:59+04:00",
+			"files": {
+				"api.tl": "e447f36c77d29528496ba50bba150f93d90641232d01fbb0fe1d55ddf1eb29f7",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 177,
+			"revision": 1,
+			"path": "schemas/layers/177",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "05a5e623272478ed792cb9cf73f99412339b712a",
+			"date": "2024-04-01T22:44:21+04:00",
+			"files": {
+				"api.tl": "a5110909d1c88f8858263bac74c3ca3443cb02e34f71f7f830301ca76cf62f3a",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 178,
+			"revision": 1,
+			"path": "schemas/layers/178",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ac15990b48831c27f45ad8e5583f028f01f6a232",
+			"date": "2024-04-23T19:13:46+04:00",
+			"files": {
+				"api.tl": "7a4c0f192ad4dd77a24614884fd716bcf680b683c45bd2b921af13369ebcf68a",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 179,
+			"revision": 1,
+			"path": "schemas/layers/179",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "bb6fd4bc4dbe36f3988d0baf5a60a32893d874f1",
+			"date": "2024-05-01T12:47:20+04:00",
+			"files": {
+				"api.tl": "9eb6aa1c5c25c900796809ce40385160142eaebc0ab5b68af4b8a4567fec6f05",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 180,
+			"revision": 1,
+			"path": "schemas/layers/180",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5bfbae3afc9c666823d0589911e24aec35281247",
+			"date": "2024-05-30T21:35:06+04:00",
+			"files": {
+				"api.tl": "195d7da7e247fd5844e9e3a644ae98cda0c44f5c3c4a69753f7de59e79993d7e",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 181,
+			"revision": 1,
+			"path": "schemas/layers/181",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "885dcf0b284d84971281922c8a51cd145f0b3aac",
+			"date": "2024-05-30T21:35:08+04:00",
+			"files": {
+				"api.tl": "681a5cff504a6851c9671e750ddd78d022d24b9d22c6411b415582dff0a2b944",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 182,
+			"revision": 1,
+			"path": "schemas/layers/182",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "fbbcc21198fb73138d3ac1dcd782526fa803ba48",
+			"date": "2024-06-30T21:16:07+04:00",
+			"files": {
+				"api.tl": "e640c56daa413a55e2cdea8ae75746bcf32aa6326d5baf48936d8c86548a594e",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 183,
+			"revision": 1,
+			"path": "schemas/layers/183",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "65f7bdb91411e5f03fb97df7b5f1f5b3adb01069",
+			"date": "2024-06-30T21:16:11+04:00",
+			"files": {
+				"api.tl": "2fe40c704d7e99cee6c66ba26009eb804559e4909d4ec6c26cee752c4ae35549",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 184,
+			"revision": 1,
+			"path": "schemas/layers/184",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "c6e1cf639e16249ab811b153b8e956740403851a",
+			"date": "2024-07-17T10:04:13+02:00",
+			"files": {
+				"api.tl": "a37868b9861499415a8c27ae47e42b3cd96eb175bd49a91f272e43dd57261c51",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 185,
+			"revision": 1,
+			"path": "schemas/layers/185",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5c797d1f316f7e9cca5a3a18f7b9712b22c9df3f",
+			"date": "2024-07-31T17:03:53+02:00",
+			"files": {
+				"api.tl": "c488cd16de64bea5e744d4a0954cfdec14947c71bcf21084f281bf062b23a173",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 186,
+			"revision": 1,
+			"path": "schemas/layers/186",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "56959398e289c8858d2ceee7fe36d8baf7b3ef6c",
+			"date": "2024-08-14T18:17:51+02:00",
+			"files": {
+				"api.tl": "35167eaa90ebc3170311143745be0c43d5881c3bd3b94fe6dc99f3e80d5e3363",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 187,
+			"revision": 1,
+			"path": "schemas/layers/187",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "267a73f3555276608b506eecf8e16813be2fbfcc",
+			"date": "2024-09-06T21:57:46+04:00",
+			"files": {
+				"api.tl": "13e5ee643d6d776ab46f2cd1a21c9b274a4cb46106dea20770ebce90115e1e42",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 188,
+			"revision": 1,
+			"path": "schemas/layers/188",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a2fad84dae64716bb812d5826b89f43722218c1d",
+			"date": "2024-09-19T12:47:54+04:00",
+			"files": {
+				"api.tl": "89808bbed6042add7f7ed5bf49c07086c6e4b17e38744a4653d30865ab7eb3da",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 189,
+			"revision": 1,
+			"path": "schemas/layers/189",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "00215622cc83f3f92edf0ba2fb9317f060b5103e",
+			"date": "2024-10-04T10:06:21+04:00",
+			"files": {
+				"api.tl": "274a71c5b60947275de376cce5cecb0a907181439ae6d53c54f4a0331c66be75",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 190,
+			"revision": 1,
+			"path": "schemas/layers/190",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "db475ef0b40160b288ceecea7a465e40318ba709",
+			"date": "2024-10-14T12:49:55+04:00",
+			"files": {
+				"api.tl": "c11f249c649c94dceb1f98240ae67b6ada880367eb6f94805c66b69ff1237848",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 191,
+			"revision": 1,
+			"path": "schemas/layers/191",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "f2a92c9122805991855c8da8a83658e3c80db489",
+			"date": "2024-10-26T16:34:43+04:00",
+			"files": {
+				"api.tl": "411041b7e6e1f5aa8087d05134305e9da7b832f6642d350a60c998af170f0648",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 192,
+			"revision": 1,
+			"path": "schemas/layers/192",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "b9ebb02e72a5e3f4ae403ee3fe832033e1c347ce",
+			"date": "2024-10-31T18:04:17+04:00",
+			"files": {
+				"api.tl": "8de881afe6424446c01b781ba56351db3ae6853674140329dcea4bcf17bded31",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 193,
+			"revision": 1,
+			"path": "schemas/layers/193",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "572c074c4245d656edbdde8b441d0c0691a29e7c",
+			"date": "2024-11-17T15:08:17+04:00",
+			"files": {
+				"api.tl": "588d13327ad4d323f81aca924d229c272fb446dc723714d1d107e4699fcb2085",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 194,
+			"revision": 1,
+			"path": "schemas/layers/194",
+			"repository": "tdlib/td",
+			"commit": "679c7f95258ff0729b1be652edff01673c512508",
+			"date": "2024-11-17T04:19:48+03:00",
+			"files": {
+				"telegram_api.tl": "6042b82379650b0c118b359d30556485b5a25045412ca0b11854095c751febe5",
+				"mtproto_api.tl": "bde4942be06dc112dfc655e2a8aa5163a4e3aa0d859d7840cfc76ec3a00654c4"
+			}
+		},
+		{
+			"layer": 195,
+			"revision": 1,
+			"path": "schemas/layers/195",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "51ddfbc340b5006362653bf1b2b5484be2ee06af",
+			"date": "2024-12-04T13:51:18+04:00",
+			"files": {
+				"api.tl": "a2228b646b7d44dd8aedbf3e4c22749697bd16bf628aca14fb1031cee656e9f6",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 196,
+			"revision": 1,
+			"path": "schemas/layers/196",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "6ddf241293c48f1efe19070fb086db278b538f8a",
+			"date": "2024-12-31T13:12:15+04:00",
+			"files": {
+				"api.tl": "85572a379b8d07b2713026487070b7254aca403b7c3264de7a231f815208cdc5",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 197,
+			"revision": 1,
+			"path": "schemas/layers/197",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "ba34d92cd3fdb70ccef677dd2c7b39c43294bbb9",
+			"date": "2025-01-22T22:13:25+04:00",
+			"files": {
+				"api.tl": "1102e379a687262155f7b09046d9aaf58ae9ffd5ac732694554ad045d57fa0d1",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 198,
+			"revision": 1,
+			"path": "schemas/layers/198",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "107f329b4f606704dbd8ea07d76b06d4ffb6b3ad",
+			"date": "2025-02-12T17:24:24+04:00",
+			"files": {
+				"api.tl": "5f4e88f8bebb160a3dba4322d3b4db340455d5988dcca6d61ba551ea4a6e3954",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 199,
+			"revision": 1,
+			"path": "schemas/layers/199",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "f9abef9e0538e54fcf11e981726f7da6bfefcf2e",
+			"date": "2025-02-12T17:24:24+04:00",
+			"files": {
+				"api.tl": "0fe747dde89fdae0ca56903a634fe21dddaeab71929f9f5de2c796cc13d9c497",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 200,
+			"revision": 1,
+			"path": "schemas/layers/200",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "63fdc1f8763bb76ad1fb1e24d441bcfca57299e8",
+			"date": "2025-03-07T19:03:38+04:00",
+			"files": {
+				"api.tl": "d412e1766320a7dce05248226f7e77ac7b0134766db340612212e5470b48d4e6",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 201,
+			"revision": 1,
+			"path": "schemas/layers/201",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "e3c3a685661a4c76be735c293efdb47c9e2d2361",
+			"date": "2025-03-26T07:13:15+04:00",
+			"files": {
+				"api.tl": "9ed575bcb2fe2b7e16eee144145141f64ff61f6c577340c981a19cb73a02788e",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 202,
+			"revision": 1,
+			"path": "schemas/layers/202",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "2a7aac76d965ce52536edb86e21558297860aa0e",
+			"date": "2025-05-01T11:13:18+04:00",
+			"files": {
+				"api.tl": "e371f4c465b896c65248791264ded50314fd4a4ee37d09cfb899a47540fe3706",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 203,
+			"revision": 1,
+			"path": "schemas/layers/203",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "3e538b732a0775b7f3428595f960f89ddb70cdc4",
+			"date": "2025-05-05T11:43:51+04:00",
+			"files": {
+				"api.tl": "be49f53e0894ff06e489b279e38dfca821e66462fa27fd0e19a7232d36887553",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 204,
+			"revision": 1,
+			"path": "schemas/layers/204",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "fdce4bada78e1a11a119b0d8f67a2faf1982dde2",
+			"date": "2025-06-04T10:00:22+04:00",
+			"files": {
+				"api.tl": "21a7c3d4b245cd896149abd28e114be32e2a27519682b72fd917a06630f5ef7d",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 205,
+			"revision": 1,
+			"path": "schemas/layers/205",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "06db13a0ab703aee5323052ae63ec196d9604f2b",
+			"date": "2025-06-27T21:29:33+04:00",
+			"files": {
+				"api.tl": "3a659abfe365e5d24e2a43734ce44cf0cf1780174c400f4fa4537ced2dfc9766",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 206,
+			"revision": 1,
+			"path": "schemas/layers/206",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a147c0fb4fd3c5e82093f62d9525bc8f175d6cbb",
+			"date": "2025-07-01T22:10:30+04:00",
+			"files": {
+				"api.tl": "6a185dab1ffc2bd9ca03d991f99ad19e471fa6e2a5e16f2e47a5b0b10beeb042",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 207,
+			"revision": 1,
+			"path": "schemas/layers/207",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "f0aca45b113f934408a8679ec629c29190ec1cf0",
+			"date": "2025-07-04T21:31:20+04:00",
+			"files": {
+				"api.tl": "836860446a161ffea4fa6a6ed709d6504d0f0de40948dcb31b599835e69c20c7",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 208,
+			"revision": 1,
+			"path": "schemas/layers/208",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "23f5102f1b3e34b0736277057179fb924bb7aa06",
+			"date": "2025-07-11T19:26:01+04:00",
+			"files": {
+				"api.tl": "8b008fa32ee7cee1ff8979e65377fbe22c918f68cfc42936d0dcfd7d448d9cf0",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 209,
+			"revision": 1,
+			"path": "schemas/layers/209",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "1c41e01f0d9e359b58b1e57e594cff4f24eaccfe",
+			"date": "2025-07-14T09:54:04+04:00",
+			"files": {
+				"api.tl": "0898f4a6aaf19eef901911067282b1fd1b5359e884ab9f7bb4f559d35e2bc33a",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 210,
+			"revision": 1,
+			"path": "schemas/layers/210",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "9b990728f64f142f7ca3ce8e45c147c1680f0733",
+			"date": "2025-07-23T11:40:37+04:00",
+			"files": {
+				"api.tl": "57528b0241145928bbdefee72285449c239e1e25d1cd3d7e8750419ab08e1eaa",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 211,
+			"revision": 1,
+			"path": "schemas/layers/211",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5cad9a8c441462da96e538266a240694ce59573a",
+			"date": "2025-08-15T09:32:40+04:00",
+			"files": {
+				"api.tl": "73ee853c1bfa1dc20285cce4f6fd6a24b28ff91475341aad524089559f562cd9",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 212,
+			"revision": 1,
+			"path": "schemas/layers/212",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "2834a83eec5a3be7027b70160002c8c6a1dee0c1",
+			"date": "2025-08-31T20:53:11+04:00",
+			"files": {
+				"api.tl": "18012b3758f4cdc49e5dd17e9275d3e9d6026dcb5cec00ea49be83e3d04a3ee1",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 213,
+			"revision": 1,
+			"path": "schemas/layers/213",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0e43fd4d00ec6aed1a84304797ddbb358b2d7dfb",
+			"date": "2025-08-31T20:53:12+04:00",
+			"files": {
+				"api.tl": "9059cecaecb05260f2726723d2ba071285dac57d30b186f7d24030f6504b9195",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 214,
+			"revision": 1,
+			"path": "schemas/layers/214",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d51944e6a5fa42cfaddbf948fe3777e1b226f6e5",
+			"date": "2025-08-31T20:53:12+04:00",
+			"files": {
+				"api.tl": "3b9d9b9200e2681594e6c154cdeacf9e0435703c6c502b316aa132d54cc7298d",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 215,
+			"revision": 1,
+			"path": "schemas/layers/215",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d30dd7450fedca35c7bb66a02f30c5119fa38f68",
+			"date": "2025-10-10T09:26:57+04:00",
+			"files": {
+				"api.tl": "5ff1504531af2bd9563d8ec7b3af94266279cbfdb282a20173fd7489a8136aa0",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 216,
+			"revision": 1,
+			"path": "schemas/layers/216",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5e40d60e34efaa274c23e75b9e206f92e5764517",
+			"date": "2025-10-10T09:27:00+04:00",
+			"files": {
+				"api.tl": "3b21cf28fc39ff27d51047a66b0c850f3c676f8782dcd7bd365edacb5ac71d69",
+				"mtproto.tl": "c67fc89be7cc1b281fc1e706e21d5676025f213084d44c43a67f1340b32453f4"
+			}
+		},
+		{
+			"layer": 217,
+			"revision": 1,
+			"path": "schemas/layers/217",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "605ad0a01c40b423facde9220596eef8ffe35b13",
+			"date": "2025-11-15T12:00:00+04:00",
+			"files": {
+				"api.tl": "ab82f5e255011295686ac25336feb58c50e4a5a209d5bd3ff5abcc6152a50c41",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 218,
+			"revision": 1,
+			"path": "schemas/layers/218",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "cab93600dd263ae52bb22c83805ad3bb3c28034b",
+			"date": "2025-11-15T12:00:01+04:00",
+			"files": {
+				"api.tl": "33b36383ad43d41e6b592791311ca0d65a06cf2d3ef9d607a6e187cddac7f14b",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 219,
+			"revision": 1,
+			"path": "schemas/layers/219",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "4829c6d02810a3278ed97c65bb9973ba282410e0",
+			"date": "2025-12-05T18:15:53+04:00",
+			"files": {
+				"api.tl": "703a0d1d541802e6c3d743b9435650ca563d622408f511e2a41973ef98595833",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 220,
+			"revision": 1,
+			"path": "schemas/layers/220",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "f01c93ed58bf9a97239222817bfef6700a1077d9",
+			"date": "2025-12-05T20:11:54+04:00",
+			"files": {
+				"api.tl": "f0a3c65319a6539019e997225ec959a75c74b91148ebee9a4cd016a960296ee9",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 221,
+			"revision": 1,
+			"path": "schemas/layers/221",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a36a30ce01513ec44c27c1781939fd45f6de1c86",
+			"date": "2025-12-29T11:21:23+04:00",
+			"files": {
+				"api.tl": "b28137dde9c77984fc420b4064552cdbdb027ebd24ca160c6af0f6e3f9dac304",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 222,
+			"revision": 1,
+			"path": "schemas/layers/222",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "134b4b427386878c9f4b0bb23e7b6b67172c3605",
+			"date": "2026-02-01T23:33:58+04:00",
+			"files": {
+				"api.tl": "dff1942eaf874fbe379794a1d8e39d56fa35e6ea6eba5b71a0749c58e4ccb08e",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 223,
+			"revision": 1,
+			"path": "schemas/layers/223",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "6327bac6c22343cdfc4cd1f1d51eb9dad5ef4cba",
+			"date": "2026-02-28T19:07:11+04:00",
+			"files": {
+				"api.tl": "efb4626bec87841fc0736a74e02bfd4e8bfbff001cab309246195af4897e6602",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 224,
+			"revision": 1,
+			"path": "schemas/layers/224",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "c7ec23b87298db65e98a6bc86e5df35cb50dfa73",
+			"date": "2026-03-30T12:53:19+07:00",
+			"files": {
+				"api.tl": "44b4a8cced28a25e13fcb2bfd34983e6b906414f42dc04bbd0e3dded9253331d",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 225,
+			"revision": 1,
+			"path": "schemas/layers/225",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "caf06e708a586458c80ce0f57742323ddeba52c6",
+			"date": "2026-05-11T13:40:21+04:00",
+			"files": {
+				"api.tl": "539272f5ad8992ee97b61bd134fcf3a28a41ce720e806d0e7dc0e2e408c581f9",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 226,
+			"revision": 1,
+			"path": "schemas/layers/226",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "5c5bacaf419ecf16c57d20517bd2231d17f8f8af",
+			"date": "2026-06-09T14:27:37+04:00",
+			"files": {
+				"api.tl": "fe4fa42d4011e8a82404e37da40a3ce55dda3eec260b651ed0420378286785ec",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 227,
+			"revision": 1,
+			"path": "schemas/layers/227",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "8165c7c6c065c8abc94ec5076f75bee0a29b82e1",
+			"date": "2026-06-12T01:04:25+04:00",
+			"files": {
+				"api.tl": "f8fe06d2279657cc36f7d5280a28fa00a176ca6c99b5208038850b40e9aa5518",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 228,
+			"revision": 1,
+			"path": "schemas/layers/228",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "138b937f01a275000fb2e06b3d5b864f5b78cc81",
+			"date": "2026-07-10T14:04:30+04:00",
+			"files": {
+				"api.tl": "bbddd9c4c3f5ff16fd4abbf39f2a864fdac7553e9f05b6bf9ead2aeb9c8eb566",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 229,
+			"revision": 1,
+			"path": "schemas/layers/229",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "11d18d829b25d583f2e3058663b522a528fde51a",
+			"date": "2026-08-22T15:13:24+04:00",
+			"files": {
+				"api.tl": "7655504c25a5d3a368e7729d3e9e64afffcacbcb54ec85508c60f0472064b617",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 230,
+			"revision": 1,
+			"path": "schemas/layers/230",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "d36272b193057a114ef3a9fe7f15a8f8b587c489",
+			"date": "2026-10-08T22:24:49+04:00",
+			"files": {
+				"api.tl": "3bc699f8b5d31262609720c0a6e88291d953ae12bb5132484db57207c72c25fd",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 231,
+			"revision": 1,
+			"path": "schemas/layers/231",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "91ed9dbf2004ed5531a94ecc4fe5751e008dc8ed",
+			"date": "2026-10-17T11:22:02+04:00",
+			"files": {
+				"api.tl": "0921a7bba8be9ad7e615d1d4f8e068126a421e3cba18f499a16765f1ab6129bf",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 232,
+			"revision": 1,
+			"path": "schemas/layers/232",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "850fb90eb6db96c124b6da1349060f9ed00f4fe4",
+			"date": "2026-10-20T17:07:49+04:00",
+			"files": {
+				"api.tl": "76922ce265441d3f2f5188f56b69b41e1cb11354657ea547707507f8c3b93826",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 233,
+			"revision": 1,
+			"path": "schemas/layers/233",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "a6df181ac41763a9ff9edae264dad407fb1c35ec",
+			"date": "2026-11-05T17:12:53+04:00",
+			"files": {
+				"api.tl": "c2bbefcaec3285ba46c8af8f429c7012fe5aea253fd16d4be089f91c7c3fa71e",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 234,
+			"revision": 1,
+			"path": "schemas/layers/234",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "cfcbbde709c87f4043b2cd12c4a758b592bb801e",
+			"date": "2026-11-22T23:45:28+04:00",
+			"files": {
+				"api.tl": "4f9282f98a5c4044abcbec290143e62ba744a0dcb48b2f5d2f37f7af15b7d454",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 235,
+			"revision": 1,
+			"path": "schemas/layers/235",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "38dc2f5bb8ddbf4ff94bbbab86147df1b642a581",
+			"date": "2026-12-03T17:46:26+04:00",
+			"files": {
+				"api.tl": "01fecf7edd1d863bd590d77e9c549cf705c41ebfd8082916d7825abb79e40db7",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 236,
+			"revision": 1,
+			"path": "schemas/layers/236",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "69d6e8cecd1ce6f8c8064e7805009fdf9c8bbd03",
+			"date": "2026-12-03T17:46:29+04:00",
+			"files": {
+				"api.tl": "8a1c4c46f42ec4dc4ce837284494a98b019ae6e8cbcfcf710a39fccdb21dcf41",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		},
+		{
+			"layer": 237,
+			"revision": 1,
+			"path": "schemas/layers/237",
+			"repository": "telegramdesktop/tdesktop",
+			"commit": "0828b3c121778001ff9402e18473d1d5f9d8d20d",
+			"date": "2026-12-07T12:08:05+04:00",
+			"files": {
+				"api.tl": "8d4e3e6ff6ab3c1ff76673d61b8c8d7070d99b62400c0d72a3954a742cdcdf63",
+				"mtproto.tl": "40c10255afb6cfcbcfc190a457a53b66ec9e410f6418cd97cc4c276709a739a9"
+			}
+		}
+	]
+}

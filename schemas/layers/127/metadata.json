@@ -1,0 +1,37 @@
+{
+	"layer": 127,
+	"revision": 1,
+	"repository": "tdlib/td",
+	"branch": "master",
+	"commit": "26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c",
+	"date": "2021-03-26T18:15:21+03:00",
+	"imported": "2026-12-27T03:07:31+00:00",
+	"evidence": {
+		"path": "td/telegram/Version.h",
+		"commit": "26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c",
+		"url": "https://raw.githubusercontent.com/tdlib/td/26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c/td/telegram/Version.h",
+		"match": "MTPROTO_LAYER = 127"
+	},
+	"files": [
+		{
+			"name": "telegram_api.tl",
+			"path": "td/generate/scheme/telegram_api.tl",
+			"commit": "26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c",
+			"date": "2021-03-26T18:15:21+03:00",
+			"url": "https://raw.githubusercontent.com/tdlib/td/26dc0ad9300a0fc30197d1d88e91f5e4e0cc128c/td/generate/scheme/telegram_api.tl",
+			"blob": "62919c288386cc1d8f22104d0b83ae6ab30313f0",
+			"sha256": "90669fbc3bf45cdcc40538e3f281cee57f34c0187f3e58a410592848408741a6",
+			"size": 129693
+		},
+		{
+			"name": "mtproto_api.tl",
+			"path": "td/generate/scheme/mtproto_api.tl",
+			"commit": "27770ce0603325eff5954d2a4673e8ec5e959a97",
+			"date": "2017-12-29T23:34:39+03:00",
+			"url": "https://raw.githubusercontent.com/tdlib/td/27770ce0603325eff5954d2a4673e8ec5e959a97/td/generate/scheme/mtproto_api.tl",
+			"blob": "fdfe78d8fc39904bc61f600ea3bcc5dd41ac9dcb",
+			"sha256": "d0cac1b70002bbfddace3f52781d500079b49d6777e56668ca82281ed633d470",
+			"size": 4466
+		}
+	]
+}
