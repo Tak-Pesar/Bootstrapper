@@ -475,9 +475,12 @@ final class Pages extends Layout {
 			'<div class="layer-summary">'.$this->summaryCounts($number).'</div>',
 			empty($facts) ? strval(null) : '<div class="facts">'.implode($facts).'</div>'
 		));
-		$origin = $this->history->layers[$layer['previous'] ?? 0]['source']['repository'] ?? null;
-		if(is_null($origin) === false and isset($layer['source']['repository']) and $origin !== $layer['source']['repository']):
-			$head .= '<p class="notice">'.$this->icon('info').'<span>'.$this->t('layers.client').' <span dir="ltr">'.self::e($origin).' , '.self::e($layer['source']['repository']).'</span></span></p>';
+		$bridge = $this->history->bridge($number);
+		$clients = $this->history->clients($number);
+		if(is_null($bridge) === false):
+			$head .= '<p class="notice">'.$this->icon('info').$this->t('layers.json',$bridge).'</p>';
+		elseif(empty($clients) === false):
+			$head .= '<p class="notice">'.$this->icon('info').'<span>'.$this->t('layers.client').chr(32).$this->ltr(implode(' , ',$clients)).'</span></p>';
 		endif;
 		$body = $head.(empty($sections) ? '<p class="notice">'.$this->icon('info').$this->t('layers.same').'</p>' : implode($sections)).$this->pagers($pager($numbers[$index - 1] ?? null),$pager($numbers[$index + 1] ?? null));
 		$page = array(

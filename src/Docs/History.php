@@ -7,6 +7,7 @@ namespace Tak\Liveproto\Docs;
 final class History {
 	public const array SECTIONS = array('methods'=>Kind::METHOD,'constructors'=>Kind::CONSTRUCTOR,'types'=>Kind::TYPE);
 	public const array CHANGES = array('added','changed','removed');
+	public const string FORMAT = 'tl';
 
 	public array $layers = array();
 	public array $missing = array();
@@ -45,6 +46,20 @@ final class History {
 	public function timeline(Kind $kind,string $name) : array {
 		return $this->timeline[$kind->value][$name] ?? array();
 	}
+	public function bridge(int $layer) : ? int {
+		$entry = $this->layers[$layer];
+		$previous = $this->layers[$entry['previous'] ?? 0] ?? null;
+		if(is_null($previous) or $entry['compared'] === self::FORMAT or $entry['format'] === $previous['format']):
+			return null;
+		endif;
+		return $entry['format'] === self::FORMAT ? $previous['layer'] : $layer;
+	}
+	public function clients(int $layer) : array {
+		$entry = $this->layers[$layer];
+		$origin = $this->layers[$entry['previous'] ?? 0]['source']['repository'] ?? null;
+		$current = $entry['source']['repository'] ?? null;
+		return (is_null($origin) or is_null($current) or $origin === $current or is_null($this->bridge($layer)) === false) ? array() : array($origin,$current);
+	}
 	public function counts(int $layer) : array {
 		$counts = array();
 		foreach(self::SECTIONS as $section => $kind):
@@ -74,7 +89,17 @@ final class History {
 			endforeach;
 		endforeach;
 		$source = is_array($entry['source'] ?? null) ? array_filter($entry['source'],is_string(...)) : array();
-		return array('layer'=>$entry['layer'],'previous'=>is_int($entry['previous'] ?? null) ? $entry['previous'] : null,'date'=>is_string($entry['date'] ?? null) ? $entry['date'] : null,'source'=>$source,'files'=>array_values(array_filter(is_array($entry['files'] ?? null) ? $entry['files'] : array(),is_string(...))),'path'=>is_string($entry['path'] ?? null) ? $entry['path'] : null,'changes'=>$changes);
+		return array(
+			'layer'=>$entry['layer'],
+			'previous'=>is_int($entry['previous'] ?? null) ? $entry['previous'] : null,
+			'date'=>is_string($entry['date'] ?? null) ? $entry['date'] : null,
+			'format'=>is_string($entry['format'] ?? null) ? $entry['format'] : self::FORMAT,
+			'compared'=>is_string($entry['compared'] ?? null) ? $entry['compared'] : self::FORMAT,
+			'source'=>$source,
+			'files'=>array_values(array_filter(is_array($entry['files'] ?? null) ? $entry['files'] : array(),is_string(...))),
+			'path'=>is_string($entry['path'] ?? null) ? $entry['path'] : null,
+			'changes'=>$changes
+		);
 	}
 }
 

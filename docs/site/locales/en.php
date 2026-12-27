@@ -166,6 +166,7 @@ return array(
 		'missing'=>'These layers are not available from any official source :',
 		'same'=>'No schema changes',
 		'client'=>'The previous layer was archived from another official client , so a few of these differences belong to the client and not to the layer :',
+		'json'=>'Layer {n} is only archived as the JSON schema that Telegram Android ships , so both layers are compared in that JSON schema',
 		'since'=>'Compared with layer {n}',
 		'added'=>'Added',
 		'changed'=>'Changed',

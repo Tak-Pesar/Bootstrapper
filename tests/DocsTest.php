@@ -276,6 +276,26 @@ test('docs : the changelog is read into a timeline',function() : void {
 	$path = Suite::folder().DIRECTORY_SEPARATOR.'broken.json';
 	file_put_contents($path,'[');
 	throws(\RuntimeException::class,fn() : History => History::load($path),'is not a valid json file');
+	$mixed = new History(array('layers'=>array(
+		array('layer'=>5,'format'=>'tl','date'=>'2020-01-01','source'=>array('repository'=>'first/client')),
+		array('layer'=>6,'previous'=>5,'format'=>'json','compared'=>'json','source'=>array('repository'=>'second/client')),
+		array('layer'=>7,'previous'=>6,'format'=>'json','compared'=>'json','source'=>array('repository'=>'second/client')),
+		array('layer'=>8,'previous'=>7,'format'=>'tl','compared'=>'json','source'=>array('repository'=>'first/client')),
+		array('layer'=>9,'previous'=>8,'source'=>array('repository'=>'third/client'))
+	)));
+	same(array(null,6,null,7,null),array_map($mixed->bridge(...),array(5,6,7,8,9)));
+	same(array(array(),array(),array(),array(),array('first/client','third/client')),array_map($mixed->clients(...),array(5,6,7,8,9)));
+	same(array(History::FORMAT,History::FORMAT,'json',null),array($mixed->layers[9]['format'],$mixed->layers[9]['compared'],$mixed->layers[6]['format'],$mixed->layers[6]['date']));
+	$pages = new Pages(catalog(),new Descriptions(),$mixed,english(),settings());
+	$markdown = new Markdown(catalog(),new Descriptions(),$mixed,english(),settings());
+	foreach(array(6=>6,8=>7) as $layer => $archived):
+		$page = $pages->layer($layer)['html'];
+		truthy(str_contains($page,'data-t="layers.json" data-n="'.$archived.chr(34)) and str_contains($page,'layers.client') === false,'The page of layer '.$layer.' does not say that it is compared as JSON');
+		truthy(str_contains($markdown->layer($layer),str_replace('{n}',strval($archived),english()['layers.json'])));
+	endforeach;
+	truthy(str_contains($pages->layer(9)['html'],'first/client , third/client') and str_contains($markdown->layer(9),'first/client , third/client'));
+	truthy(str_contains($pages->layer(7)['html'],'class="notice"') === false or str_contains($pages->layer(7)['html'],'layers.same'));
+	truthy(str_contains($pages->layers()['html'],'href="/layer/6/"') and str_contains($markdown->layers(),'| [Layer 6](layer/6/README.md) |  |'));
 });
 
 test('docs : the output writes atomically , skips unchanged files and removes only its own stale files',function() : void {
